@@ -1,0 +1,20 @@
+{
+  "seed": 1,
+  "delay": 0.5,
+  "timeout_margin": 5,
+  "max_queries": 3,
+  "operator_delay": 15,
+  "printers": [
+    {"id": "P1", "volume": [220, 220, 250], "materials": ["PLA", "PETG"], "speed": 1.0},
+    {"id": "P2", "volume": [300, 300, 400], "materials": ["PLA", "ABS", "PETG"], "speed": 0.8},
+    {"id": "P3", "volume": [180, 180, 180], "materials": ["PLA"], "speed": 1.3}
+  ],
+  "stock": {"PLA": 400, "PETG": 100, "ABS": 0},
+  "orders": [
+    {"id": "a1", "t0": 0, "deadline": 300, "size": [150, 120, 100], "material": "PETG", "mass": 70, "time": 120, "cls": "study"},
+    {"id": "a2", "t0": 1, "deadline": 140, "size": [100, 100, 80],  "material": "PETG", "mass": 50, "time": 80,  "cls": "research"}
+  ],
+  "events": [
+    {"t": 60, "type": "replenish", "material": "PETG", "mass": 100}
+  ]
+}
