@@ -76,4 +76,11 @@ def summary(env, dispatcher, audit):
         "in_time_by_class": shares,
         "egalitarian": min(shares.values()) if shares else 0.0,
         "escalations": len(env.escalations),
+        "attempts": sum(info[o].attempts for o in orders),
+        "coord_msgs": sum(env.sent_by_act[a] for a in ("cfp", "reserve", "assign")),
+        "msgs_by_act": dict(env.sent_by_act),
+        "mean_coord_time": (sum(dispatcher.coord_times) / len(dispatcher.coord_times)
+                            if dispatcher.coord_times else 0.0),
+        "lateness": sum(max(0.0, info[o].finish - orders[o].deadline) for o in done),
+        **dispatcher.stats,
     }

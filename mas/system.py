@@ -27,9 +27,14 @@ def build(sc, mode="central", policy="fifo", loss=None):
                       seed=sc.get("seed", 1), operator_delay=sc.get("operator_delay", 15))
     d = Dispatcher(printers, mode=mode, policy=policy,
                    margin=sc.get("timeout_margin", 5), max_queries=sc.get("max_queries", 3),
-                   poll_interval=sc.get("poll_interval", 30))
+                   poll_interval=sc.get("poll_interval", 30),
+                   cfp_timeout=sc.get("cfp_timeout", 3.0))
     m = MaterialAgent(sc["stock"])
-    agents = [PrinterAgent(s) for s in printers]
+    # фактическая скорость принтера может отличаться от паспортной из каталога D;
+    # её знает только сам агент принтера
+    actual = [PrinterSpec(s.id, s.volume, s.materials, p.get("actual_speed", s.speed))
+              for s, p in zip(printers, sc["printers"])]
+    agents = [PrinterAgent(s) for s in actual]
     for a in [d, m, *agents]:
         env.add(a)
     env.audit = Audit(d, m, agents)

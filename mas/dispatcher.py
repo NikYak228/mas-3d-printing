@@ -17,6 +17,7 @@ class Attempt:
     finish: float = None
     requeue: bool = False
     close_how: str = None
+    t_decide: float = 0.0      # начало выбора исполнителя для этой попытки
 
 
 @dataclass
@@ -56,6 +57,10 @@ class Dispatcher(Agent):
         self.next_n = {}
         self.cfp = None
         self.stalled = set()              # заявки без предложений в CNP
+        # статистика координации для работы № 2
+        self.stats = {"cfp_rounds": 0, "cfp_empty": 0, "cfp_time": 0.0,
+                      "assign_refused": 0, "reserve_refused": 0}
+        self.coord_times = []             # от начала выбора исполнителя до AGREE принтера
 
     # ------------------------------------------------------------ очередь
     def receive_order(self, order):
@@ -128,7 +133,8 @@ class Dispatcher(Agent):
             cands = [p for p, s in self.catalog.items() if s.fits(order) and p not in self.excluded]
             if not cands:
                 continue
-            self.cfp = {"order": oid, "expect": set(cands), "props": {}}
+            self.cfp = {"order": oid, "expect": set(cands), "props": {}, "t": self.env.t}
+            self.stats["cfp_rounds"] += 1
             for p in cands:
                 self.send(Message(CFP, "cfp", self.name, p, {"order": order}))
             self.env.after(self.cfp_timeout, self._cfp_close, oid)
@@ -147,19 +153,22 @@ class Dispatcher(Agent):
         if not self.cfp or self.cfp["order"] != oid:
             return
         props = self.cfp["props"]
+        t_start = self.cfp["t"]
         self.cfp = None
+        self.stats["cfp_time"] += self.env.t - t_start
         if props:
             names = list(self.catalog)
             best = min(props, key=lambda p: (props[p], names.index(p)))
-            self._reserve(oid, best)
+            self._reserve(oid, best, t_start)
         else:
+            self.stats["cfp_empty"] += 1
             self.stalled.add(oid)
         self.dispatch()
 
     # ------------------------------------------------------------ попытка
-    def _reserve(self, oid, pid):
-        order = self.orders[oid]
+    def _reserve(self, oid, pid, t_decide=None):
         att = Attempt(oid, self.next_n[oid], pid)
+        att.t_decide = self.env.t if t_decide is None else t_decide
         self.active[oid] = att
         self.excluded.add(pid)
         self.info[oid].attempts += 1
@@ -191,6 +200,7 @@ class Dispatcher(Agent):
                                "reserve": att.reserve}))
             self._arm(att, self.margin)
         else:
+            self.stats["reserve_refused"] += 1
             del self.active[att.order]
             self.excluded.discard(att.printer)
             self.blocked[att.order] = self.orders[att.order].material
@@ -203,7 +213,9 @@ class Dispatcher(Agent):
             return
         if msg.perf == AGREE:
             att.stage = "accepted"
+            self.coord_times.append(self.env.t - att.t_decide)
             return
+        self.stats["assign_refused"] += 1
         reason = msg.data.get("reason", "")
         if reason == "принтер занят":
             self.known[att.printer] = "printing"
@@ -245,9 +257,10 @@ class Dispatcher(Agent):
         self.known[att.printer] = msg.data["h"]
         state = msg.data["state"]
         if state == "printing":
-            if att.stage != "printing":
-                att.stage = "printing"
-                att.queries = 0
+            # принтер ответил и ещё печатает: он исправен, счётчик запросов сбрасываем,
+            # эскалация положена только при молчании (печать может идти дольше оценки)
+            att.stage = "printing"
+            att.queries = 0
             self._arm(att, self.margin)
         elif state in ("done", "failed"):
             att.outcome = "ok" if state == "done" else "fail"

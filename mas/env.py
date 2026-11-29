@@ -1,4 +1,5 @@
 import heapq
+from collections import Counter
 import json
 import random
 
@@ -22,6 +23,7 @@ class Environment:
         self._seq = 0
         self.trace = []
         self.sent = 0
+        self.sent_by_act = Counter()   # число отправленных сообщений по действиям
         self.dropped = 0
         self.escalations = []
         self.audit = None  # проверка инвариантов, подключается снаружи
@@ -51,6 +53,7 @@ class Environment:
             self.log("drop", f"нет канала: {msg}")
             return
         self.sent += 1
+        self.sent_by_act[msg.act] += 1
         if self.loss and self.rng.random() < self.loss:
             self.dropped += 1
             self.log("lost", f"потеряно: {msg}")

@@ -60,6 +60,17 @@ class FaultsTest(unittest.TestCase):
         self.assertEqual(res["J4_violations"], 0)
         self.assertEqual(d.info["q01"].status, "done")   # оператор подтвердил печать
 
+    def test_slow_printer_not_escalated(self):
+        # фактическая скорость вдвое ниже паспортной: печать идёт дольше оценки D,
+        # но принтер отвечает на запросы, поэтому эскалации быть не должно
+        sc = scenario("base.json")
+        for p in sc["printers"]:
+            p["actual_speed"] = p["speed"] / 2
+        env, d, m, res = run_scenario(sc, until=6000)
+        self.assertEqual(res["escalations"], 0)
+        self.assertEqual(res["unfinished"], 0)
+        self.assertEqual(res["J4_violations"], 0)
+
     def test_lossy_channel_keeps_invariants(self):
         for name in ("base.json", "faults.json", "shortage.json"):
             for seed in range(10):
