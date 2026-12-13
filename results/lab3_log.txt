@@ -1,0 +1,45 @@
+
+== fixed
+  shortage         fifo               J1 0.50  egal 0.00  Jain 0.500  gap 1.00  J2 141.2  сообщ  25  J4 0
+  shortage         deadline           J1 0.50  egal 0.00  Jain 0.500  gap 1.00  J2 141.2  сообщ  25  J4 0
+  shortage         arbiter_egal       J1 1.00  egal 1.00  Jain 1.000  gap 0.00  J2 147.8  сообщ  27  J4 0
+  shortage         arbiter_nash       J1 1.00  egal 1.00  Jain 1.000  gap 0.00  J2 147.8  сообщ  27  J4 0
+  shortage         negotiation        J1 1.00  egal 1.00  Jain 1.000  gap 0.00  J2 148.2  сообщ  33  J4 0
+  conflict_burst   fifo               J1 0.50  egal 0.00  Jain 0.333  gap 1.00  J2 189.6  сообщ 126  J4 0
+  conflict_burst   deadline           J1 0.67  egal 0.33  Jain 0.758  gap 0.67  J2 189.2  сообщ 126  J4 0
+  conflict_burst   arbiter_egal       J1 0.67  egal 0.33  Jain 0.758  gap 0.67  J2 193.0  сообщ 130  J4 0
+  conflict_burst   arbiter_nash       J1 0.75  egal 0.33  Jain 0.857  gap 0.67  J2 186.5  сообщ 130  J4 0
+  conflict_burst   negotiation        J1 0.92  egal 0.67  Jain 0.970  gap 0.33  J2 192.0  сообщ 181  J4 0
+  conflict_egoist  fifo               J1 0.50  egal 0.00  Jain 0.333  gap 1.00  J2 156.2  сообщ 113  J4 0
+  conflict_egoist  negotiation_nosanc J1 0.50  egal 0.00  Jain 0.333  gap 1.00  J2 165.8  сообщ 179  J4 0
+  conflict_egoist  negotiation        J1 1.00  egal 1.00  Jain 1.000  gap 0.00  J2 154.6  сообщ 189  J4 0
+  conflict_printer cnp_seq            J1 0.78  egal 0.67  J2 168.7  сообщ 114  конфл 0  J4 0
+  conflict_printer cnp_par            J1 0.89  egal 0.67  J2 171.4  сообщ 150  конфл 6  J4 0
+
+== scarcity
+  stock=0.45  J1 fifo=0.258 edf=0.258 egal=0.317 nash=0.316 neg=0.339 | min_cls fifo=0.127 edf=0.117 neg=0.193 | Jain fifo=0.808 neg=0.865 | J4=0
+  stock=0.6   J1 fifo=0.333 edf=0.334 egal=0.404 nash=0.413 neg=0.431 | min_cls fifo=0.216 edf=0.219 neg=0.295 | Jain fifo=0.890 neg=0.923 | J4=0
+  stock=0.75  J1 fifo=0.416 edf=0.423 egal=0.492 nash=0.501 neg=0.524 | min_cls fifo=0.258 edf=0.286 neg=0.327 | Jain fifo=0.898 neg=0.912 | J4=0
+  stock=0.95  J1 fifo=0.540 edf=0.542 egal=0.624 nash=0.622 neg=0.653 | min_cls fifo=0.254 edf=0.336 neg=0.413 | Jain fifo=0.821 neg=0.911 | J4=0
+  stock=1.3   J1 fifo=0.688 edf=0.701 egal=0.767 nash=0.787 neg=0.787 | min_cls fifo=0.333 edf=0.430 neg=0.500 | Jain fifo=0.837 neg=0.923 | J4=0
+
+== imbalance
+  study=0.4   egal fifo=0.211 edf=0.221 arb=0.267 neg=0.280 | gap fifo=0.210 neg=0.242 | J1 fifo=0.322 neg=0.412
+  study=0.55  egal fifo=0.216 edf=0.219 arb=0.279 neg=0.295 | gap fifo=0.219 neg=0.250 | J1 fifo=0.333 neg=0.431
+  study=0.7   egal fifo=0.158 edf=0.195 arb=0.181 neg=0.249 | gap fifo=0.335 neg=0.352 | J1 fifo=0.327 neg=0.438
+  study=0.82  egal fifo=0.114 edf=0.130 arb=0.212 neg=0.231 | gap fifo=0.437 neg=0.483 | J1 fifo=0.343 neg=0.464
+
+== egoist
+  egoist rate=1.2   J1 noS=0.403 withS=0.410 | egal noS=0.269 withS=0.292 | coop noS=0.381 withS=0.429 | E_study=0.067 sanc=18.0
+  egoist rate=1.6   J1 noS=0.424 withS=0.439 | egal noS=0.260 withS=0.295 | coop noS=0.362 withS=0.453 | E_study=0.058 sanc=20.8
+  egoist rate=2.0   J1 noS=0.433 withS=0.445 | egal noS=0.226 withS=0.297 | coop noS=0.321 withS=0.440 | E_study=0.047 sanc=23.5
+  egoist rate=2.4   J1 noS=0.445 withS=0.463 | egal noS=0.182 withS=0.307 | coop noS=0.304 withS=0.453 | E_study=0.047 sanc=24.9
+
+== cnp_parallel
+  delay=0.1   J1 cent=0.784 seq=0.782 par=0.841 | J2 cent=179.2 seq=179.8 par=189.7 | J3 seq=12.4 par=13.7 | cnp_conf=12.9 J4=0
+  delay=0.5   J1 cent=0.767 seq=0.760 par=0.824 | J2 cent=186.0 seq=189.1 par=197.8 | J3 seq=12.3 par=13.8 | cnp_conf=13.8 J4=0
+  delay=1.0   J1 cent=0.749 seq=0.737 par=0.807 | J2 cent=193.8 seq=200.4 par=213.0 | J3 seq=12.3 par=14.0 | cnp_conf=14.8 J4=0
+  delay=2.0   J1 cent=0.702 seq=0.663 par=0.746 | J2 cent=212.0 seq=228.7 par=240.8 | J3 seq=12.2 par=14.4 | cnp_conf=17.1 J4=0
+  delay=5.0   J1 cent=0.559 seq=0.466 par=0.588 | J2 cent=280.5 seq=330.2 par=349.9 | J3 seq=12.2 par=16.1 | cnp_conf=22.9 J4=0
+
+готово за 26.8 с, результаты: results/lab3.json

@@ -56,3 +56,19 @@ python plots.py                    # графики results/fig_*.png
 сообщений, задержка доставки, неточный каталог диспетчера (`actual_speed` принтера
 отличается от паспортной `speed`), порядок обслуживания очереди. Сравнение парное по зёрнам,
 в `results/lab2.json` для каждой точки — средние, 95 % ДИ и разности `cnp - central`.
+
+## Работа № 3: переговоры и разрешение конфликтов
+
+```
+python run.py scenarios/shortage.json --conflict negotiation -v
+python run.py scenarios/conflict_egoist.json --conflict negotiation --no-sanctions
+python run.py scenarios/conflict_egoist.json --conflict negotiation
+python run.py scenarios/conflict_printer.json --mode cnp --cnp-parallel
+python experiments_lab3.py              # все серии (40 зёрен), results/lab3.json и лог
+python plots_lab3.py                    # графики results/lab3_fig_*.png
+```
+
+Новые модули:
+- `mas/client.py` — агенты-представители классов заявок `C_r` (кооперативная и эгоистичная стратегии, раунды уступок с дисконтированием);
+- `mas/negotiation.py` — байесовская бета-репутация `E_r`, кредиты уступок, репутационные санкции, эгалитарный арбитраж и арбитраж Нэша;
+- параллельный режим CNP (`--cnp-parallel`) с арбитражем конфликтов за один принтер.

@@ -21,12 +21,19 @@ class MaterialAgent(Agent):
         if msg.sender != self.dispatcher:
             self.env.log("warn", f"M: команда не от диспетчера ({msg.sender}) отклонена")
             return
+        if msg.act == "stock_level":
+            self.on_stock_level(msg)
+            return
         key = (msg.act, msg.data["order"], msg.data["attempt"])
         if key in self._answers:
             perf, data = self._answers[key]
             self.send(msg.reply(perf, **data))
             return
         super().on_message(msg)
+
+    def on_stock_level(self, msg):
+        k = msg.data["material"]
+        self.send(msg.reply(INFORM, "stock_level", material=k, free=self.free.get(k, 0.0)))
 
     def _answer(self, msg, perf, **data):
         self._answers[(msg.act, msg.data["order"], msg.data["attempt"])] = (perf, data)

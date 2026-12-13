@@ -1,0 +1,8490 @@
+{
+ "seeds": 40,
+ "fixed": {
+  "shortage": {
+   "fifo": {
+    "orders": 2,
+    "done": 2,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 0.5,
+    "J2_mean_flow": 141.25,
+    "J3_msgs_per_done": 12.5,
+    "J4_violations": 0,
+    "messages": 25,
+    "dropped": 0,
+    "mean_wait_assign": 30.75,
+    "max_wait": 61.0,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 0.0
+    },
+    "mean_wait_by_class": {
+     "study": 1.5,
+     "research": 61.0
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 22.0
+    },
+    "egalitarian": 0.0,
+    "jain_fairness": 0.5,
+    "class_gap": 1.0,
+    "escalations": 0,
+    "attempts": 4,
+    "coord_msgs": 12,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 8,
+     "assign": 4,
+     "started": 2,
+     "printer_state": 4,
+     "stock": 1,
+     "result": 2,
+     "consume": 4
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 22.0,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 2,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0,
+    "study_in_time": 1.0,
+    "coop_in_time": 0.0,
+    "rep_study": 0.5,
+    "rep_coop": 0.5
+   },
+   "deadline": {
+    "orders": 2,
+    "done": 2,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 0.5,
+    "J2_mean_flow": 141.25,
+    "J3_msgs_per_done": 12.5,
+    "J4_violations": 0,
+    "messages": 25,
+    "dropped": 0,
+    "mean_wait_assign": 30.75,
+    "max_wait": 61.0,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 0.0
+    },
+    "mean_wait_by_class": {
+     "study": 1.5,
+     "research": 61.0
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 22.0
+    },
+    "egalitarian": 0.0,
+    "jain_fairness": 0.5,
+    "class_gap": 1.0,
+    "escalations": 0,
+    "attempts": 4,
+    "coord_msgs": 12,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 8,
+     "assign": 4,
+     "started": 2,
+     "printer_state": 4,
+     "stock": 1,
+     "result": 2,
+     "consume": 4
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 22.0,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 2,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0,
+    "study_in_time": 1.0,
+    "coop_in_time": 0.0,
+    "rep_study": 0.5,
+    "rep_coop": 0.5
+   },
+   "arbiter_egal": {
+    "orders": 2,
+    "done": 2,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 1.0,
+    "J2_mean_flow": 147.75,
+    "J3_msgs_per_done": 13.5,
+    "J4_violations": 0,
+    "messages": 27,
+    "dropped": 0,
+    "mean_wait_assign": 32.25,
+    "max_wait": 62.0,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 1.0
+    },
+    "mean_wait_by_class": {
+     "study": 62.0,
+     "research": 3.5
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 0.0
+    },
+    "egalitarian": 1.0,
+    "jain_fairness": 1.0,
+    "class_gap": 0.0,
+    "escalations": 0,
+    "attempts": 4,
+    "coord_msgs": 12,
+    "neg_msgs": 2,
+    "msgs_by_act": {
+     "stock_level": 2,
+     "reserve": 8,
+     "assign": 4,
+     "started": 2,
+     "printer_state": 4,
+     "stock": 1,
+     "result": 2,
+     "consume": 4
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 0.0,
+    "sanctions_applied": 0,
+    "reputation_by_class": {
+     "research": 0.5,
+     "study": 0.5
+    },
+    "credits_by_class": {
+     "research": 0.0,
+     "study": 0.0
+    },
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 2,
+    "conflicts": 1,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 1,
+    "cnp_conflicts": 0,
+    "study_in_time": 1.0,
+    "coop_in_time": 1.0,
+    "rep_study": 0.5,
+    "rep_coop": 0.5
+   },
+   "arbiter_nash": {
+    "orders": 2,
+    "done": 2,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 1.0,
+    "J2_mean_flow": 147.75,
+    "J3_msgs_per_done": 13.5,
+    "J4_violations": 0,
+    "messages": 27,
+    "dropped": 0,
+    "mean_wait_assign": 32.25,
+    "max_wait": 62.0,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 1.0
+    },
+    "mean_wait_by_class": {
+     "study": 62.0,
+     "research": 3.5
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 0.0
+    },
+    "egalitarian": 1.0,
+    "jain_fairness": 1.0,
+    "class_gap": 0.0,
+    "escalations": 0,
+    "attempts": 4,
+    "coord_msgs": 12,
+    "neg_msgs": 2,
+    "msgs_by_act": {
+     "stock_level": 2,
+     "reserve": 8,
+     "assign": 4,
+     "started": 2,
+     "printer_state": 4,
+     "stock": 1,
+     "result": 2,
+     "consume": 4
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 0.0,
+    "sanctions_applied": 0,
+    "reputation_by_class": {
+     "research": 0.5,
+     "study": 0.5
+    },
+    "credits_by_class": {
+     "research": 0.0,
+     "study": 0.0
+    },
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 2,
+    "conflicts": 1,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 1,
+    "cnp_conflicts": 0,
+    "study_in_time": 1.0,
+    "coop_in_time": 1.0,
+    "rep_study": 0.5,
+    "rep_coop": 0.5
+   },
+   "negotiation": {
+    "orders": 2,
+    "done": 2,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 1.0,
+    "J2_mean_flow": 148.25,
+    "J3_msgs_per_done": 16.5,
+    "J4_violations": 0,
+    "messages": 33,
+    "dropped": 0,
+    "mean_wait_assign": 32.75,
+    "max_wait": 62.0,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 1.0
+    },
+    "mean_wait_by_class": {
+     "study": 62.0,
+     "research": 4.5
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 0.0
+    },
+    "egalitarian": 1.0,
+    "jain_fairness": 1.0,
+    "class_gap": 0.0,
+    "escalations": 0,
+    "attempts": 4,
+    "coord_msgs": 12,
+    "neg_msgs": 8,
+    "msgs_by_act": {
+     "stock_level": 2,
+     "negotiate": 2,
+     "claim": 1,
+     "concede": 1,
+     "arbitrate": 2,
+     "reserve": 8,
+     "assign": 4,
+     "started": 2,
+     "printer_state": 4,
+     "stock": 1,
+     "result": 2,
+     "consume": 4
+    },
+    "mean_coord_time": 2.5,
+    "lateness": 0.0,
+    "sanctions_applied": 0,
+    "reputation_by_class": {
+     "research": 0.524,
+     "study": 0.602
+    },
+    "credits_by_class": {
+     "research": 0.0,
+     "study": 1.0
+    },
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 2,
+    "conflicts": 1,
+    "neg_rounds": 1,
+    "neg_consensus": 1,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0,
+    "study_in_time": 1.0,
+    "coop_in_time": 1.0,
+    "rep_study": 0.602,
+    "rep_coop": 0.524
+   }
+  },
+  "conflict_burst": {
+   "fifo": {
+    "orders": 12,
+    "done": 12,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 0.5,
+    "J2_mean_flow": 189.63166666666666,
+    "J3_msgs_per_done": 10.5,
+    "J4_violations": 0,
+    "messages": 126,
+    "dropped": 0,
+    "mean_wait_assign": 94.97275641025641,
+    "max_wait": 217.75,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 0.0,
+     "diploma": 0.0
+    },
+    "mean_wait_by_class": {
+     "study": 51.89166666666667,
+     "research": 122.42333333333333,
+     "diploma": 155.68666666666667
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 48.54999999999999,
+     "diploma": 86.7
+    },
+    "egalitarian": 0.0,
+    "jain_fairness": 0.3333333333333333,
+    "class_gap": 1.0,
+    "escalations": 0,
+    "attempts": 13,
+    "coord_msgs": 50,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 26,
+     "assign": 24,
+     "started": 12,
+     "printer_state": 24,
+     "stock": 4,
+     "result": 12,
+     "consume": 24
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 405.75,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 1,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0,
+    "study_in_time": 1.0,
+    "coop_in_time": 0.0,
+    "rep_study": 0.5,
+    "rep_coop": 0.5
+   },
+   "deadline": {
+    "orders": 12,
+    "done": 12,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 0.6666666666666666,
+    "J2_mean_flow": 189.17499999999998,
+    "J3_msgs_per_done": 10.5,
+    "J4_violations": 0,
+    "messages": 126,
+    "dropped": 0,
+    "mean_wait_assign": 92.96153846153845,
+    "max_wait": 220.5,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 0.3333333333333333,
+     "diploma": 0.3333333333333333
+    },
+    "mean_wait_by_class": {
+     "study": 88.14666666666666,
+     "research": 89.66666666666667,
+     "diploma": 107.88666666666666
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 29.833333333333332,
+     "diploma": 47.78333333333333
+    },
+    "egalitarian": 0.3333333333333333,
+    "jain_fairness": 0.7575757575757573,
+    "class_gap": 0.6666666666666667,
+    "escalations": 0,
+    "attempts": 13,
+    "coord_msgs": 50,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 26,
+     "assign": 24,
+     "started": 12,
+     "printer_state": 24,
+     "stock": 4,
+     "result": 12,
+     "consume": 24
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 232.85,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 1,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0,
+    "study_in_time": 1.0,
+    "coop_in_time": 0.3333333333333333,
+    "rep_study": 0.5,
+    "rep_coop": 0.5
+   },
+   "arbiter_egal": {
+    "orders": 12,
+    "done": 12,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 0.6666666666666666,
+    "J2_mean_flow": 193.04999999999998,
+    "J3_msgs_per_done": 10.833333333333334,
+    "J4_violations": 0,
+    "messages": 130,
+    "dropped": 0,
+    "mean_wait_assign": 96.31570512820512,
+    "max_wait": 340.5,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 0.3333333333333333,
+     "diploma": 0.3333333333333333
+    },
+    "mean_wait_by_class": {
+     "study": 63.605,
+     "research": 100.16666666666667,
+     "diploma": 159.88666666666666
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 51.333333333333336,
+     "diploma": 99.45
+    },
+    "egalitarian": 0.3333333333333333,
+    "jain_fairness": 0.7575757575757573,
+    "class_gap": 0.6666666666666667,
+    "escalations": 0,
+    "attempts": 12,
+    "coord_msgs": 48,
+    "neg_msgs": 6,
+    "msgs_by_act": {
+     "stock_level": 6,
+     "reserve": 24,
+     "assign": 24,
+     "started": 12,
+     "printer_state": 24,
+     "stock": 4,
+     "result": 12,
+     "consume": 24
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 452.35,
+    "sanctions_applied": 0,
+    "reputation_by_class": {
+     "diploma": 0.5,
+     "research": 0.5,
+     "study": 0.5
+    },
+    "credits_by_class": {
+     "diploma": 0.0,
+     "research": 0.0,
+     "study": 0.0
+    },
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 7,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 7,
+    "cnp_conflicts": 0,
+    "study_in_time": 1.0,
+    "coop_in_time": 0.3333333333333333,
+    "rep_study": 0.5,
+    "rep_coop": 0.5
+   },
+   "arbiter_nash": {
+    "orders": 12,
+    "done": 12,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 0.75,
+    "J2_mean_flow": 186.52583333333334,
+    "J3_msgs_per_done": 10.833333333333334,
+    "J4_violations": 0,
+    "messages": 130,
+    "dropped": 0,
+    "mean_wait_assign": 91.37820512820512,
+    "max_wait": 225.0,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 0.6666666666666666,
+     "diploma": 0.3333333333333333
+    },
+    "mean_wait_by_class": {
+     "study": 100.91666666666667,
+     "research": 44.29333333333333,
+     "diploma": 121.38666666666666
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 4.756666666666661,
+     "diploma": 60.949999999999996
+    },
+    "egalitarian": 0.3333333333333333,
+    "jain_fairness": 0.8571428571428571,
+    "class_gap": 0.6666666666666667,
+    "escalations": 0,
+    "attempts": 12,
+    "coord_msgs": 48,
+    "neg_msgs": 6,
+    "msgs_by_act": {
+     "stock_level": 6,
+     "reserve": 24,
+     "assign": 24,
+     "started": 12,
+     "printer_state": 24,
+     "stock": 4,
+     "result": 12,
+     "consume": 24
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 197.11999999999998,
+    "sanctions_applied": 0,
+    "reputation_by_class": {
+     "diploma": 0.5,
+     "research": 0.5,
+     "study": 0.5
+    },
+    "credits_by_class": {
+     "diploma": 0.0,
+     "research": 0.0,
+     "study": 0.0
+    },
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 8,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 8,
+    "cnp_conflicts": 0,
+    "study_in_time": 1.0,
+    "coop_in_time": 0.5,
+    "rep_study": 0.5,
+    "rep_coop": 0.5
+   },
+   "negotiation": {
+    "orders": 12,
+    "done": 12,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 0.9166666666666666,
+    "J2_mean_flow": 192.02916666666667,
+    "J3_msgs_per_done": 15.083333333333334,
+    "J4_violations": 0,
+    "messages": 181,
+    "dropped": 0,
+    "mean_wait_assign": 95.30288461538463,
+    "max_wait": 341.25,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 1.0,
+     "diploma": 0.6666666666666666
+    },
+    "mean_wait_by_class": {
+     "study": 113.73,
+     "research": 26.666666666666668,
+     "diploma": 129.08333333333334
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 0.0,
+     "diploma": 95.91666666666667
+    },
+    "egalitarian": 0.6666666666666666,
+    "jain_fairness": 0.9696969696969696,
+    "class_gap": 0.33333333333333337,
+    "escalations": 0,
+    "attempts": 14,
+    "coord_msgs": 52,
+    "neg_msgs": 53,
+    "msgs_by_act": {
+     "stock_level": 6,
+     "negotiate": 17,
+     "claim": 11,
+     "concede": 6,
+     "arbitrate": 13,
+     "reserve": 28,
+     "assign": 24,
+     "started": 12,
+     "printer_state": 24,
+     "stock": 4,
+     "result": 12,
+     "consume": 24
+    },
+    "mean_coord_time": 2.6666666666666665,
+    "lateness": 287.75,
+    "sanctions_applied": 0,
+    "reputation_by_class": {
+     "diploma": 0.662,
+     "research": 0.617,
+     "study": 0.782
+    },
+    "credits_by_class": {
+     "diploma": 1.0,
+     "research": 0.0,
+     "study": 4.0
+    },
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 2,
+    "conflicts": 8,
+    "neg_rounds": 8,
+    "neg_consensus": 5,
+    "neg_arbitrated": 3,
+    "cnp_conflicts": 0,
+    "study_in_time": 1.0,
+    "coop_in_time": 0.8333333333333333,
+    "rep_study": 0.782,
+    "rep_coop": 0.6395
+   }
+  },
+  "conflict_egoist": {
+   "fifo": {
+    "orders": 10,
+    "done": 10,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 0.5,
+    "J2_mean_flow": 156.233,
+    "J3_msgs_per_done": 11.3,
+    "J4_violations": 0,
+    "messages": 113,
+    "dropped": 0,
+    "mean_wait_assign": 64.52115384615385,
+    "max_wait": 128.5,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 0.0,
+     "diploma": 0.0
+    },
+    "mean_wait_by_class": {
+     "study": 27.9,
+     "research": 115.75,
+     "diploma": 81.72999999999999
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 70.91666666666667,
+     "diploma": 14.5
+    },
+    "egalitarian": 0.0,
+    "jain_fairness": 0.3333333333333333,
+    "class_gap": 1.0,
+    "escalations": 0,
+    "attempts": 14,
+    "coord_msgs": 48,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 28,
+     "assign": 20,
+     "started": 10,
+     "printer_state": 20,
+     "stock": 5,
+     "result": 10,
+     "consume": 20
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 241.75,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 4,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0,
+    "study_in_time": 1.0,
+    "coop_in_time": 0.0,
+    "rep_study": 0.5,
+    "rep_coop": 0.5
+   },
+   "negotiation_nosanc": {
+    "orders": 10,
+    "done": 10,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 0.5,
+    "J2_mean_flow": 165.833,
+    "J3_msgs_per_done": 17.9,
+    "J4_violations": 0,
+    "messages": 179,
+    "dropped": 0,
+    "mean_wait_assign": 73.49615384615385,
+    "max_wait": 280.5,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 0.0,
+     "diploma": 0.0
+    },
+    "mean_wait_by_class": {
+     "study": 16.5,
+     "research": 160.33333333333334,
+     "diploma": 88.22999999999999
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 109.25,
+     "diploma": 21.0
+    },
+    "egalitarian": 0.0,
+    "jain_fairness": 0.3333333333333333,
+    "class_gap": 1.0,
+    "escalations": 0,
+    "attempts": 12,
+    "coord_msgs": 44,
+    "neg_msgs": 70,
+    "msgs_by_act": {
+     "stock_level": 8,
+     "negotiate": 26,
+     "claim": 25,
+     "arbitrate": 10,
+     "reserve": 24,
+     "assign": 20,
+     "started": 10,
+     "printer_state": 20,
+     "stock": 5,
+     "concede": 1,
+     "result": 10,
+     "consume": 20
+    },
+    "mean_coord_time": 3.3,
+    "lateness": 369.75,
+    "sanctions_applied": 0,
+    "reputation_by_class": {
+     "diploma": 0.5,
+     "research": 0.602,
+     "study": 0.5
+    },
+    "credits_by_class": {
+     "diploma": 0.0,
+     "research": 1.0,
+     "study": 0.0
+    },
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 2,
+    "conflicts": 7,
+    "neg_rounds": 13,
+    "neg_consensus": 1,
+    "neg_arbitrated": 6,
+    "cnp_conflicts": 0,
+    "study_in_time": 1.0,
+    "coop_in_time": 0.0,
+    "rep_study": 0.5,
+    "rep_coop": 0.5509999999999999
+   },
+   "negotiation": {
+    "orders": 10,
+    "done": 10,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 1.0,
+    "J2_mean_flow": 154.558,
+    "J3_msgs_per_done": 18.9,
+    "J4_violations": 0,
+    "messages": 189,
+    "dropped": 0,
+    "mean_wait_assign": 61.97115384615385,
+    "max_wait": 192.5,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 1.0,
+     "diploma": 1.0
+    },
+    "mean_wait_by_class": {
+     "study": 102.042,
+     "research": 19.5,
+     "diploma": 28.0
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 0.0,
+     "diploma": 0.0
+    },
+    "egalitarian": 1.0,
+    "jain_fairness": 1.0,
+    "class_gap": 0.0,
+    "escalations": 0,
+    "attempts": 13,
+    "coord_msgs": 46,
+    "neg_msgs": 78,
+    "msgs_by_act": {
+     "stock_level": 8,
+     "negotiate": 30,
+     "claim": 30,
+     "arbitrate": 10,
+     "reserve": 26,
+     "assign": 20,
+     "started": 10,
+     "printer_state": 20,
+     "stock": 5,
+     "result": 10,
+     "consume": 20
+    },
+    "mean_coord_time": 3.5,
+    "lateness": 0.0,
+    "sanctions_applied": 15,
+    "reputation_by_class": {
+     "diploma": 0.617,
+     "research": 0.656,
+     "study": 0.055
+    },
+    "credits_by_class": {
+     "diploma": 0.0,
+     "research": 0.0,
+     "study": 0.0
+    },
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 3,
+    "conflicts": 7,
+    "neg_rounds": 15,
+    "neg_consensus": 0,
+    "neg_arbitrated": 7,
+    "cnp_conflicts": 0,
+    "study_in_time": 1.0,
+    "coop_in_time": 1.0,
+    "rep_study": 0.055,
+    "rep_coop": 0.6365000000000001
+   }
+  },
+  "conflict_printer": {
+   "cnp_seq": {
+    "orders": 9,
+    "done": 9,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 0.7777777777777778,
+    "J2_mean_flow": 168.74777777777777,
+    "J3_msgs_per_done": 12.666666666666666,
+    "J4_violations": 0,
+    "messages": 114,
+    "dropped": 0,
+    "mean_wait_assign": 84.30128205128204,
+    "max_wait": 197.0,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 0.6666666666666666,
+     "diploma": 0.6666666666666666
+    },
+    "mean_wait_by_class": {
+     "study": 81.16,
+     "research": 73.07666666666667,
+     "diploma": 104.66666666666667
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 17.0,
+     "diploma": 35.666666666666664
+    },
+    "egalitarian": 0.6666666666666666,
+    "jain_fairness": 0.96078431372549,
+    "class_gap": 0.33333333333333337,
+    "escalations": 0,
+    "attempts": 9,
+    "coord_msgs": 60,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "cfp": 24,
+     "reserve": 18,
+     "assign": 18,
+     "started": 9,
+     "printer_state": 18,
+     "result": 9,
+     "consume": 18
+    },
+    "mean_coord_time": 12.0,
+    "lateness": 158.0,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 9,
+    "cfp_empty": 0,
+    "cfp_time": 36.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   },
+   "cnp_par": {
+    "orders": 9,
+    "done": 9,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 0.8888888888888888,
+    "J2_mean_flow": 171.36333333333334,
+    "J3_msgs_per_done": 16.666666666666668,
+    "J4_violations": 0,
+    "messages": 150,
+    "dropped": 0,
+    "mean_wait_assign": 84.04273504273505,
+    "max_wait": 212.0,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 1.0,
+     "diploma": 0.6666666666666666
+    },
+    "mean_wait_by_class": {
+     "study": 90.0,
+     "research": 67.84666666666666,
+     "diploma": 100.28333333333335
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 0.0,
+     "diploma": 48.166666666666664
+    },
+    "egalitarian": 0.6666666666666666,
+    "jain_fairness": 0.9696969696969696,
+    "class_gap": 0.33333333333333337,
+    "escalations": 0,
+    "attempts": 9,
+    "coord_msgs": 96,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "cfp": 60,
+     "reserve": 18,
+     "assign": 18,
+     "started": 9,
+     "printer_state": 18,
+     "result": 9,
+     "consume": 18
+    },
+    "mean_coord_time": 12.0,
+    "lateness": 144.5,
+    "sanctions_applied": 0,
+    "reputation_by_class": {
+     "diploma": 0.5,
+     "research": 0.5,
+     "study": 0.5
+    },
+    "credits_by_class": {
+     "diploma": 0.0,
+     "research": 0.0,
+     "study": 0.0
+    },
+    "cfp_rounds": 21,
+    "cfp_empty": 0,
+    "cfp_time": 84.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 6,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 6,
+    "cnp_conflicts": 6
+   }
+  }
+ },
+ "scarcity": {
+  "param": "stock_factor",
+  "rows": [
+   {
+    "n": 40,
+    "fifo": {
+     "J1_in_time": [
+      0.25833333333333336,
+      0.0172389037857794
+     ],
+     "J2_mean_flow": [
+      653.2031875,
+      23.90838155975557
+     ],
+     "J3_msgs_per_done": [
+      40.136805555555554,
+      1.7792734019406
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.12739904284312178,
+      0.02942470605987206
+     ],
+     "jain_fairness": [
+      0.807826405636621,
+      0.04483440493469309
+     ],
+     "class_gap": [
+      0.2694396522072101,
+      0.04646173161753254
+     ],
+     "max_wait": [
+      1300.86725,
+      63.597657996025944
+     ],
+     "lateness": [
+      15631.2735,
+      786.4036412793247
+     ],
+     "messages": [
+      1444.925,
+      64.0538424698616
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      560.6013565705128,
+      23.734110594893174
+     ]
+    },
+    "deadline": {
+     "J1_in_time": [
+      0.25833333333333336,
+      0.0157409183834454
+     ],
+     "J2_mean_flow": [
+      643.9130972222222,
+      24.490748476822787
+     ],
+     "J3_msgs_per_done": [
+      39.485416666666666,
+      1.726142956923277
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.11677237784145679,
+      0.02737687254052221
+     ],
+     "jain_fairness": [
+      0.7747098334741286,
+      0.0429570864013756
+     ],
+     "class_gap": [
+      0.3192886830782998,
+      0.04472079071343796
+     ],
+     "max_wait": [
+      1339.53825,
+      64.97082356140767
+     ],
+     "lateness": [
+      15258.66225,
+      823.5935857327812
+     ],
+     "messages": [
+      1421.475,
+      62.14114644923796
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      551.427079326923,
+      24.31659529774035
+     ]
+    },
+    "arbiter_egal": {
+     "J1_in_time": [
+      0.3173611111111111,
+      0.018066384545723936
+     ],
+     "J2_mean_flow": [
+      650.1640069444445,
+      23.88886365351162
+     ],
+     "J3_msgs_per_done": [
+      17.946527777777778,
+      0.36323362282083227
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.18697530539635804,
+      0.0288283441377472
+     ],
+     "jain_fairness": [
+      0.863310671052658,
+      0.03942393230547804
+     ],
+     "class_gap": [
+      0.2657154470878727,
+      0.041857883649503276
+     ],
+     "max_wait": [
+      1512.18275,
+      65.74734826851133
+     ],
+     "lateness": [
+      15603.59425,
+      806.5375389126265
+     ],
+     "messages": [
+      646.075,
+      13.076410421549964
+     ],
+     "neg_msgs": [
+      194.35,
+      11.007980652748351
+     ],
+     "conflicts": [
+      26.975,
+      1.3398312082746344
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      26.975,
+      1.3398312082746344
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      558.1438691239316,
+      23.7201665174379
+     ]
+    },
+    "arbiter_nash": {
+     "J1_in_time": [
+      0.3159722222222222,
+      0.017071377235090144
+     ],
+     "J2_mean_flow": [
+      653.8754375,
+      23.166123153550842
+     ],
+     "J3_msgs_per_done": [
+      17.977083333333333,
+      0.36707649307570206
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.17682714207671302,
+      0.03032851820859836
+     ],
+     "jain_fairness": [
+      0.8384631502283896,
+      0.03831235963946757
+     ],
+     "class_gap": [
+      0.31168039776906215,
+      0.04709753973557212
+     ],
+     "max_wait": [
+      1559.5625,
+      65.51310811603376
+     ],
+     "lateness": [
+      15647.279,
+      767.511823000417
+     ],
+     "messages": [
+      647.175,
+      13.214753750725272
+     ],
+     "neg_msgs": [
+      195.3,
+      11.164061957218589
+     ],
+     "conflicts": [
+      27.2,
+      1.398663977900669
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      27.2,
+      1.398663977900669
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      561.4896380876069,
+      23.021006599565236
+     ]
+    },
+    "negotiation": {
+     "J1_in_time": [
+      0.3388888888888889,
+      0.018099221797992886
+     ],
+     "J2_mean_flow": [
+      648.3021805555555,
+      23.998831460557717
+     ],
+     "J3_msgs_per_done": [
+      22.333333333333332,
+      0.5114516903797229
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.1931356600271074,
+      0.028035367541081206
+     ],
+     "jain_fairness": [
+      0.8645508939849234,
+      0.035096216426991456
+     ],
+     "class_gap": [
+      0.29885190675393764,
+      0.04528143684330249
+     ],
+     "max_wait": [
+      1472.8605,
+      57.981403214178236
+     ],
+     "lateness": [
+      15551.63175,
+      794.9673262531954
+     ],
+     "messages": [
+      804,
+      18.412260853670027
+     ],
+     "neg_msgs": [
+      361.325,
+      17.83318148341772
+     ],
+     "conflicts": [
+      23.475,
+      0.9467374341551986
+     ],
+     "neg_rounds": [
+      29.45,
+      2.7682581582593104
+     ],
+     "neg_consensus": [
+      4.1,
+      0.5905074740619942
+     ],
+     "neg_arbitrated": [
+      19.375,
+      0.8614843332355246
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.8090277777777777,
+      0.07563130093257289
+     ],
+     "mean_wait_assign": [
+      557.2409350961539,
+      23.761287611741952
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.08055555555555556,
+      0.01593288789723337
+     ],
+     "J2_mean_flow": [
+      -4.9010069444444495,
+      5.209911588029919
+     ],
+     "J3_msgs_per_done": [
+      -17.803472222222222,
+      1.627262649735524
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.0657366171839856,
+      0.02873362044444469
+     ],
+     "jain_fairness": [
+      0.056724488348302356,
+      0.04176984355757462
+     ],
+     "class_gap": [
+      0.02941225454672756,
+      0.04258319675056269
+     ],
+     "max_wait": [
+      171.99325,
+      35.640775559855264
+     ],
+     "lateness": [
+      -79.64175000000037,
+      192.4500990854928
+     ],
+     "messages": [
+      -640.925,
+      58.58145539047887
+     ],
+     "neg_msgs": [
+      361.325,
+      17.83318148341772
+     ],
+     "conflicts": [
+      23.475,
+      0.9467374341551986
+     ],
+     "neg_rounds": [
+      29.45,
+      2.7682581582593104
+     ],
+     "neg_consensus": [
+      4.1,
+      0.5905074740619942
+     ],
+     "neg_arbitrated": [
+      19.375,
+      0.8614843332355246
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      0.8090277777777778,
+      0.07563130093257289
+     ],
+     "mean_wait_assign": [
+      -3.360421474358982,
+      5.109679729051231
+     ]
+    },
+    "target_better_J1": 39,
+    "target_better_egal": 20,
+    "param": 0.45
+   },
+   {
+    "n": 40,
+    "fifo": {
+     "J1_in_time": [
+      0.3333333333333333,
+      0.026226815233464422
+     ],
+     "J2_mean_flow": [
+      499.9954930555556,
+      22.613250463321194
+     ],
+     "J3_msgs_per_done": [
+      31.811805555555555,
+      1.6267267118389273
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.21618932675511623,
+      0.034892504941294866
+     ],
+     "jain_fairness": [
+      0.8895840555994038,
+      0.04185081787679156
+     ],
+     "class_gap": [
+      0.21870682178233666,
+      0.03627842571800956
+     ],
+     "max_wait": [
+      1209.7125,
+      76.0804990306583
+     ],
+     "lateness": [
+      10476.30525,
+      725.327654571182
+     ],
+     "messages": [
+      1145.225,
+      58.56216162620137
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      406.67992280982907,
+      22.40297298767066
+     ]
+    },
+    "deadline": {
+     "J1_in_time": [
+      0.33402777777777776,
+      0.024229973651249275
+     ],
+     "J2_mean_flow": [
+      485.66978472222223,
+      23.126073169434008
+     ],
+     "J3_msgs_per_done": [
+      31.446527777777778,
+      1.8167609149809552
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.21942753680713029,
+      0.03303579342524105
+     ],
+     "jain_fairness": [
+      0.8873227958449083,
+      0.032986734065647554
+     ],
+     "class_gap": [
+      0.24985346600648123,
+      0.04500842431630039
+     ],
+     "max_wait": [
+      1222.91675,
+      77.24667300291289
+     ],
+     "lateness": [
+      9924.19775,
+      751.358993168888
+     ],
+     "messages": [
+      1132.075,
+      65.40339293931437
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      393.15122061965815,
+      23.004606009949462
+     ]
+    },
+    "arbiter_egal": {
+     "J1_in_time": [
+      0.4041666666666667,
+      0.023144020714649806
+     ],
+     "J2_mean_flow": [
+      493.27264583333334,
+      20.902619452717474
+     ],
+     "J3_msgs_per_done": [
+      16.94375,
+      0.46098201001824585
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.2785568417650461,
+      0.037584779366788654
+     ],
+     "jain_fairness": [
+      0.9218433086092386,
+      0.027241587095292424
+     ],
+     "class_gap": [
+      0.22308703084429965,
+      0.04040118058453195
+     ],
+     "max_wait": [
+      1327.40575,
+      74.48627283648551
+     ],
+     "lateness": [
+      10272.2645,
+      672.5782389218729
+     ],
+     "messages": [
+      609.975,
+      16.59535236065685
+     ],
+     "neg_msgs": [
+      162.95,
+      13.701311631017536
+     ],
+     "conflicts": [
+      26.6,
+      1.6956679645950283
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      26.6,
+      1.6956679645950283
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      8.704148513061226e-17
+     ],
+     "mean_wait_assign": [
+      401.0633961004273,
+      20.89382431262509
+     ]
+    },
+    "arbiter_nash": {
+     "J1_in_time": [
+      0.4131944444444444,
+      0.023489343710809497
+     ],
+     "J2_mean_flow": [
+      491.95951388888886,
+      21.89957820196974
+     ],
+     "J3_msgs_per_done": [
+      16.957638888888887,
+      0.46703242685010954
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.29786498309538084,
+      0.03175075166459338
+     ],
+     "jain_fairness": [
+      0.9245640749977847,
+      0.02205604724707917
+     ],
+     "class_gap": [
+      0.25378589380549604,
+      0.050128954395521515
+     ],
+     "max_wait": [
+      1354.675,
+      71.35919007078745
+     ],
+     "lateness": [
+      10163.8895,
+      700.7389037345717
+     ],
+     "messages": [
+      610.475,
+      16.813167366603945
+     ],
+     "neg_msgs": [
+      162.85,
+      13.555237613897837
+     ],
+     "conflicts": [
+      26.675,
+      1.7037631877699435
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      26.675,
+      1.7037631877699435
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0000000000000004,
+      4.3094608050665607e-16
+     ],
+     "mean_wait_assign": [
+      399.42353846153844,
+      21.793701771468275
+     ]
+    },
+    "negotiation": {
+     "J1_in_time": [
+      0.43125,
+      0.023229043406509726
+     ],
+     "J2_mean_flow": [
+      491.5124930555556,
+      21.651058792428323
+     ],
+     "J3_msgs_per_done": [
+      20.820833333333333,
+      0.5235353617549762
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.2946562520082257,
+      0.03785107358409074
+     ],
+     "jain_fairness": [
+      0.9228123188006706,
+      0.02612745143649198
+     ],
+     "class_gap": [
+      0.24990340966241995,
+      0.05047534358336963
+     ],
+     "max_wait": [
+      1308.9025,
+      65.95613991291678
+     ],
+     "lateness": [
+      10228.4995,
+      697.394635734807
+     ],
+     "messages": [
+      749.55,
+      18.847273023179145
+     ],
+     "neg_msgs": [
+      311.625,
+      18.02728613831878
+     ],
+     "conflicts": [
+      22.625,
+      1.4547391606886182
+     ],
+     "neg_rounds": [
+      25.875,
+      2.6024939468882047
+     ],
+     "neg_consensus": [
+      6,
+      0.809346681763786
+     ],
+     "neg_arbitrated": [
+      16.625,
+      1.3475285544760098
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.717361111111111,
+      0.07180888611143285
+     ],
+     "mean_wait_assign": [
+      400.055140491453,
+      21.527486306118604
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.09791666666666667,
+      0.018899108493154484
+     ],
+     "J2_mean_flow": [
+      -8.483000000000004,
+      5.551882185061234
+     ],
+     "J3_msgs_per_done": [
+      -10.990972222222222,
+      1.370071078459386
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.07846692525310947,
+      0.03439642083731801
+     ],
+     "jain_fairness": [
+      0.03322826320126681,
+      0.04008065091402702
+     ],
+     "class_gap": [
+      0.031196587880083296,
+      0.045956544080576665
+     ],
+     "max_wait": [
+      99.18999999999997,
+      38.01190744047153
+     ],
+     "lateness": [
+      -247.80575,
+      201.71935908344915
+     ],
+     "messages": [
+      -395.675,
+      49.32255882453788
+     ],
+     "neg_msgs": [
+      311.625,
+      18.02728613831878
+     ],
+     "conflicts": [
+      22.625,
+      1.4547391606886182
+     ],
+     "neg_rounds": [
+      25.875,
+      2.6024939468882047
+     ],
+     "neg_consensus": [
+      6,
+      0.809346681763786
+     ],
+     "neg_arbitrated": [
+      16.625,
+      1.3475285544760098
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      0.717361111111111,
+      0.07180888611143285
+     ],
+     "mean_wait_assign": [
+      -6.624782318376077,
+      5.23322818321095
+     ]
+    },
+    "target_better_J1": 36,
+    "target_better_egal": 23,
+    "param": 0.6
+   },
+   {
+    "n": 40,
+    "fifo": {
+     "J1_in_time": [
+      0.41597222222222224,
+      0.028946646391080983
+     ],
+     "J2_mean_flow": [
+      376.94455555555555,
+      19.37733006362853
+     ],
+     "J3_msgs_per_done": [
+      24.568055555555556,
+      1.569720742615515
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.25773356249014145,
+      0.035276266476535895
+     ],
+     "jain_fairness": [
+      0.898342468608168,
+      0.024879944479846216
+     ],
+     "class_gap": [
+      0.2656440222546108,
+      0.03677769572010077
+     ],
+     "max_wait": [
+      1027.817,
+      84.34594556552312
+     ],
+     "lateness": [
+      6455.05375,
+      576.1870692517851
+     ],
+     "messages": [
+      884.45,
+      56.50994673415854
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      4.352074256530613e-17
+     ],
+     "mean_wait_assign": [
+      284.1715846688034,
+      19.338730197164974
+     ]
+    },
+    "deadline": {
+     "J1_in_time": [
+      0.42291666666666666,
+      0.029787776511034716
+     ],
+     "J2_mean_flow": [
+      363.6175833333333,
+      18.82947638914375
+     ],
+     "J3_msgs_per_done": [
+      23.954166666666666,
+      1.5378712215888557
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.2864342202345298,
+      0.034740515478318086
+     ],
+     "jain_fairness": [
+      0.9060026632626638,
+      0.02063192778840205
+     ],
+     "class_gap": [
+      0.28758856090589835,
+      0.03717008580731008
+     ],
+     "max_wait": [
+      1082.8654999999999,
+      79.67284121953877
+     ],
+     "lateness": [
+      5909.90525,
+      571.2005990191727
+     ],
+     "messages": [
+      862.35,
+      55.36336397719881
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      4.352074256530613e-17
+     ],
+     "mean_wait_assign": [
+      270.9248584401709,
+      18.741918341960858
+     ]
+    },
+    "arbiter_egal": {
+     "J1_in_time": [
+      0.49236111111111114,
+      0.028181650501279347
+     ],
+     "J2_mean_flow": [
+      372.30927777777777,
+      19.769590916218174
+     ],
+     "J3_msgs_per_done": [
+      15.661111111111111,
+      0.47606350711295337
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.2874680546062125,
+      0.0394060982827209
+     ],
+     "jain_fairness": [
+      0.8885737325815373,
+      0.028127455741777593
+     ],
+     "class_gap": [
+      0.32772270776179446,
+      0.03704226562140008
+     ],
+     "max_wait": [
+      1135.55175,
+      89.04967365086243
+     ],
+     "lateness": [
+      6378.595,
+      577.1043447754861
+     ],
+     "messages": [
+      563.8,
+      17.13828625606632
+     ],
+     "neg_msgs": [
+      128.5,
+      13.64927927091334
+     ],
+     "conflicts": [
+      22.775,
+      1.9045459718721305
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      22.775,
+      1.9045459718721305
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      279.70101308760684,
+      19.702389600560856
+     ]
+    },
+    "arbiter_nash": {
+     "J1_in_time": [
+      0.5006944444444444,
+      0.027739931126189252
+     ],
+     "J2_mean_flow": [
+      370.49719444444446,
+      19.55239989155786
+     ],
+     "J3_msgs_per_done": [
+      15.6125,
+      0.4820951129461478
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.3417016024910762,
+      0.03710022901813638
+     ],
+     "jain_fairness": [
+      0.9169926967515992,
+      0.018468338061098013
+     ],
+     "class_gap": [
+      0.3052976833183119,
+      0.041922651552160774
+     ],
+     "max_wait": [
+      1190.086,
+      82.13128483773268
+     ],
+     "lateness": [
+      6184.15975,
+      582.8996342535187
+     ],
+     "messages": [
+      562.05,
+      17.35542406606132
+     ],
+     "neg_msgs": [
+      128.2,
+      13.852041537955
+     ],
+     "conflicts": [
+      22.55,
+      1.880424365634469
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      22.55,
+      1.880424365634469
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      277.5072107371795,
+      19.44356787899555
+     ]
+    },
+    "negotiation": {
+     "J1_in_time": [
+      0.5236111111111111,
+      0.026839113296315265
+     ],
+     "J2_mean_flow": [
+      370.9797222222222,
+      19.539028839602192
+     ],
+     "J3_msgs_per_done": [
+      18.938194444444445,
+      0.611141998037764
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.32677954355585936,
+      0.0412146532360086
+     ],
+     "jain_fairness": [
+      0.9122883821100168,
+      0.025329753485024097
+     ],
+     "class_gap": [
+      0.31864892750158264,
+      0.04402473832608258
+     ],
+     "max_wait": [
+      1173.57,
+      76.30337309584749
+     ],
+     "lateness": [
+      6351.1235,
+      576.3047946274427
+     ],
+     "messages": [
+      681.775,
+      22.001111929359503
+     ],
+     "neg_msgs": [
+      253.125,
+      20.396244812119146
+     ],
+     "conflicts": [
+      20.075,
+      1.5901255473736207
+     ],
+     "neg_rounds": [
+      21.8,
+      2.2525246007364887
+     ],
+     "neg_consensus": [
+      6.8,
+      0.9754664367525769
+     ],
+     "neg_arbitrated": [
+      13.275,
+      1.3626121125363477
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.6013888888888888,
+      0.061601484377349816
+     ],
+     "mean_wait_assign": [
+      278.722781517094,
+      19.50716216174636
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.1076388888888889,
+      0.01881850417116796
+     ],
+     "J2_mean_flow": [
+      -5.964833333333331,
+      4.179157572542378
+     ],
+     "J3_msgs_per_done": [
+      -5.6298611111111105,
+      1.1655572070984552
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.06904598106571791,
+      0.035169283556834414
+     ],
+     "jain_fairness": [
+      0.013945913501848766,
+      0.024966833651023167
+     ],
+     "class_gap": [
+      0.053004905246971816,
+      0.04880310079011517
+     ],
+     "max_wait": [
+      145.75300000000001,
+      67.53546174934976
+     ],
+     "lateness": [
+      -103.93024999999983,
+      143.7292896745028
+     ],
+     "messages": [
+      -202.675,
+      41.96005945554439
+     ],
+     "neg_msgs": [
+      253.125,
+      20.396244812119146
+     ],
+     "conflicts": [
+      20.075,
+      1.5901255473736207
+     ],
+     "neg_rounds": [
+      21.8,
+      2.2525246007364887
+     ],
+     "neg_consensus": [
+      6.8,
+      0.9754664367525769
+     ],
+     "neg_arbitrated": [
+      13.275,
+      1.3626121125363477
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      0.601388888888889,
+      0.061601484377349816
+     ],
+     "mean_wait_assign": [
+      -5.4488031517094,
+      4.119881976178686
+     ]
+    },
+    "target_better_J1": 38,
+    "target_better_egal": 22,
+    "param": 0.75
+   },
+   {
+    "n": 40,
+    "fifo": {
+     "J1_in_time": [
+      0.5402777777777777,
+      0.03296486637802896
+     ],
+     "J2_mean_flow": [
+      260.8375486111111,
+      13.866781701163701
+     ],
+     "J3_msgs_per_done": [
+      16.23263888888889,
+      1.0459338956033428
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.2541780441780442,
+      0.04713726230319696
+     ],
+     "jain_fairness": [
+      0.8206802351093301,
+      0.0437578353382436
+     ],
+     "class_gap": [
+      0.44941719287222553,
+      0.0518309507575918
+     ],
+     "max_wait": [
+      717.3445,
+      90.17848558083753
+     ],
+     "lateness": [
+      3041.18375,
+      322.87613306221436
+     ],
+     "messages": [
+      584.375,
+      37.65362024172035
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      1.9997361111111112,
+      0.0005172222222222149
+     ],
+     "mean_wait_assign": [
+      168.1162689636752,
+      13.47790898311919
+     ]
+    },
+    "deadline": {
+     "J1_in_time": [
+      0.5423611111111111,
+      0.03652179329829424
+     ],
+     "J2_mean_flow": [
+      251.5905763888889,
+      13.354899568553993
+     ],
+     "J3_msgs_per_done": [
+      15.81875,
+      1.0200852391835797
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.33577620478936265,
+      0.05096510404862873
+     ],
+     "jain_fairness": [
+      0.9020000875353226,
+      0.02991310176998426
+     ],
+     "class_gap": [
+      0.3267804743052001,
+      0.05398731683901397
+     ],
+     "max_wait": [
+      755.4,
+      93.33506136998503
+     ],
+     "lateness": [
+      2480.532,
+      335.6062290680868
+     ],
+     "messages": [
+      569.475,
+      36.72306861060888
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      1.9997361111111112,
+      0.0005172222222222129
+     ],
+     "mean_wait_assign": [
+      158.97622702991453,
+      12.934400757417128
+     ]
+    },
+    "arbiter_egal": {
+     "J1_in_time": [
+      0.6236111111111111,
+      0.03143049205722309
+     ],
+     "J2_mean_flow": [
+      264.9724444444444,
+      13.470378237714472
+     ],
+     "J3_msgs_per_done": [
+      13.577083333333333,
+      0.46093254443738924
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.3681352675102675,
+      0.058490169312944075
+     ],
+     "jain_fairness": [
+      0.8837931941598708,
+      0.03814766737201064
+     ],
+     "class_gap": [
+      0.39200078064369187,
+      0.057945037366080504
+     ],
+     "max_wait": [
+      767.71775,
+      82.15116849781259
+     ],
+     "lateness": [
+      3280.7305,
+      338.14670165166706
+     ],
+     "messages": [
+      488.775,
+      16.59357159974601
+     ],
+     "neg_msgs": [
+      66.75,
+      12.91198217121382
+     ],
+     "conflicts": [
+      18.675,
+      1.6101322688142496
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      18.675,
+      1.6101322688142496
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      2.3477398211842023e-16
+     ],
+     "mean_wait_assign": [
+      172.2386752136752,
+      13.114152993851599
+     ]
+    },
+    "arbiter_nash": {
+     "J1_in_time": [
+      0.6222222222222222,
+      0.030749032623495404
+     ],
+     "J2_mean_flow": [
+      262.57902083333335,
+      13.775029375904715
+     ],
+     "J3_msgs_per_done": [
+      13.534027777777778,
+      0.46178096830633186
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.37496405276010536,
+      0.05591117061476995
+     ],
+     "jain_fairness": [
+      0.8989982552639232,
+      0.030052534347268428
+     ],
+     "class_gap": [
+      0.37326629623834834,
+      0.05569776338239491
+     ],
+     "max_wait": [
+      846.2905,
+      90.37179972989412
+     ],
+     "lateness": [
+      2976.06325,
+      352.4538892537866
+     ],
+     "messages": [
+      487.225,
+      16.624114859027948
+     ],
+     "neg_msgs": [
+      66.2,
+      12.816354231795865
+     ],
+     "conflicts": [
+      18.525,
+      1.4070678641625547
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      18.525,
+      1.4070678641625547
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      8.674456337696266e-17
+     ],
+     "mean_wait_assign": [
+      169.73317414529913,
+      13.347817972847725
+     ]
+    },
+    "negotiation": {
+     "J1_in_time": [
+      0.6527777777777778,
+      0.025935397130398656
+     ],
+     "J2_mean_flow": [
+      263.7404236111111,
+      13.783771625669669
+     ],
+     "J3_msgs_per_done": [
+      16.291666666666668,
+      0.42634928544607636
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.41281830377225115,
+      0.05429587702487804
+     ],
+     "jain_fairness": [
+      0.9106524612980544,
+      0.03127082722620543
+     ],
+     "class_gap": [
+      0.3690814086397442,
+      0.05507952271182839
+     ],
+     "max_wait": [
+      837.96825,
+      81.11645082856593
+     ],
+     "lateness": [
+      3218.89675,
+      332.37403148601567
+     ],
+     "messages": [
+      586.5,
+      15.348574276058745
+     ],
+     "neg_msgs": [
+      165.075,
+      13.837489574267027
+     ],
+     "conflicts": [
+      17.85,
+      1.4945875342166806
+     ],
+     "neg_rounds": [
+      17.625,
+      1.931762945323022
+     ],
+     "neg_consensus": [
+      8.25,
+      0.903515356814703
+     ],
+     "neg_arbitrated": [
+      9.6,
+      1.1570003656671184
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.484722222222222,
+      0.05409255943061842
+     ],
+     "mean_wait_assign": [
+      171.06286939102563,
+      13.342701594101458
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.1125,
+      0.02135041865400976
+     ],
+     "J2_mean_flow": [
+      2.9028749999999923,
+      4.104904946551495
+     ],
+     "J3_msgs_per_done": [
+      0.05902777777777777,
+      0.7435926029382675
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.15864025959420697,
+      0.047295161485623315
+     ],
+     "jain_fairness": [
+      0.08997222618872436,
+      0.03556806608060984
+     ],
+     "class_gap": [
+      -0.0803357842324813,
+      0.051449734654791156
+     ],
+     "max_wait": [
+      120.62374999999999,
+      49.28091168646504
+     ],
+     "lateness": [
+      177.713,
+      147.87597637378823
+     ],
+     "messages": [
+      2.125,
+      26.76933370577762
+     ],
+     "neg_msgs": [
+      165.075,
+      13.837489574267027
+     ],
+     "conflicts": [
+      17.85,
+      1.4945875342166806
+     ],
+     "neg_rounds": [
+      17.625,
+      1.931762945323022
+     ],
+     "neg_consensus": [
+      8.25,
+      0.903515356814703
+     ],
+     "neg_arbitrated": [
+      9.6,
+      1.1570003656671184
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      0.48498611111111106,
+      0.05411571725241453
+     ],
+     "mean_wait_assign": [
+      2.946600427350427,
+      3.877533390439229
+     ]
+    },
+    "target_better_J1": 37,
+    "target_better_egal": 30,
+    "param": 0.95
+   },
+   {
+    "n": 40,
+    "fifo": {
+     "J1_in_time": [
+      0.6881944444444444,
+      0.02794466923439632
+     ],
+     "J2_mean_flow": [
+      188.3607847222222,
+      10.340469286633859
+     ],
+     "J3_msgs_per_done": [
+      11.285416666666666,
+      0.22724786872274808
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.33274725274725275,
+      0.05034379318860924
+     ],
+     "jain_fairness": [
+      0.836952977720676,
+      0.03343380021267409
+     ],
+     "class_gap": [
+      0.5488919813734223,
+      0.054097205944180854
+     ],
+     "max_wait": [
+      377.27725,
+      43.99070945620336
+     ],
+     "lateness": [
+      1506.247,
+      276.771563375563
+     ],
+     "messages": [
+      406.275,
+      8.18092327401893
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      95.67551629273504,
+      9.910990924626311
+     ]
+    },
+    "deadline": {
+     "J1_in_time": [
+      0.7013888888888888,
+      0.030684079607735552
+     ],
+     "J2_mean_flow": [
+      181.59829166666665,
+      9.504536773646228
+     ],
+     "J3_msgs_per_done": [
+      11.239583333333334,
+      0.2231276096310034
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.43044691419691417,
+      0.04566555833380175
+     ],
+     "jain_fairness": [
+      0.9130007969601899,
+      0.021073461260705337
+     ],
+     "class_gap": [
+      0.40457188275074263,
+      0.04998545266028951
+     ],
+     "max_wait": [
+      438.80075,
+      54.292318212803224
+     ],
+     "lateness": [
+      1080.532,
+      234.1801181085245
+     ],
+     "messages": [
+      404.625,
+      8.032593946716123
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      89.13638568376068,
+      9.096528489864538
+     ]
+    },
+    "arbiter_egal": {
+     "J1_in_time": [
+      0.7673611111111112,
+      0.02328623273208446
+     ],
+     "J2_mean_flow": [
+      195.1105625,
+      11.021112403217074
+     ],
+     "J3_msgs_per_done": [
+      11.11875,
+      0.16434218054687275
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.47950265012765014,
+      0.04567040283615682
+     ],
+     "jain_fairness": [
+      0.9209213427310028,
+      0.016502274126919642
+     ],
+     "class_gap": [
+      0.4345070683577128,
+      0.042165175735295185
+     ],
+     "max_wait": [
+      538.49375,
+      77.0328509773273
+     ],
+     "lateness": [
+      1865.427,
+      320.23428901760553
+     ],
+     "messages": [
+      400.275,
+      5.916318499687418
+     ],
+     "neg_msgs": [
+      5.2,
+      2.3935139707562034
+     ],
+     "conflicts": [
+      15.85,
+      1.4896363693265924
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      15.85,
+      1.4896363693265924
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      8.704148513061226e-17
+     ],
+     "mean_wait_assign": [
+      102.18886084401709,
+      10.786646834505943
+     ]
+    },
+    "arbiter_nash": {
+     "J1_in_time": [
+      0.7875,
+      0.019253952945311247
+     ],
+     "J2_mean_flow": [
+      195.3618611111111,
+      12.190934547840445
+     ],
+     "J3_msgs_per_done": [
+      11.125694444444445,
+      0.159698002561086
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.538265762015762,
+      0.046433380895093614
+     ],
+     "jain_fairness": [
+      0.9435843332347871,
+      0.014784458926529614
+     ],
+     "class_gap": [
+      0.3750746355943977,
+      0.048001458255392614
+     ],
+     "max_wait": [
+      643.01225,
+      98.43340338290366
+     ],
+     "lateness": [
+      1716.1555,
+      356.54337217046447
+     ],
+     "messages": [
+      400.525,
+      5.749128092199095
+     ],
+     "neg_msgs": [
+      5.25,
+      2.6619594672211306
+     ],
+     "conflicts": [
+      15.6,
+      1.4344750134117232
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      15.6,
+      1.4344750134117232
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      2.3488385116483214e-16
+     ],
+     "mean_wait_assign": [
+      102.1956861645299,
+      11.929607793577812
+     ]
+    },
+    "negotiation": {
+     "J1_in_time": [
+      0.7868055555555555,
+      0.02001247582948141
+     ],
+     "J2_mean_flow": [
+      202.5085347222222,
+      12.676436641590895
+     ],
+     "J3_msgs_per_done": [
+      14.150694444444444,
+      0.3628698763290227
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.49975253912753914,
+      0.04943868503197865
+     ],
+     "jain_fairness": [
+      0.9225158179125632,
+      0.020479271259072864
+     ],
+     "class_gap": [
+      0.43564080078885237,
+      0.05038035477501456
+     ],
+     "max_wait": [
+      662.12425,
+      78.19973798247386
+     ],
+     "lateness": [
+      2134.9045,
+      391.1512732720331
+     ],
+     "messages": [
+      509.425,
+      13.063315547844814
+     ],
+     "neg_msgs": [
+      114.2,
+      14.51509970288235
+     ],
+     "conflicts": [
+      16.15,
+      1.5044409814501418
+     ],
+     "neg_rounds": [
+      18.525,
+      2.5196088371625645
+     ],
+     "neg_consensus": [
+      8.625,
+      1.084235462647085
+     ],
+     "neg_arbitrated": [
+      7.525,
+      1.0121092345019398
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.5145833333333334,
+      0.0699891343656268
+     ],
+     "mean_wait_assign": [
+      109.27105715811965,
+      12.386345097195985
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.09861111111111111,
+      0.02239293226975556
+     ],
+     "J2_mean_flow": [
+      14.147749999999998,
+      5.739840353866194
+     ],
+     "J3_msgs_per_done": [
+      2.865277777777778,
+      0.4408653332777518
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.1670052863802864,
+      0.04597163797253621
+     ],
+     "jain_fairness": [
+      0.08556284019188717,
+      0.02743229007487986
+     ],
+     "class_gap": [
+      -0.11325118058457001,
+      0.0526810248493681
+     ],
+     "max_wait": [
+      284.847,
+      61.771407928229486
+     ],
+     "lateness": [
+      628.6575,
+      206.95043067029073
+     ],
+     "messages": [
+      103.15,
+      15.871151997999064
+     ],
+     "neg_msgs": [
+      114.2,
+      14.51509970288235
+     ],
+     "conflicts": [
+      16.15,
+      1.5044409814501418
+     ],
+     "neg_rounds": [
+      18.525,
+      2.5196088371625645
+     ],
+     "neg_consensus": [
+      8.625,
+      1.084235462647085
+     ],
+     "neg_arbitrated": [
+      7.525,
+      1.0121092345019398
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      0.5145833333333332,
+      0.0699891343656268
+     ],
+     "mean_wait_assign": [
+      13.595540865384615,
+      5.463555604478827
+     ]
+    },
+    "target_better_J1": 36,
+    "target_better_egal": 30,
+    "param": 1.3
+   }
+  ]
+ },
+ "imbalance": {
+  "param": "study_share",
+  "rows": [
+   {
+    "n": 40,
+    "fifo": {
+     "J1_in_time": [
+      0.32222222222222224,
+      0.022295136788242804
+     ],
+     "J2_mean_flow": [
+      485.73997916666667,
+      20.536236992563087
+     ],
+     "J3_msgs_per_done": [
+      30.375,
+      1.7056333324879511
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.21091732205702793,
+      0.028564985014495448
+     ],
+     "jain_fairness": [
+      0.9068408828491177,
+      0.0252790869604783
+     ],
+     "class_gap": [
+      0.21027599765215865,
+      0.032634761113935415
+     ],
+     "max_wait": [
+      1210.8845,
+      78.40945628820734
+     ],
+     "lateness": [
+      10626.36875,
+      666.7850195627187
+     ],
+     "messages": [
+      1093.5,
+      61.40279996956624
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      394.36339316239315,
+      20.25104213222936
+     ]
+    },
+    "deadline": {
+     "J1_in_time": [
+      0.3229166666666667,
+      0.025319068292789553
+     ],
+     "J2_mean_flow": [
+      474.24864583333334,
+      21.236029427893158
+     ],
+     "J3_msgs_per_done": [
+      30.118055555555557,
+      1.6870545677345727
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.22077108757255817,
+      0.028421101913516957
+     ],
+     "jain_fairness": [
+      0.9038038200822658,
+      0.024232622595548852
+     ],
+     "class_gap": [
+      0.21765721679421368,
+      0.03470159585485846
+     ],
+     "max_wait": [
+      1209.607,
+      76.70956540698059
+     ],
+     "lateness": [
+      10195.71025,
+      703.4786592725724
+     ],
+     "messages": [
+      1084.25,
+      60.733964438444616
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      383.29666346153846,
+      21.04506521933421
+     ]
+    },
+    "arbiter_egal": {
+     "J1_in_time": [
+      0.39166666666666666,
+      0.020427134068875308
+     ],
+     "J2_mean_flow": [
+      483.62989583333336,
+      21.668864636173538
+     ],
+     "J3_msgs_per_done": [
+      16.84166666666667,
+      0.46960159240276333
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.2672091103341103,
+      0.03510581084090703
+     ],
+     "jain_fairness": [
+      0.9224175530797166,
+      0.022113502876715246
+     ],
+     "class_gap": [
+      0.22151613780096752,
+      0.036205184149679666
+     ],
+     "max_wait": [
+      1367.217,
+      83.89393472631635
+     ],
+     "lateness": [
+      10650.651749999999,
+      718.6362520836323
+     ],
+     "messages": [
+      606.3,
+      16.905657326499483
+     ],
+     "neg_msgs": [
+      163.85,
+      13.357225686918747
+     ],
+     "conflicts": [
+      24.7,
+      1.6189976006063844
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      24.7,
+      1.6189976006063844
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      393.3856343482906,
+      21.40043231280565
+     ]
+    },
+    "negotiation": {
+     "J1_in_time": [
+      0.4125,
+      0.019644737641390134
+     ],
+     "J2_mean_flow": [
+      478.1840833333333,
+      20.825116001327814
+     ],
+     "J3_msgs_per_done": [
+      21.37847222222222,
+      0.6249923541001141
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.2795826885532768,
+      0.03851368664311902
+     ],
+     "jain_fairness": [
+      0.9119988675785452,
+      0.028991740469464285
+     ],
+     "class_gap": [
+      0.2422447091951736,
+      0.04030733897842197
+     ],
+     "max_wait": [
+      1329.99475,
+      79.48297043279722
+     ],
+     "lateness": [
+      10444.01175,
+      687.3174537250032
+     ],
+     "messages": [
+      769.625,
+      22.499724747604105
+     ],
+     "neg_msgs": [
+      336.025,
+      21.30162875619295
+     ],
+     "conflicts": [
+      21.075,
+      1.051255061879944
+     ],
+     "neg_rounds": [
+      30.575,
+      2.546731192966931
+     ],
+     "neg_consensus": [
+      5.75,
+      0.8085856597978777
+     ],
+     "neg_arbitrated": [
+      15.325,
+      0.8344768205903408
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.8409722222222222,
+      0.0697716052795991
+     ],
+     "mean_wait_assign": [
+      388.7379671474359,
+      20.745339496347018
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.09027777777777778,
+      0.017733328959863504
+     ],
+     "J2_mean_flow": [
+      -7.5558958333333335,
+      4.739756223966253
+     ],
+     "J3_msgs_per_done": [
+      -8.996527777777779,
+      1.3206554204086443
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.06866536649624885,
+      0.03030151454006008
+     ],
+     "jain_fairness": [
+      0.0051579847294275505,
+      0.025717189727334975
+     ],
+     "class_gap": [
+      0.03196871154301495,
+      0.04371941875036203
+     ],
+     "max_wait": [
+      119.11025,
+      41.59737721036794
+     ],
+     "lateness": [
+      -182.35700000000014,
+      173.16989428647688
+     ],
+     "messages": [
+      -323.875,
+      47.54359513471118
+     ],
+     "neg_msgs": [
+      336.025,
+      21.30162875619295
+     ],
+     "conflicts": [
+      21.075,
+      1.051255061879944
+     ],
+     "neg_rounds": [
+      30.575,
+      2.546731192966931
+     ],
+     "neg_consensus": [
+      5.75,
+      0.8085856597978777
+     ],
+     "neg_arbitrated": [
+      15.325,
+      0.8344768205903408
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      0.8409722222222222,
+      0.0697716052795991
+     ],
+     "mean_wait_assign": [
+      -5.625426014957268,
+      4.5520464483911525
+     ]
+    },
+    "target_better_J1": 37,
+    "target_better_egal": 26,
+    "param": 0.4
+   },
+   {
+    "n": 40,
+    "fifo": {
+     "J1_in_time": [
+      0.3333333333333333,
+      0.026226815233464422
+     ],
+     "J2_mean_flow": [
+      499.9954930555556,
+      22.613250463321194
+     ],
+     "J3_msgs_per_done": [
+      31.811805555555555,
+      1.6267267118389273
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.21618932675511623,
+      0.034892504941294866
+     ],
+     "jain_fairness": [
+      0.8895840555994038,
+      0.04185081787679156
+     ],
+     "class_gap": [
+      0.21870682178233666,
+      0.03627842571800956
+     ],
+     "max_wait": [
+      1209.7125,
+      76.0804990306583
+     ],
+     "lateness": [
+      10476.30525,
+      725.327654571182
+     ],
+     "messages": [
+      1145.225,
+      58.56216162620137
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      406.67992280982907,
+      22.40297298767066
+     ]
+    },
+    "deadline": {
+     "J1_in_time": [
+      0.33402777777777776,
+      0.024229973651249275
+     ],
+     "J2_mean_flow": [
+      485.66978472222223,
+      23.126073169434008
+     ],
+     "J3_msgs_per_done": [
+      31.446527777777778,
+      1.8167609149809552
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.21942753680713029,
+      0.03303579342524105
+     ],
+     "jain_fairness": [
+      0.8873227958449083,
+      0.032986734065647554
+     ],
+     "class_gap": [
+      0.24985346600648123,
+      0.04500842431630039
+     ],
+     "max_wait": [
+      1222.91675,
+      77.24667300291289
+     ],
+     "lateness": [
+      9924.19775,
+      751.358993168888
+     ],
+     "messages": [
+      1132.075,
+      65.40339293931437
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      393.15122061965815,
+      23.004606009949462
+     ]
+    },
+    "arbiter_egal": {
+     "J1_in_time": [
+      0.4041666666666667,
+      0.023144020714649806
+     ],
+     "J2_mean_flow": [
+      493.27264583333334,
+      20.902619452717474
+     ],
+     "J3_msgs_per_done": [
+      16.94375,
+      0.46098201001824585
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.2785568417650461,
+      0.037584779366788654
+     ],
+     "jain_fairness": [
+      0.9218433086092386,
+      0.027241587095292424
+     ],
+     "class_gap": [
+      0.22308703084429965,
+      0.04040118058453195
+     ],
+     "max_wait": [
+      1327.40575,
+      74.48627283648551
+     ],
+     "lateness": [
+      10272.2645,
+      672.5782389218729
+     ],
+     "messages": [
+      609.975,
+      16.59535236065685
+     ],
+     "neg_msgs": [
+      162.95,
+      13.701311631017536
+     ],
+     "conflicts": [
+      26.6,
+      1.6956679645950283
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      26.6,
+      1.6956679645950283
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      8.704148513061226e-17
+     ],
+     "mean_wait_assign": [
+      401.0633961004273,
+      20.89382431262509
+     ]
+    },
+    "negotiation": {
+     "J1_in_time": [
+      0.43125,
+      0.023229043406509726
+     ],
+     "J2_mean_flow": [
+      491.5124930555556,
+      21.651058792428323
+     ],
+     "J3_msgs_per_done": [
+      20.820833333333333,
+      0.5235353617549762
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.2946562520082257,
+      0.03785107358409074
+     ],
+     "jain_fairness": [
+      0.9228123188006706,
+      0.02612745143649198
+     ],
+     "class_gap": [
+      0.24990340966241995,
+      0.05047534358336963
+     ],
+     "max_wait": [
+      1308.9025,
+      65.95613991291678
+     ],
+     "lateness": [
+      10228.4995,
+      697.394635734807
+     ],
+     "messages": [
+      749.55,
+      18.847273023179145
+     ],
+     "neg_msgs": [
+      311.625,
+      18.02728613831878
+     ],
+     "conflicts": [
+      22.625,
+      1.4547391606886182
+     ],
+     "neg_rounds": [
+      25.875,
+      2.6024939468882047
+     ],
+     "neg_consensus": [
+      6,
+      0.809346681763786
+     ],
+     "neg_arbitrated": [
+      16.625,
+      1.3475285544760098
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.717361111111111,
+      0.07180888611143285
+     ],
+     "mean_wait_assign": [
+      400.055140491453,
+      21.527486306118604
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.09791666666666667,
+      0.018899108493154484
+     ],
+     "J2_mean_flow": [
+      -8.483000000000004,
+      5.551882185061234
+     ],
+     "J3_msgs_per_done": [
+      -10.990972222222222,
+      1.370071078459386
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.07846692525310947,
+      0.03439642083731801
+     ],
+     "jain_fairness": [
+      0.03322826320126681,
+      0.04008065091402702
+     ],
+     "class_gap": [
+      0.031196587880083296,
+      0.045956544080576665
+     ],
+     "max_wait": [
+      99.18999999999997,
+      38.01190744047153
+     ],
+     "lateness": [
+      -247.80575,
+      201.71935908344915
+     ],
+     "messages": [
+      -395.675,
+      49.32255882453788
+     ],
+     "neg_msgs": [
+      311.625,
+      18.02728613831878
+     ],
+     "conflicts": [
+      22.625,
+      1.4547391606886182
+     ],
+     "neg_rounds": [
+      25.875,
+      2.6024939468882047
+     ],
+     "neg_consensus": [
+      6,
+      0.809346681763786
+     ],
+     "neg_arbitrated": [
+      16.625,
+      1.3475285544760098
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      0.717361111111111,
+      0.07180888611143285
+     ],
+     "mean_wait_assign": [
+      -6.624782318376077,
+      5.23322818321095
+     ]
+    },
+    "target_better_J1": 36,
+    "target_better_egal": 23,
+    "param": 0.55
+   },
+   {
+    "n": 40,
+    "fifo": {
+     "J1_in_time": [
+      0.32708333333333334,
+      0.029012214505876304
+     ],
+     "J2_mean_flow": [
+      510.59809027777777,
+      20.918638602857772
+     ],
+     "J3_msgs_per_done": [
+      32.47638888888889,
+      1.4816000039216946
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.15764880784577187,
+      0.04538516134970467
+     ],
+     "jain_fairness": [
+      0.7779242726136137,
+      0.05725997103482505
+     ],
+     "class_gap": [
+      0.3354936387880541,
+      0.055484265728577974
+     ],
+     "max_wait": [
+      1210.79675,
+      63.54711977596626
+     ],
+     "lateness": [
+      10156.35475,
+      640.4051406486803
+     ],
+     "messages": [
+      1169.15,
+      53.33760014118101
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      416.8113218482906,
+      20.783307935563652
+     ]
+    },
+    "deadline": {
+     "J1_in_time": [
+      0.33819444444444446,
+      0.028972891443350295
+     ],
+     "J2_mean_flow": [
+      497.0230763888889,
+      20.839470742548503
+     ],
+     "J3_msgs_per_done": [
+      31.605555555555554,
+      1.5083063888712125
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.19520955549874314,
+      0.04455171710676627
+     ],
+     "jain_fairness": [
+      0.8332330781318031,
+      0.04701096588345539
+     ],
+     "class_gap": [
+      0.3116097409455533,
+      0.058574401446484826
+     ],
+     "max_wait": [
+      1229.057,
+      63.31394159724963
+     ],
+     "lateness": [
+      9613.742,
+      661.6398709300182
+     ],
+     "messages": [
+      1137.8,
+      54.29902999936367
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      403.3654014423077,
+      20.738180204043594
+     ]
+    },
+    "arbiter_egal": {
+     "J1_in_time": [
+      0.4152777777777778,
+      0.024499999999999997
+     ],
+     "J2_mean_flow": [
+      508.47068055555553,
+      20.107728707616513
+     ],
+     "J3_msgs_per_done": [
+      17.020833333333332,
+      0.3844012185858273
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.18100134265895135,
+      0.05130663271052333
+     ],
+     "jain_fairness": [
+      0.797343724382917,
+      0.05081472486992685
+     ],
+     "class_gap": [
+      0.37886792079084747,
+      0.05704225600153745
+     ],
+     "max_wait": [
+      1274.461,
+      62.12890889149719
+     ],
+     "lateness": [
+      10174.973,
+      623.4039117211906
+     ],
+     "messages": [
+      612.75,
+      13.838443869089787
+     ],
+     "neg_msgs": [
+      166.75,
+      11.468834626600371
+     ],
+     "conflicts": [
+      28.35,
+      1.7140843709599685
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      28.35,
+      1.7140843709599685
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      415.49200614316237,
+      20.092463774385017
+     ]
+    },
+    "negotiation": {
+     "J1_in_time": [
+      0.43819444444444444,
+      0.023674666849342368
+     ],
+     "J2_mean_flow": [
+      504.35088194444444,
+      19.994519237399093
+     ],
+     "J3_msgs_per_done": [
+      19.528472222222224,
+      0.40541214239756945
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.24872817955298426,
+      0.05226076764737866
+     ],
+     "jain_fairness": [
+      0.8386624063364915,
+      0.05204572885232884
+     ],
+     "class_gap": [
+      0.351899308699504,
+      0.05136969421179079
+     ],
+     "max_wait": [
+      1265.002,
+      60.640552899355455
+     ],
+     "lateness": [
+      10040.64325,
+      625.6492841890308
+     ],
+     "messages": [
+      703.025,
+      14.594837126312502
+     ],
+     "neg_msgs": [
+      264.925,
+      14.043987773767945
+     ],
+     "conflicts": [
+      24.475,
+      1.3662218068970446
+     ],
+     "neg_rounds": [
+      17.5,
+      1.9511853070798022
+     ],
+     "neg_consensus": [
+      5.05,
+      0.8792035440072291
+     ],
+     "neg_arbitrated": [
+      19.425,
+      1.3588116131384806
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.477777777777778,
+      0.0523521025373
+     ],
+     "mean_wait_assign": [
+      411.80855021367523,
+      19.901999642854513
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.11111111111111112,
+      0.020722659497536478
+     ],
+     "J2_mean_flow": [
+      -6.2472083333333215,
+      4.938550888678621
+     ],
+     "J3_msgs_per_done": [
+      -12.947916666666666,
+      1.2388081286438255
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.09107937170721239,
+      0.04713246164991376
+     ],
+     "jain_fairness": [
+      0.06073813372287763,
+      0.04902005052599301
+     ],
+     "class_gap": [
+      0.016405669911449913,
+      0.06130929607956614
+     ],
+     "max_wait": [
+      54.20524999999998,
+      39.29560713290205
+     ],
+     "lateness": [
+      -115.7115000000003,
+      191.9535597823334
+     ],
+     "messages": [
+      -466.125,
+      44.597092631177716
+     ],
+     "neg_msgs": [
+      264.925,
+      14.043987773767945
+     ],
+     "conflicts": [
+      24.475,
+      1.3662218068970446
+     ],
+     "neg_rounds": [
+      17.5,
+      1.9511853070798022
+     ],
+     "neg_consensus": [
+      5.05,
+      0.8792035440072291
+     ],
+     "neg_arbitrated": [
+      19.425,
+      1.3588116131384806
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      0.47777777777777775,
+      0.0523521025373
+     ],
+     "mean_wait_assign": [
+      -5.002771634615383,
+      4.845581391003992
+     ]
+    },
+    "target_better_J1": 37,
+    "target_better_egal": 23,
+    "param": 0.7
+   },
+   {
+    "n": 40,
+    "fifo": {
+     "J1_in_time": [
+      0.34305555555555556,
+      0.026121551831494814
+     ],
+     "J2_mean_flow": [
+      521.0947013888889,
+      20.329832347768996
+     ],
+     "J3_msgs_per_done": [
+      33.15555555555556,
+      1.364993187538296
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.1137436353968612,
+      0.049094274958424174
+     ],
+     "jain_fairness": [
+      0.6741235892838705,
+      0.06975755610207714
+     ],
+     "class_gap": [
+      0.4373538763151527,
+      0.07523945335491332
+     ],
+     "max_wait": [
+      1199.62575,
+      64.64762280435475
+     ],
+     "lateness": [
+      9873.51975,
+      625.0924584448856
+     ],
+     "messages": [
+      1193.6,
+      49.13975475137865
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      1.9999999999999998,
+      3.0464519795714293e-16
+     ],
+     "mean_wait_assign": [
+      425.7407868589744,
+      20.070412253154885
+     ]
+    },
+    "deadline": {
+     "J1_in_time": [
+      0.3506944444444444,
+      0.02670692851797446
+     ],
+     "J2_mean_flow": [
+      509.59750694444443,
+      18.8826653676117
+     ],
+     "J3_msgs_per_done": [
+      32.44097222222222,
+      1.4289744528862036
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.12986268262234613,
+      0.05175585712677084
+     ],
+     "jain_fairness": [
+      0.7323062195036185,
+      0.05094505419679796
+     ],
+     "class_gap": [
+      0.463453266609899,
+      0.07574273863299032
+     ],
+     "max_wait": [
+      1228.74175,
+      63.10756617491934
+     ],
+     "lateness": [
+      9426.65675,
+      581.2184586108904
+     ],
+     "messages": [
+      1167.875,
+      51.443080303903315
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      414.2559049145299,
+      18.65462786168404
+     ]
+    },
+    "arbiter_egal": {
+     "J1_in_time": [
+      0.4583333333333333,
+      0.021265703282963042
+     ],
+     "J2_mean_flow": [
+      519.1659027777778,
+      19.061620447912123
+     ],
+     "J3_msgs_per_done": [
+      17.12986111111111,
+      0.35307390130672456
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.21154554312020943,
+      0.06448686389994919
+     ],
+     "jain_fairness": [
+      0.7562001462456083,
+      0.06290536023667069
+     ],
+     "class_gap": [
+      0.4828891617088572,
+      0.07646368367356503
+     ],
+     "max_wait": [
+      1246.92825,
+      58.93920257983517
+     ],
+     "lateness": [
+      9977.58675,
+      592.9723260365191
+     ],
+     "messages": [
+      616.675,
+      12.710660447042079
+     ],
+     "neg_msgs": [
+      171.1,
+      10.898321282162255
+     ],
+     "conflicts": [
+      28.925,
+      1.6716626990775318
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      28.925,
+      1.6716626990775318
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      8.704148513061226e-17
+     ],
+     "mean_wait_assign": [
+      424.4743159722222,
+      18.84418612571579
+     ]
+    },
+    "negotiation": {
+     "J1_in_time": [
+      0.4638888888888889,
+      0.02154973193573548
+     ],
+     "J2_mean_flow": [
+      518.8089097222222,
+      18.86246398627742
+     ],
+     "J3_msgs_per_done": [
+      18.709027777777777,
+      0.44237743340476415
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.23136322895680514,
+      0.0664721036470813
+     ],
+     "jain_fairness": [
+      0.7833326667129301,
+      0.05563110769453109
+     ],
+     "class_gap": [
+      0.48317426894084986,
+      0.07592330943417203
+     ],
+     "max_wait": [
+      1250.00975,
+      68.49251573410005
+     ],
+     "lateness": [
+      9944.1455,
+      581.9064654503059
+     ],
+     "messages": [
+      673.525,
+      15.925587602571513
+     ],
+     "neg_msgs": [
+      232.75,
+      15.490352315935064
+     ],
+     "conflicts": [
+      26.25,
+      1.522663489601068
+     ],
+     "neg_rounds": [
+      11.1,
+      2.1456956555284923
+     ],
+     "neg_consensus": [
+      3.9,
+      1.0357088988113035
+     ],
+     "neg_arbitrated": [
+      22.35,
+      1.8348218945214776
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.3048611111111112,
+      0.059337063695862544
+     ],
+     "mean_wait_assign": [
+      424.3236535790598,
+      18.644137619787
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.12083333333333333,
+      0.01824039943568349
+     ],
+     "J2_mean_flow": [
+      -2.285791666666681,
+      5.117003423796871
+     ],
+     "J3_msgs_per_done": [
+      -14.446527777777778,
+      1.1646015003501236
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.11761959355994395,
+      0.051592691399999495
+     ],
+     "jain_fairness": [
+      0.10920907742905955,
+      0.05395397562913526
+     ],
+     "class_gap": [
+      0.04582039262569713,
+      0.07964494836107253
+     ],
+     "max_wait": [
+      50.384,
+      31.924846211251527
+     ],
+     "lateness": [
+      70.62574999999985,
+      175.4044630956627
+     ],
+     "messages": [
+      -520.075,
+      41.92565401260445
+     ],
+     "neg_msgs": [
+      232.75,
+      15.490352315935064
+     ],
+     "conflicts": [
+      26.25,
+      1.522663489601068
+     ],
+     "neg_rounds": [
+      11.1,
+      2.1456956555284923
+     ],
+     "neg_consensus": [
+      3.9,
+      1.0357088988113035
+     ],
+     "neg_arbitrated": [
+      22.35,
+      1.8348218945214776
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      0.3048611111111113,
+      0.05933706369586259
+     ],
+     "mean_wait_assign": [
+      -1.4171332799145433,
+      5.020424133663207
+     ]
+    },
+    "target_better_J1": 38,
+    "target_better_egal": 19,
+    "param": 0.82
+   }
+  ]
+ },
+ "egoist": {
+  "param": "rate",
+  "rows": [
+   {
+    "n": 40,
+    "fifo": {
+     "J1_in_time": [
+      0.3368055555555556,
+      0.023489343710809497
+     ],
+     "J2_mean_flow": [
+      575.0842847222223,
+      29.8056709635822
+     ],
+     "J3_msgs_per_done": [
+      40.139583333333334,
+      2.1210371631575082
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.21412912745149587,
+      0.03482291102003054
+     ],
+     "jain_fairness": [
+      0.8842912550432427,
+      0.030594010221273754
+     ],
+     "class_gap": [
+      0.2557457199233515,
+      0.03658457107908045
+     ],
+     "max_wait": [
+      1663.537,
+      117.10339627542673
+     ],
+     "lateness": [
+      13194.90675,
+      980.5071472180387
+     ],
+     "messages": [
+      1445.025,
+      76.3573378736703
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      481.8219580662393,
+      29.731248554511392
+     ],
+     "study_in_time": [
+      0.3165075011763412,
+      0.02562268959760306
+     ],
+     "coop_in_time": [
+      0.35775162337662336,
+      0.04261774310482093
+     ],
+     "rep_study": [
+      0.5,
+      0.0
+     ],
+     "rep_coop": [
+      0.5,
+      0.0
+     ]
+    },
+    "negotiation_nosanc": {
+     "J1_in_time": [
+      0.4027777777777778,
+      0.02331171838350338
+     ],
+     "J2_mean_flow": [
+      582.7705694444444,
+      30.0559230726375
+     ],
+     "J3_msgs_per_done": [
+      25.606944444444444,
+      0.7794052676908274
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.2692324064824065,
+      0.03596939386477093
+     ],
+     "jain_fairness": [
+      0.9138564416921032,
+      0.024272101543644346
+     ],
+     "class_gap": [
+      0.24580535346296217,
+      0.044438545846291956
+     ],
+     "max_wait": [
+      1751.56325,
+      119.61788892181669
+     ],
+     "lateness": [
+      13591.7245,
+      994.3726212125279
+     ],
+     "messages": [
+      921.85,
+      28.058589636869783
+     ],
+     "neg_msgs": [
+      455.225,
+      27.923716139713243
+     ],
+     "conflicts": [
+      19.325,
+      1.2041163479860155
+     ],
+     "neg_rounds": [
+      35.825,
+      3.6948479410785375
+     ],
+     "neg_consensus": [
+      3.125,
+      0.6552935337576706
+     ],
+     "neg_arbitrated": [
+      16.2,
+      1.1122914209541512
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.9895833333333335,
+      0.10279745470762056
+     ],
+     "mean_wait_assign": [
+      491.49169017094016,
+      30.04187718934626
+     ],
+     "study_in_time": [
+      0.4189856935869353,
+      0.025414768695648002
+     ],
+     "coop_in_time": [
+      0.38138753607503606,
+      0.03958910647130532
+     ],
+     "rep_study": [
+      0.5,
+      0.0
+     ],
+     "rep_coop": [
+      0.642575,
+      0.025181754979980948
+     ]
+    },
+    "negotiation": {
+     "J1_in_time": [
+      0.41041666666666665,
+      0.02166295853651125
+     ],
+     "J2_mean_flow": [
+      569.1486736111111,
+      30.214978579797762
+     ],
+     "J3_msgs_per_done": [
+      23.04861111111111,
+      0.6163132014249832
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.29153473306505345,
+      0.02868399898199369
+     ],
+     "jain_fairness": [
+      0.9198378513533559,
+      0.02139496340620783
+     ],
+     "class_gap": [
+      0.26409189031156993,
+      0.0460528667403103
+     ],
+     "max_wait": [
+      1751.73525,
+      112.93328903875404
+     ],
+     "lateness": [
+      13059.88875,
+      1000.6098601697488
+     ],
+     "messages": [
+      829.75,
+      22.187275251299404
+     ],
+     "neg_msgs": [
+      363.275,
+      20.527281408546067
+     ],
+     "conflicts": [
+      19.375,
+      1.135272869040517
+     ],
+     "neg_rounds": [
+      20.475,
+      2.3622253686529766
+     ],
+     "neg_consensus": [
+      3.15,
+      0.6641123630600704
+     ],
+     "neg_arbitrated": [
+      16.225,
+      1.171147574401126
+     ],
+     "sanctions_applied": [
+      17.975,
+      2.082429787654993
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.563888888888889,
+      0.06495414653633262
+     ],
+     "mean_wait_assign": [
+      477.96890170940173,
+      30.14542208364424
+     ],
+     "study_in_time": [
+      0.39747832195399163,
+      0.02728290181185962
+     ],
+     "coop_in_time": [
+      0.4287131618381618,
+      0.03670015355357186
+     ],
+     "rep_study": [
+      0.067125,
+      0.02274589613872898
+     ],
+     "rep_coop": [
+      0.730025,
+      0.01862988168961979
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.007638888888888887,
+      0.01102545240181859
+     ],
+     "J2_mean_flow": [
+      -13.621895833333348,
+      4.159228976835714
+     ],
+     "J3_msgs_per_done": [
+      -2.558333333333333,
+      0.5139895378451248
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.022302326582646945,
+      0.022719336972777216
+     ],
+     "jain_fairness": [
+      0.0059814096612527375,
+      0.020365259189447767
+     ],
+     "class_gap": [
+      0.01828653684860778,
+      0.03951445753946775
+     ],
+     "max_wait": [
+      0.17200000000002547,
+      61.430571157267806
+     ],
+     "lateness": [
+      -531.8357500000001,
+      149.04718204050556
+     ],
+     "messages": [
+      -92.1,
+      18.503623362424495
+     ],
+     "neg_msgs": [
+      -91.95,
+      18.29027506487308
+     ],
+     "conflicts": [
+      0.05,
+      0.5699229817512232
+     ],
+     "neg_rounds": [
+      -15.35,
+      2.7311815983337544
+     ],
+     "neg_consensus": [
+      0.025,
+      0.30175040628358346
+     ],
+     "neg_arbitrated": [
+      0.025,
+      0.5458101247757249
+     ],
+     "sanctions_applied": [
+      17.975,
+      2.082429787654993
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      -0.42569444444444426,
+      0.07556092225263165
+     ],
+     "mean_wait_assign": [
+      -13.52278846153845,
+      4.2215136117967065
+     ],
+     "study_in_time": [
+      -0.021507371632943716,
+      0.015010214516412587
+     ],
+     "coop_in_time": [
+      0.04732562576312577,
+      0.024583211636132807
+     ],
+     "rep_study": [
+      -0.432875,
+      0.022745896138728985
+     ],
+     "rep_coop": [
+      0.08745000000000001,
+      0.017423256897695017
+     ]
+    },
+    "target_better_J1": 16,
+    "target_better_egal": 14,
+    "param": 1.2
+   },
+   {
+    "n": 40,
+    "fifo": {
+     "J1_in_time": [
+      0.34652777777777777,
+      0.026225909595755166
+     ],
+     "J2_mean_flow": [
+      515.4871875,
+      22.9518843811283
+     ],
+     "J3_msgs_per_done": [
+      34.34861111111111,
+      1.849911743807402
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.20437284572152992,
+      0.0328592804015252
+     ],
+     "jain_fairness": [
+      0.8658719108317249,
+      0.0375185899496455
+     ],
+     "class_gap": [
+      0.27692608903936133,
+      0.029562082488754922
+     ],
+     "max_wait": [
+      1305.891,
+      81.07825469001307
+     ],
+     "lateness": [
+      11073.423,
+      731.1399155943873
+     ],
+     "messages": [
+      1236.55,
+      66.59682277706646
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      422.7945862713675,
+      22.757952099967724
+     ],
+     "study_in_time": [
+      0.3409947014125403,
+      0.032280251155468585
+     ],
+     "coop_in_time": [
+      0.3430626665001665,
+      0.042841924286805645
+     ],
+     "rep_study": [
+      0.5,
+      0.0
+     ],
+     "rep_coop": [
+      0.5,
+      0.0
+     ]
+    },
+    "negotiation_nosanc": {
+     "J1_in_time": [
+      0.42430555555555555,
+      0.021881142695626073
+     ],
+     "J2_mean_flow": [
+      521.9945972222222,
+      21.98476432243348
+     ],
+     "J3_msgs_per_done": [
+      23.985416666666666,
+      0.7678106787136962
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.2604836136086136,
+      0.03515613173721554
+     ],
+     "jain_fairness": [
+      0.9002586749365964,
+      0.03473492370989605
+     ],
+     "class_gap": [
+      0.26413905354191736,
+      0.03148838455054731
+     ],
+     "max_wait": [
+      1429.49825,
+      85.64553951587142
+     ],
+     "lateness": [
+      11481.716,
+      719.025835650423
+     ],
+     "messages": [
+      863.475,
+      27.641184433693066
+     ],
+     "neg_msgs": [
+      419.225,
+      26.513505043995007
+     ],
+     "conflicts": [
+      21.275,
+      1.2296148969786413
+     ],
+     "neg_rounds": [
+      39.1,
+      3.779138363335056
+     ],
+     "neg_consensus": [
+      4.3,
+      0.7726095640500047
+     ],
+     "neg_arbitrated": [
+      16.975,
+      1.0397134590468071
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      3.073611111111111,
+      0.10515239810917378
+     ],
+     "mean_wait_assign": [
+      430.6804767628205,
+      22.025715662658506
+     ],
+     "study_in_time": [
+      0.46300762137759044,
+      0.026660409888783806
+     ],
+     "coop_in_time": [
+      0.36213401182151184,
+      0.03888351772690382
+     ],
+     "rep_study": [
+      0.5,
+      0.0
+     ],
+     "rep_coop": [
+      0.6955,
+      0.024836319311103184
+     ]
+    },
+    "negotiation": {
+     "J1_in_time": [
+      0.4388888888888889,
+      0.023490354853218043
+     ],
+     "J2_mean_flow": [
+      505.27063194444446,
+      22.448221107662278
+     ],
+     "J3_msgs_per_done": [
+      21.19236111111111,
+      0.5056468240265611
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.294925162771525,
+      0.03337541210214339
+     ],
+     "jain_fairness": [
+      0.9137681403030383,
+      0.027734897545972522
+     ],
+     "class_gap": [
+      0.28388902726549115,
+      0.043663621422042956
+     ],
+     "max_wait": [
+      1414.955,
+      81.8535163861883
+     ],
+     "lateness": [
+      10811.691,
+      727.3053321207263
+     ],
+     "messages": [
+      762.925,
+      18.2032856649562
+     ],
+     "neg_msgs": [
+      317.225,
+      16.74999490164484
+     ],
+     "conflicts": [
+      21.675,
+      1.3579051645447981
+     ],
+     "neg_rounds": [
+      23.95,
+      2.4330552493015536
+     ],
+     "neg_consensus": [
+      3.7,
+      0.7024940185893729
+     ],
+     "neg_arbitrated": [
+      17.975,
+      1.1370068556273483
+     ],
+     "sanctions_applied": [
+      20.825,
+      2.2576433764845625
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.660416666666667,
+      0.06751560015173763
+     ],
+     "mean_wait_assign": [
+      414.07432371794874,
+      22.39702931967543
+     ],
+     "study_in_time": [
+      0.4149471844748632,
+      0.02980590427555047
+     ],
+     "coop_in_time": [
+      0.45255439005439,
+      0.046401198630663464
+     ],
+     "rep_study": [
+      0.057725,
+      0.015401747086213703
+     ],
+     "rep_coop": [
+      0.7517625,
+      0.016684555348377636
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.014583333333333334,
+      0.011855879001080255
+     ],
+     "J2_mean_flow": [
+      -16.723965277777776,
+      4.805339840531211
+     ],
+     "J3_msgs_per_done": [
+      -2.7930555555555556,
+      0.46597326036628434
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.03444154916291139,
+      0.03076503780738407
+     ],
+     "jain_fairness": [
+      0.01350946536644183,
+      0.025183299637642882
+     ],
+     "class_gap": [
+      0.019749973723573802,
+      0.04266229689699905
+     ],
+     "max_wait": [
+      -14.543249999999977,
+      60.57128569786163
+     ],
+     "lateness": [
+      -670.025,
+      181.6269519813937
+     ],
+     "messages": [
+      -100.55,
+      16.77503737318623
+     ],
+     "neg_msgs": [
+      -102,
+      16.663990472319
+     ],
+     "conflicts": [
+      0.4,
+      0.6796889182861713
+     ],
+     "neg_rounds": [
+      -15.15,
+      2.536715643585275
+     ],
+     "neg_consensus": [
+      -0.6,
+      0.5195161456981156
+     ],
+     "neg_arbitrated": [
+      1,
+      0.8932361217677939
+     ],
+     "sanctions_applied": [
+      20.825,
+      2.2576433764845625
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      -0.41319444444444425,
+      0.07104539996679535
+     ],
+     "mean_wait_assign": [
+      -16.606153044871782,
+      4.726713407895052
+     ],
+     "study_in_time": [
+      -0.04806043690272726,
+      0.022201517442592546
+     ],
+     "coop_in_time": [
+      0.09042037823287823,
+      0.03009362520529854
+     ],
+     "rep_study": [
+      -0.44227500000000003,
+      0.015401747086213703
+     ],
+     "rep_coop": [
+      0.056262499999999986,
+      0.018417408932541558
+     ]
+    },
+    "target_better_J1": 20,
+    "target_better_egal": 14,
+    "param": 1.6
+   },
+   {
+    "n": 40,
+    "fifo": {
+     "J1_in_time": [
+      0.3347222222222222,
+      0.023950954621624502
+     ],
+     "J2_mean_flow": [
+      483.89610416666665,
+      19.138850353905184
+     ],
+     "J3_msgs_per_done": [
+      29.774305555555557,
+      1.7821990273815063
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.1936744468981311,
+      0.03755865117936109
+     ],
+     "jain_fairness": [
+      0.8618616759655132,
+      0.03927611975282767
+     ],
+     "class_gap": [
+      0.2573707271064587,
+      0.03999473133591373
+     ],
+     "max_wait": [
+      1095.7565,
+      66.82055819991645
+     ],
+     "lateness": [
+      9902.08375,
+      630.3055514085424
+     ],
+     "messages": [
+      1071.875,
+      64.15916498573424
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      0.0
+     ],
+     "mean_wait_assign": [
+      391.1595144230769,
+      19.080234927638546
+     ],
+     "study_in_time": [
+      0.35257556458064604,
+      0.032246476863586795
+     ],
+     "coop_in_time": [
+      0.3110773948273948,
+      0.04210041386193579
+     ],
+     "rep_study": [
+      0.5,
+      0.0
+     ],
+     "rep_coop": [
+      0.5,
+      0.0
+     ]
+    },
+    "negotiation_nosanc": {
+     "J1_in_time": [
+      0.4326388888888889,
+      0.01898937939365718
+     ],
+     "J2_mean_flow": [
+      495.6912291666667,
+      20.23548290675103
+     ],
+     "J3_msgs_per_done": [
+      23.023611111111112,
+      0.6566941661390703
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.22566412753912754,
+      0.03529286197703587
+     ],
+     "jain_fairness": [
+      0.8639068295827288,
+      0.03576887128641033
+     ],
+     "class_gap": [
+      0.31499870866745616,
+      0.044380387332873465
+     ],
+     "max_wait": [
+      1254.50825,
+      71.163660807412
+     ],
+     "lateness": [
+      10568.55725,
+      636.7598601731105
+     ],
+     "messages": [
+      828.85,
+      23.64098998100653
+     ],
+     "neg_msgs": [
+      400.375,
+      22.580026194597693
+     ],
+     "conflicts": [
+      22.675,
+      1.0442039171123716
+     ],
+     "neg_rounds": [
+      42.95,
+      2.774478172234398
+     ],
+     "neg_consensus": [
+      5.225,
+      0.7541821687031215
+     ],
+     "neg_arbitrated": [
+      17.45,
+      0.9697696792379263
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      3.1888888888888887,
+      0.07785989966562855
+     ],
+     "mean_wait_assign": [
+      403.8220176282051,
+      20.093199233278444
+     ],
+     "study_in_time": [
+      0.517257726202209,
+      0.029397302130301055
+     ],
+     "coop_in_time": [
+      0.32101079476079475,
+      0.030199570274891792
+     ],
+     "rep_study": [
+      0.5,
+      0.0
+     ],
+     "rep_coop": [
+      0.7294,
+      0.02371111922652237
+     ]
+    },
+    "negotiation": {
+     "J1_in_time": [
+      0.44513888888888886,
+      0.020490985344134523
+     ],
+     "J2_mean_flow": [
+      475.6123680555556,
+      19.947288750860995
+     ],
+     "J3_msgs_per_done": [
+      20.31111111111111,
+      0.5094534872297196
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.2972673469461395,
+      0.030780229238576987
+     ],
+     "jain_fairness": [
+      0.9189436183846712,
+      0.021917453107984354
+     ],
+     "class_gap": [
+      0.28942869186234715,
+      0.04436737272021946
+     ],
+     "max_wait": [
+      1266.3585,
+      68.85233719711437
+     ],
+     "lateness": [
+      9720.819,
+      641.2306620473981
+     ],
+     "messages": [
+      731.2,
+      18.340325540269912
+     ],
+     "neg_msgs": [
+      304.125,
+      17.0714830856487
+     ],
+     "conflicts": [
+      22.775,
+      1.154203454935314
+     ],
+     "neg_rounds": [
+      27.9,
+      2.1272535802935657
+     ],
+     "neg_consensus": [
+      4.5,
+      0.6840227916430704
+     ],
+     "neg_arbitrated": [
+      18.275,
+      1.1637648784474002
+     ],
+     "sanctions_applied": [
+      23.525,
+      1.838090417965173
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.772222222222222,
+      0.05983810330511957
+     ],
+     "mean_wait_assign": [
+      383.9319268162393,
+      19.836357812746495
+     ],
+     "study_in_time": [
+      0.45948045384735214,
+      0.03053513913410571
+     ],
+     "coop_in_time": [
+      0.4399247627372627,
+      0.04061494666617926
+     ],
+     "rep_study": [
+      0.0466,
+      0.003695456059430214
+     ],
+     "rep_coop": [
+      0.777875,
+      0.012956094096245565
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.012499999999999999,
+      0.0118498673997467
+     ],
+     "J2_mean_flow": [
+      -20.07886111111111,
+      5.438781458577549
+     ],
+     "J3_msgs_per_done": [
+      -2.7125,
+      0.4246816556270678
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.07160321940701198,
+      0.03475844649407033
+     ],
+     "jain_fairness": [
+      0.055036788801942335,
+      0.03714190516354769
+     ],
+     "class_gap": [
+      -0.02557001680510902,
+      0.05934962000122986
+     ],
+     "max_wait": [
+      11.850250000000022,
+      54.61867935319636
+     ],
+     "lateness": [
+      -847.73825,
+      203.28536037501766
+     ],
+     "messages": [
+      -97.65,
+      15.288539602574444
+     ],
+     "neg_msgs": [
+      -96.25,
+      15.195348934156437
+     ],
+     "conflicts": [
+      0.1,
+      0.5692744820360701
+     ],
+     "neg_rounds": [
+      -15.05,
+      1.9861473852404399
+     ],
+     "neg_consensus": [
+      -0.725,
+      0.42100243619491234
+     ],
+     "neg_arbitrated": [
+      0.825,
+      0.7554871242263462
+     ],
+     "sanctions_applied": [
+      23.525,
+      1.838090417965173
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      -0.41666666666666663,
+      0.05500001438890139
+     ],
+     "mean_wait_assign": [
+      -19.89009081196581,
+      5.409114265527388
+     ],
+     "study_in_time": [
+      -0.05777727235485683,
+      0.015103719540807418
+     ],
+     "coop_in_time": [
+      0.11891396797646797,
+      0.036124638854935234
+     ],
+     "rep_study": [
+      -0.4534,
+      0.003695456059430214
+     ],
+     "rep_coop": [
+      0.04847499999999998,
+      0.017433576798074425
+     ]
+    },
+    "target_better_J1": 17,
+    "target_better_egal": 23,
+    "param": 2.0
+   },
+   {
+    "n": 40,
+    "fifo": {
+     "J1_in_time": [
+      0.3194444444444444,
+      0.023554977684681906
+     ],
+     "J2_mean_flow": [
+      463.7903263888889,
+      17.897697594905928
+     ],
+     "J3_msgs_per_done": [
+      26.575,
+      1.634388377198445
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.17803813876182298,
+      0.032743541925211075
+     ],
+     "jain_fairness": [
+      0.8760918594494833,
+      0.04200268615749623
+     ],
+     "class_gap": [
+      0.2246276264015445,
+      0.03605665522826683
+     ],
+     "max_wait": [
+      966.69075,
+      50.61228856281666
+     ],
+     "lateness": [
+      9107.5455,
+      571.2777953792607
+     ],
+     "messages": [
+      956.7,
+      58.83798157914403
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      6.075342821204104e-17
+     ],
+     "mean_wait_assign": [
+      370.9603685897436,
+      17.855261515020587
+     ],
+     "study_in_time": [
+      0.35072241112804275,
+      0.02709319167537166
+     ],
+     "coop_in_time": [
+      0.2721696359196359,
+      0.03362820051651391
+     ],
+     "rep_study": [
+      0.5,
+      0.0
+     ],
+     "rep_coop": [
+      0.5,
+      0.0
+     ]
+    },
+    "negotiation_nosanc": {
+     "J1_in_time": [
+      0.4451388888888889,
+      0.025676768386802308
+     ],
+     "J2_mean_flow": [
+      477.4830625,
+      18.92542788837694
+     ],
+     "J3_msgs_per_done": [
+      22.324305555555554,
+      0.5852473812752095
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.18212031024531025,
+      0.04186773115414581
+     ],
+     "jain_fairness": [
+      0.8127601828092302,
+      0.041373871676907904
+     ],
+     "class_gap": [
+      0.38900621320282447,
+      0.04589644409589834
+     ],
+     "max_wait": [
+      1152.32925,
+      52.901646919590334
+     ],
+     "lateness": [
+      9825.254,
+      597.1995285464546
+     ],
+     "messages": [
+      803.675,
+      21.068905725907534
+     ],
+     "neg_msgs": [
+      388.225,
+      19.838831773272464
+     ],
+     "conflicts": [
+      23.875,
+      0.9550247009827438
+     ],
+     "neg_rounds": [
+      46.85,
+      2.5531653757438892
+     ],
+     "neg_consensus": [
+      6.95,
+      0.7392178125281982
+     ],
+     "neg_arbitrated": [
+      16.925,
+      0.9025268090343028
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      3.2958333333333334,
+      0.07086765606064752
+     ],
+     "mean_wait_assign": [
+      385.155859508547,
+      18.846045793106875
+     ],
+     "study_in_time": [
+      0.5470173177888129,
+      0.03149180428924828
+     ],
+     "coop_in_time": [
+      0.30420929764679766,
+      0.03860339467864317
+     ],
+     "rep_study": [
+      0.5,
+      0.0
+     ],
+     "rep_coop": [
+      0.7627875,
+      0.019227672217839227
+     ]
+    },
+    "negotiation": {
+     "J1_in_time": [
+      0.46319444444444446,
+      0.02084949563005918
+     ],
+     "J2_mean_flow": [
+      454.66390972222223,
+      17.367710289493008
+     ],
+     "J3_msgs_per_done": [
+      19.486805555555556,
+      0.4427938777247516
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.30654089047553007,
+      0.038748102950279584
+     ],
+     "jain_fairness": [
+      0.910883400854565,
+      0.031215640499737185
+     ],
+     "class_gap": [
+      0.3010071170724775,
+      0.05575270636504298
+     ],
+     "max_wait": [
+      1139.9855,
+      55.81304291855904
+     ],
+     "lateness": [
+      8885.717,
+      541.4207448655591
+     ],
+     "messages": [
+      701.525,
+      15.940579598091057
+     ],
+     "neg_msgs": [
+      286.975,
+      14.856716377208675
+     ],
+     "conflicts": [
+      24,
+      1.0290299140950976
+     ],
+     "neg_rounds": [
+      30.95,
+      2.3412435661198163
+     ],
+     "neg_consensus": [
+      5.9,
+      0.8056872205986002
+     ],
+     "neg_arbitrated": [
+      18.1,
+      1.0867592850257795
+     ],
+     "sanctions_applied": [
+      24.875,
+      1.8477113702340817
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.8583333333333334,
+      0.06537985048649132
+     ],
+     "mean_wait_assign": [
+      362.4296044337607,
+      17.096141459214554
+     ],
+     "study_in_time": [
+      0.47472223948427844,
+      0.028196562590691567
+     ],
+     "coop_in_time": [
+      0.45343257437007434,
+      0.037464760678711455
+     ],
+     "rep_study": [
+      0.047325,
+      0.0032814994657305286
+     ],
+     "rep_coop": [
+      0.7933625,
+      0.012068332304381339
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.01805555555555555,
+      0.015169223248619062
+     ],
+     "J2_mean_flow": [
+      -22.819152777777777,
+      6.043932275263823
+     ],
+     "J3_msgs_per_done": [
+      -2.8375000000000004,
+      0.5502956205013992
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.12442058023021982,
+      0.043517072829619134
+     ],
+     "jain_fairness": [
+      0.09812321804533476,
+      0.041460417426477096
+     ],
+     "class_gap": [
+      -0.08799909613034697,
+      0.056419152284717736
+     ],
+     "max_wait": [
+      -12.34375000000001,
+      59.40839333917637
+     ],
+     "lateness": [
+      -939.5370000000001,
+      213.16244962481738
+     ],
+     "messages": [
+      -102.15,
+      19.810642338050368
+     ],
+     "neg_msgs": [
+      -101.25,
+      19.329353830047694
+     ],
+     "conflicts": [
+      0.125,
+      0.5166046695640532
+     ],
+     "neg_rounds": [
+      -15.9,
+      2.737710741215021
+     ],
+     "neg_consensus": [
+      -1.05,
+      0.6581527373194049
+     ],
+     "neg_arbitrated": [
+      1.175,
+      0.8956795300289163
+     ],
+     "sanctions_applied": [
+      24.875,
+      1.8477113702340817
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      -0.4375,
+      0.07728549694058771
+     ],
+     "mean_wait_assign": [
+      -22.726255074786323,
+      6.016883420369648
+     ],
+     "study_in_time": [
+      -0.0722950783045345,
+      0.023745655075844235
+     ],
+     "coop_in_time": [
+      0.14922327672327673,
+      0.037577036354392135
+     ],
+     "rep_study": [
+      -0.452675,
+      0.0032814994657305286
+     ],
+     "rep_coop": [
+      0.030574999999999998,
+      0.01597216345428059
+     ]
+    },
+    "target_better_J1": 21,
+    "target_better_egal": 26,
+    "param": 2.4
+   }
+  ]
+ },
+ "cnp_parallel": {
+  "param": "delay",
+  "rows": [
+   {
+    "n": 40,
+    "central": {
+     "J1_in_time": [
+      0.784375,
+      0.03423206413209098
+     ],
+     "J2_mean_flow": [
+      179.22808125,
+      13.359963791488525
+     ],
+     "J3_msgs_per_done": [
+      10.0,
+      0.0
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.734672352745816,
+      0.03802514532594108
+     ],
+     "jain_fairness": [
+      0.9931492159079144,
+      0.003332280559664071
+     ],
+     "class_gap": [
+      0.09682437364039748,
+      0.024494897368639728
+     ],
+     "max_wait": [
+      386.755,
+      59.332933380117275
+     ],
+     "lateness": [
+      1179.8870000000002,
+      340.97898666203
+     ],
+     "messages": [
+      400,
+      0.0
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      0.39999999999987385,
+      1.1910745061811603e-14
+     ],
+     "mean_wait_assign": [
+      74.81862355769202,
+      13.038480596544819
+     ]
+    },
+    "cnp_seq": {
+     "J1_in_time": [
+      0.7825,
+      0.03465711530156024
+     ],
+     "J2_mean_flow": [
+      179.83296875,
+      13.412508253083768
+     ],
+     "J3_msgs_per_done": [
+      12.36,
+      0.05936269224663949
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.7338102837802988,
+      0.03839245756743259
+     ],
+     "jain_fairness": [
+      0.9932166944314716,
+      0.0035174783890123762
+     ],
+     "class_gap": [
+      0.09571674563621774,
+      0.02437618327334091
+     ],
+     "max_wait": [
+      388.069,
+      59.42353082401254
+     ],
+     "lateness": [
+      1190.0810000000001,
+      342.974108517514
+     ],
+     "messages": [
+      494.4,
+      2.374507689865579
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      0.5999999999998108,
+      1.7866812372305665e-14
+     ],
+     "mean_wait_assign": [
+      75.41534831730728,
+      13.091128070477716
+     ]
+    },
+    "cnp_par": {
+     "J1_in_time": [
+      0.840625,
+      0.022515370462226063
+     ],
+     "J2_mean_flow": [
+      189.703675,
+      14.868295683026016
+     ],
+     "J3_msgs_per_done": [
+      13.73125,
+      0.2729713208144392
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.8036575964052342,
+      0.026304344087446165
+     ],
+     "jain_fairness": [
+      0.9960065913508862,
+      0.0026337685110886288
+     ],
+     "class_gap": [
+      0.0823639598628051,
+      0.020258655256320857
+     ],
+     "max_wait": [
+      567.5565,
+      86.14218268543097
+     ],
+     "lateness": [
+      1713.4872500000001,
+      432.53865021491083
+     ],
+     "messages": [
+      549.25,
+      10.918852832577567
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      12.925,
+      1.8546287969183952
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      12.925,
+      1.8546287969183952
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      12.925,
+      1.8546287969183952
+     ],
+     "mean_coord_time": [
+      0.5999999999998058,
+      1.763862577329427e-14
+     ],
+     "mean_wait_assign": [
+      84.81242956730723,
+      14.488903558530888
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.058124999999999996,
+      0.018349854589656517
+     ],
+     "J2_mean_flow": [
+      9.870706249999998,
+      4.824215801792849
+     ],
+     "J3_msgs_per_done": [
+      1.3712499999999999,
+      0.3004804945885925
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.06984731262493542,
+      0.022420369408261604
+     ],
+     "jain_fairness": [
+      0.0027898969194146334,
+      0.002453433891558524
+     ],
+     "class_gap": [
+      -0.01335278577341264,
+      0.021017179396664004
+     ],
+     "max_wait": [
+      179.4875,
+      57.90404887393476
+     ],
+     "lateness": [
+      523.40625,
+      186.86399421280004
+     ],
+     "messages": [
+      54.85,
+      12.019219783543697
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      12.925,
+      1.8546287969183952
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      12.925,
+      1.8546287969183952
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      12.925,
+      1.8546287969183952
+     ],
+     "mean_coord_time": [
+      -5.0043302834978934e-15,
+      3.84314552725037e-15
+     ],
+     "mean_wait_assign": [
+      9.397081249999953,
+      4.650078021428403
+     ]
+    },
+    "target_better_J1": 31,
+    "target_better_egal": 28,
+    "param": 0.1
+   },
+   {
+    "n": 40,
+    "central": {
+     "J1_in_time": [
+      0.766875,
+      0.0357151190333184
+     ],
+     "J2_mean_flow": [
+      186.02185624999998,
+      14.015745171393444
+     ],
+     "J3_msgs_per_done": [
+      10.0,
+      0.0
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.71956858850309,
+      0.03747488712336353
+     ],
+     "jain_fairness": [
+      0.9928834893628382,
+      0.003670540853558272
+     ],
+     "class_gap": [
+      0.09765533038791609,
+      0.025016262147032373
+     ],
+     "max_wait": [
+      401.742,
+      60.428486419725196
+     ],
+     "lateness": [
+      1303.7625,
+      363.43740056459524
+     ],
+     "messages": [
+      400,
+      0.0
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      2.0,
+      1.4904927763329026e-16
+     ],
+     "mean_wait_assign": [
+      81.12605504807692,
+      13.663983032117065
+     ]
+    },
+    "cnp_seq": {
+     "J1_in_time": [
+      0.76,
+      0.035560183726559495
+     ],
+     "J2_mean_flow": [
+      189.13893125,
+      14.243085952592947
+     ],
+     "J3_msgs_per_done": [
+      12.335,
+      0.06259344604013657
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.7144814019827138,
+      0.037595226188841625
+     ],
+     "jain_fairness": [
+      0.9930964039465087,
+      0.0034271791653381384
+     ],
+     "class_gap": [
+      0.09660692066128751,
+      0.024169501081480915
+     ],
+     "max_wait": [
+      408.7185,
+      60.95801442684713
+     ],
+     "lateness": [
+      1359.182,
+      374.4790339201437
+     ],
+     "messages": [
+      493.4,
+      2.503737841605462
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      3.0,
+      1.446780439290904e-16
+     ],
+     "mean_wait_assign": [
+      84.21829807692308,
+      13.90137736135137
+     ]
+    },
+    "cnp_par": {
+     "J1_in_time": [
+      0.824375,
+      0.02284113157588009
+     ],
+     "J2_mean_flow": [
+      197.77611875,
+      16.3100131199809
+     ],
+     "J3_msgs_per_done": [
+      13.83625,
+      0.2973519971217743
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.7858377425898359,
+      0.026430057951461264
+     ],
+     "jain_fairness": [
+      0.9956292337710537,
+      0.002663748515653637
+     ],
+     "class_gap": [
+      0.08534344467619656,
+      0.02068585936220148
+     ],
+     "max_wait": [
+      563.62,
+      96.38325192302143
+     ],
+     "lateness": [
+      1828.319,
+      472.000102862101
+     ],
+     "messages": [
+      553.45,
+      11.894079884870973
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      13.825,
+      2.008264405668965
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      13.825,
+      2.008264405668965
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      13.825,
+      2.008264405668965
+     ],
+     "mean_coord_time": [
+      3.0,
+      1.446780439290904e-16
+     ],
+     "mean_wait_assign": [
+      92.47661466346153,
+      15.95366118532375
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.06437499999999999,
+      0.017000146586849153
+     ],
+     "J2_mean_flow": [
+      8.637187500000003,
+      3.95056765350368
+     ],
+     "J3_msgs_per_done": [
+      1.50125,
+      0.32983294518705863
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.07135634060712197,
+      0.018917394586144446
+     ],
+     "jain_fairness": [
+      0.0025328298245451213,
+      0.001959055495595435
+     ],
+     "class_gap": [
+      -0.011263475985090948,
+      0.018807408333953675
+     ],
+     "max_wait": [
+      154.9015,
+      60.121866416659735
+     ],
+     "lateness": [
+      469.137,
+      159.6700006710129
+     ],
+     "messages": [
+      60.05,
+      13.193317807482345
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      13.825,
+      2.008264405668965
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      13.825,
+      2.008264405668965
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      13.825,
+      2.008264405668965
+     ],
+     "mean_coord_time": [
+      1.3322676295501878e-16,
+      1.8226028463612312e-16
+     ],
+     "mean_wait_assign": [
+      8.258316586538461,
+      3.8230142874344275
+     ]
+    },
+    "target_better_J1": 34,
+    "target_better_egal": 31,
+    "param": 0.5
+   },
+   {
+    "n": 40,
+    "central": {
+     "J1_in_time": [
+      0.74875,
+      0.03539315720479139
+     ],
+     "J2_mean_flow": [
+      193.7684,
+      14.864620913108908
+     ],
+     "J3_msgs_per_done": [
+      10.0,
+      0.0
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.7032634989681965,
+      0.037335709294699974
+     ],
+     "jain_fairness": [
+      0.99322782773355,
+      0.002754659622155597
+     ],
+     "class_gap": [
+      0.09681708838598321,
+      0.022592009586775597
+     ],
+     "max_wait": [
+      418.8445,
+      62.79358721118427
+     ],
+     "lateness": [
+      1450.35625,
+      391.5103266197885
+     ],
+     "messages": [
+      400,
+      0.0
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      4.0,
+      8.704148513061226e-17
+     ],
+     "mean_wait_assign": [
+      88.48350096153845,
+      14.495391338671585
+     ]
+    },
+    "cnp_seq": {
+     "J1_in_time": [
+      0.7368750000000001,
+      0.037506016397714656
+     ],
+     "J2_mean_flow": [
+      200.37851875,
+      15.612673023074684
+     ],
+     "J3_msgs_per_done": [
+      12.3,
+      0.0565803263805833
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.6927018430329188,
+      0.038240988115028
+     ],
+     "jain_fairness": [
+      0.993922242741981,
+      0.002308376472974001
+     ],
+     "class_gap": [
+      0.09386798358429677,
+      0.019597970944620634
+     ],
+     "max_wait": [
+      428.981,
+      64.38344865945339
+     ],
+     "lateness": [
+      1569.06725,
+      417.71545871596027
+     ],
+     "messages": [
+      492,
+      2.263213055223333
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      6.0,
+      1.3867928257826947e-16
+     ],
+     "mean_wait_assign": [
+      95.097128125,
+      15.267290934980696
+     ]
+    },
+    "cnp_par": {
+     "J1_in_time": [
+      0.806875,
+      0.027517267014991856
+     ],
+     "J2_mean_flow": [
+      213.03065,
+      17.462082372996107
+     ],
+     "J3_msgs_per_done": [
+      14.02,
+      0.3088445530501031
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.761524741179232,
+      0.0334860560692414
+     ],
+     "jain_fairness": [
+      0.9938270660695413,
+      0.002427762875166969
+     ],
+     "class_gap": [
+      0.10134444377337083,
+      0.020761007277815005
+     ],
+     "max_wait": [
+      622.045,
+      99.35039053377567
+     ],
+     "lateness": [
+      2234.636,
+      534.5424402870724
+     ],
+     "messages": [
+      560.8,
+      12.353782122004123
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      14.75,
+      1.8283683352188005
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      14.75,
+      1.8283683352188005
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      14.75,
+      1.8283683352188005
+     ],
+     "mean_coord_time": [
+      6.0,
+      1.164035150505197e-16
+     ],
+     "mean_wait_assign": [
+      107.12249855769231,
+      17.153155565344516
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.06999999999999999,
+      0.017736757429207967
+     ],
+     "J2_mean_flow": [
+      12.652131249999998,
+      3.890330530701795
+     ],
+     "J3_msgs_per_done": [
+      1.72,
+      0.3353915109853343
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.06882289814631314,
+      0.023954410163627746
+     ],
+     "jain_fairness": [
+      -9.517667243969519e-05,
+      0.0030102499701434404
+     ],
+     "class_gap": [
+      0.007476460189074071,
+      0.026260585952652148
+     ],
+     "max_wait": [
+      193.064,
+      61.621361134177135
+     ],
+     "lateness": [
+      665.5687500000001,
+      197.2225837308955
+     ],
+     "messages": [
+      68.8,
+      13.415660439413374
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      14.75,
+      1.8283683352188005
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      14.75,
+      1.8283683352188005
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      14.75,
+      1.8283683352188005
+     ],
+     "mean_coord_time": [
+      -6.661338147750939e-17,
+      9.631206109551854e-17
+     ],
+     "mean_wait_assign": [
+      12.025370432692313,
+      3.778460738643972
+     ]
+    },
+    "target_better_J1": 35,
+    "target_better_egal": 32,
+    "param": 1.0
+   },
+   {
+    "n": 40,
+    "central": {
+     "J1_in_time": [
+      0.701875,
+      0.038173077294451976
+     ],
+     "J2_mean_flow": [
+      212.03568125,
+      16.746584757607334
+     ],
+     "J3_msgs_per_done": [
+      10.0,
+      0.0
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.6475173293788556,
+      0.04047104444806553
+     ],
+     "jain_fairness": [
+      0.9911311183493996,
+      0.0030679683303090383
+     ],
+     "class_gap": [
+      0.1076421792636709,
+      0.020362672971961447
+     ],
+     "max_wait": [
+      459.98175,
+      66.60970785175213
+     ],
+     "lateness": [
+      1825.8500000000001,
+      459.4193791212112
+     ],
+     "messages": [
+      400,
+      0.0
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      8.0,
+      2.731238345680542e-16
+     ],
+     "mean_wait_assign": [
+      105.67925985576923,
+      16.42032459177225
+     ]
+    },
+    "cnp_seq": {
+     "J1_in_time": [
+      0.663125,
+      0.038317950996755334
+     ],
+     "J2_mean_flow": [
+      228.68540000000002,
+      17.98151368478626
+     ],
+     "J3_msgs_per_done": [
+      12.23625,
+      0.05156951929689494
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.6083053642761171,
+      0.0408375465752062
+     ],
+     "jain_fairness": [
+      0.987912009579472,
+      0.0047889398592374025
+     ],
+     "class_gap": [
+      0.11914449171275446,
+      0.02218595297017928
+     ],
+     "max_wait": [
+      496.389,
+      69.21196169055557
+     ],
+     "lateness": [
+      2167.20375,
+      506.6542625026096
+     ],
+     "messages": [
+      489.45,
+      2.0627807718757976
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      12.0,
+      3.9323351275067277e-16
+     ],
+     "mean_wait_assign": [
+      122.307003125,
+      17.646954187174003
+     ]
+    },
+    "cnp_par": {
+     "J1_in_time": [
+      0.745625,
+      0.03157518271461843
+     ],
+     "J2_mean_flow": [
+      240.780325,
+      20.144083823879615
+     ],
+     "J3_msgs_per_done": [
+      14.3925,
+      0.3918515584327231
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.7001793335379056,
+      0.034753252122789444
+     ],
+     "jain_fairness": [
+      0.9932660154499666,
+      0.0023332663473470553
+     ],
+     "class_gap": [
+      0.09980917237836469,
+      0.02076537391826478
+     ],
+     "max_wait": [
+      725.1435,
+      111.81656587403435
+     ],
+     "lateness": [
+      2852.89525,
+      629.8650004340576
+     ],
+     "messages": [
+      575.7,
+      15.674062337308927
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      17.075,
+      2.1543860509226884
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      17.075,
+      2.1543860509226884
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      17.075,
+      2.1543860509226884
+     ],
+     "mean_coord_time": [
+      12.0,
+      4.697677023296643e-16
+     ],
+     "mean_wait_assign": [
+      133.7729783653846,
+      19.81159368234163
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.0825,
+      0.021213995138671775
+     ],
+     "J2_mean_flow": [
+      12.094924999999996,
+      5.278127397664898
+     ],
+     "J3_msgs_per_done": [
+      2.15625,
+      0.41303321520063535
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.09187396926178847,
+      0.026414989876595196
+     ],
+     "jain_fairness": [
+      0.005354005870494541,
+      0.005303595733553445
+     ],
+     "class_gap": [
+      -0.01933531933438977,
+      0.0293155329013872
+     ],
+     "max_wait": [
+      228.7545,
+      78.3161724055916
+     ],
+     "lateness": [
+      685.6914999999999,
+      239.03310465473513
+     ],
+     "messages": [
+      86.25,
+      16.521328608025414
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      17.075,
+      2.1543860509226884
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      17.075,
+      2.1543860509226884
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      17.075,
+      2.1543860509226884
+     ],
+     "mean_coord_time": [
+      4.440892098500626e-16,
+      5.678688324083641e-16
+     ],
+     "mean_wait_assign": [
+      11.46597524038461,
+      5.052437952362511
+     ]
+    },
+    "target_better_J1": 35,
+    "target_better_egal": 31,
+    "param": 2.0
+   },
+   {
+    "n": 40,
+    "central": {
+     "J1_in_time": [
+      0.559375,
+      0.0422056729614421
+     ],
+     "J2_mean_flow": [
+      280.4803875,
+      22.350115759484222
+     ],
+     "J3_msgs_per_done": [
+      10.0,
+      0.0
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.5067640630412158,
+      0.0457846816105613
+     ],
+     "jain_fairness": [
+      0.9793230919325334,
+      0.009830752218400449
+     ],
+     "class_gap": [
+      0.11714401068007359,
+      0.025571678367302498
+     ],
+     "max_wait": [
+      612.33775,
+      75.99393858805196
+     ],
+     "lateness": [
+      3516.25875,
+      672.2407007525161
+     ],
+     "messages": [
+      400,
+      0.0
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      20.0,
+      7.029954958502017e-16
+     ],
+     "mean_wait_assign": [
+      171.07942403846153,
+      22.053571633396743
+     ]
+    },
+    "cnp_seq": {
+     "J1_in_time": [
+      0.46625,
+      0.04391639128021475
+     ],
+     "J2_mean_flow": [
+      330.20725625,
+      25.99737008162888
+     ],
+     "J3_msgs_per_done": [
+      12.15875,
+      0.04209110311619857
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.41298607608436766,
+      0.045709436133280684
+     ],
+     "jain_fairness": [
+      0.9706911448530599,
+      0.016299401563655166
+     ],
+     "class_gap": [
+      0.11670978175527125,
+      0.02614449638953896
+     ],
+     "max_wait": [
+      713.8,
+      82.7730840497382
+     ],
+     "lateness": [
+      4904.534,
+      841.3778052212073
+     ],
+     "messages": [
+      486.35,
+      1.6836441246479428
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      0,
+      0.0
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      0,
+      0.0
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      0,
+      0.0
+     ],
+     "mean_coord_time": [
+      30.0,
+      8.775276547641026e-16
+     ],
+     "mean_wait_assign": [
+      221.01896778846154,
+      25.66807694649839
+     ]
+    },
+    "cnp_par": {
+     "J1_in_time": [
+      0.588125,
+      0.029514294396409832
+     ],
+     "J2_mean_flow": [
+      349.94153125,
+      26.99740110486116
+     ],
+     "J3_msgs_per_done": [
+      16.09375,
+      0.5663164703160963
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.5340964384093135,
+      0.03087716113603549
+     ],
+     "jain_fairness": [
+      0.9830020842808698,
+      0.0065565447379522385
+     ],
+     "class_gap": [
+      0.12707511830342405,
+      0.02879708588055403
+     ],
+     "max_wait": [
+      1072.88525,
+      128.49821771884137
+     ],
+     "lateness": [
+      5978.4145,
+      925.2862960209651
+     ],
+     "messages": [
+      643.75,
+      22.652658812643853
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      22.9,
+      1.6000255126171086
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      22.9,
+      1.6000255126171086
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      22.9,
+      1.6000255126171086
+     ],
+     "mean_coord_time": [
+      29.994262019230767,
+      0.011246442307691763
+     ],
+     "mean_wait_assign": [
+      239.8197391826923,
+      26.609450574624457
+     ]
+    },
+    "diff": {
+     "J1_in_time": [
+      0.121875,
+      0.02500905445008226
+     ],
+     "J2_mean_flow": [
+      19.734274999999997,
+      7.516886973281199
+     ],
+     "J3_msgs_per_done": [
+      3.9349999999999996,
+      0.5764874682294846
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "egalitarian": [
+      0.12111036232494582,
+      0.02996305396153914
+     ],
+     "jain_fairness": [
+      0.012310939427809874,
+      0.016752805209015932
+     ],
+     "class_gap": [
+      0.010365336548152812,
+      0.036936778475464935
+     ],
+     "max_wait": [
+      359.08525000000003,
+      101.22974567869022
+     ],
+     "lateness": [
+      1073.8805000000002,
+      305.3292226892096
+     ],
+     "messages": [
+      157.4,
+      23.059498729179385
+     ],
+     "neg_msgs": [
+      0,
+      0.0
+     ],
+     "conflicts": [
+      22.9,
+      1.6000255126171086
+     ],
+     "neg_rounds": [
+      0,
+      0.0
+     ],
+     "neg_consensus": [
+      0,
+      0.0
+     ],
+     "neg_arbitrated": [
+      22.9,
+      1.6000255126171086
+     ],
+     "sanctions_applied": [
+      0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "cnp_conflicts": [
+      22.9,
+      1.6000255126171086
+     ],
+     "mean_coord_time": [
+      -0.005737980769231488,
+      0.011246442307691751
+     ],
+     "mean_wait_assign": [
+      18.80077139423078,
+      7.248937959124927
+     ]
+    },
+    "target_better_J1": 38,
+    "target_better_egal": 36,
+    "param": 5.0
+   }
+  ]
+ }
+}

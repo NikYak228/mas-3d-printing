@@ -1,6 +1,7 @@
 import json
 
 from .base import Order, PrinterSpec
+from .client import ClientAgent
 from .dispatcher import Dispatcher
 from .env import Environment
 from .material import MaterialAgent
@@ -13,7 +14,9 @@ def load_scenario(path):
         return json.load(f)
 
 
-def build(sc, mode="central", policy="fifo", loss=None):
+def build(sc, mode="central", policy="fifo", loss=None,
+          conflict="none", arbiter_rule="egalitarian", sanctions=True,
+          conflict_window=None, cnp_parallel=False, client_strategies=None):
     printers = [PrinterSpec(p["id"], tuple(p["volume"]), tuple(p["materials"]), p.get("speed", 1.0))
                 for p in sc["printers"]]
     names = [p.id for p in printers]
@@ -22,20 +25,40 @@ def build(sc, mode="central", policy="fifo", loss=None):
     for p in names:
         edges |= {("D", p), (p, "D")}
 
+    # агенты-представители классов заявок C_r для переговоров в работе № 3
+    strategies = dict(sc.get("client_strategies", {}))
+    if client_strategies:
+        strategies.update(client_strategies)
+    classes = sorted({o.get("cls", "study") for o in sc["orders"]})
+    clients = []
+    client_map = {}
+    if conflict == "negotiation":
+        for cls in classes:
+            ca = ClientAgent(cls, strategy=strategies.get(cls, "cooperative"))
+            clients.append(ca)
+            client_map[cls] = ca.name
+            edges |= {("D", ca.name), (ca.name, "D")}
+
     env = Environment(edges, delay=sc.get("delay", 0.5),
                       loss=sc.get("loss", 0.0) if loss is None else loss,
                       seed=sc.get("seed", 1), operator_delay=sc.get("operator_delay", 15))
-    d = Dispatcher(printers, mode=mode, policy=policy,
-                   margin=sc.get("timeout_margin", 5), max_queries=sc.get("max_queries", 3),
-                   poll_interval=sc.get("poll_interval", 30),
-                   cfp_timeout=sc.get("cfp_timeout", 3.0))
+    cw = sc.get("conflict_window") if conflict_window is None else conflict_window
+    d = Dispatcher(
+        printers, mode=mode, policy=policy,
+        margin=sc.get("timeout_margin", 5), max_queries=sc.get("max_queries", 3),
+        poll_interval=sc.get("poll_interval", 30),
+        cfp_timeout=sc.get("cfp_timeout", 3.0),
+        conflict=conflict, arbiter_rule=arbiter_rule, sanctions=sanctions,
+        conflict_window=cw, max_neg_rounds=sc.get("max_neg_rounds", 3),
+        cnp_parallel=cnp_parallel, client_agents=client_map,
+    )
     m = MaterialAgent(sc["stock"])
     # фактическая скорость принтера может отличаться от паспортной из каталога D;
     # её знает только сам агент принтера
     actual = [PrinterSpec(s.id, s.volume, s.materials, p.get("actual_speed", s.speed))
               for s, p in zip(printers, sc["printers"])]
     agents = [PrinterAgent(s) for s in actual]
-    for a in [d, m, *agents]:
+    for a in [d, m, *agents, *clients]:
         env.add(a)
     env.audit = Audit(d, m, agents)
 
@@ -59,8 +82,8 @@ def build(sc, mode="central", policy="fifo", loss=None):
     return env, d, m
 
 
-def run_scenario(sc, mode="central", policy="fifo", verbose=False, until=None):
-    env, d, m = build(sc, mode, policy)
+def run_scenario(sc, mode="central", policy="fifo", verbose=False, until=None, **kwargs):
+    env, d, m = build(sc, mode, policy, **kwargs)
     env.verbose = verbose
     # горизонт нужен, т.к. при недоступном принтере D продолжает его опрашивать
     env.run(until=until or sc.get("horizon", 3000))

@@ -1,7 +1,12 @@
-from dataclasses import dataclass, field
+from collections import defaultdict
+from dataclasses import dataclass
 
 from .base import Agent
-from .messages import Message, REQUEST, AGREE, REFUSE, QUERY, CFP, PROPOSE
+from .messages import (
+    Message, REQUEST, AGREE, REFUSE, INFORM, QUERY, CFP, PROPOSE,
+    ACCEPT_PROPOSAL,
+)
+from .negotiation import ReputationLedger, arbitrate, objective_loss
 
 
 @dataclass
@@ -32,10 +37,15 @@ class OrderInfo:
 
 
 class Dispatcher(Agent):
-    """Агент-диспетчер D: очередь заявок, выбор принтера, контроль попыток."""
+    """Агент-диспетчер D: очередь заявок, выбор принтера, контроль попыток,
+    переговоры и арбитраж конфликтов (работа № 3).
+    """
 
     def __init__(self, catalog, stock_agent="M", mode="central", policy="fifo",
-                 margin=5.0, max_queries=3, cfp_timeout=3.0, poll_interval=30.0):
+                 margin=5.0, max_queries=3, cfp_timeout=3.0, poll_interval=30.0,
+                 conflict="none", arbiter_rule="egalitarian", sanctions=True,
+                 conflict_window=None, max_neg_rounds=3, cnp_parallel=False,
+                 client_agents=None):
         super().__init__("D")
         self.catalog = {s.id: s for s in catalog}   # знания K_D
         self.m = stock_agent
@@ -47,6 +57,19 @@ class Dispatcher(Agent):
         self.poll_interval = poll_interval
         self._poll_planned = False
 
+        # параметры разрешения конфликтов (работа № 3)
+        self.conflict = conflict                    # "none" | "arbiter" | "negotiation"
+        self.arbiter_rule = arbiter_rule            # "egalitarian" | "nash"
+        self.sanctions = sanctions
+        if conflict_window is None:
+            self.conflict_window = 2.0 if conflict != "none" else 0.0
+        else:
+            self.conflict_window = conflict_window
+        self.max_neg_rounds = max_neg_rounds
+        self.cnp_parallel = cnp_parallel
+        self.client_agents = dict(client_agents or {})  # cls -> agent_name
+        self.ledger = ReputationLedger()
+
         self.orders = {}
         self.info = {}
         self.waiting = []                 # id заявок, ещё не закрытых
@@ -56,10 +79,26 @@ class Dispatcher(Agent):
         self.active = {}                  # заявка -> Attempt
         self.next_n = {}
         self.cfp = None
+        self.cfps = {}                    # для параллельного CNP
+        self.cfp_ready = {}               # завершённые раунды параллельного CNP
+        self._cnp_batch_planned = False
         self.stalled = set()              # заявки без предложений в CNP
-        # статистика координации для работы № 2
-        self.stats = {"cfp_rounds": 0, "cfp_empty": 0, "cfp_time": 0.0,
-                      "assign_refused": 0, "reserve_refused": 0}
+
+        # состояние переговоров и учёт запасов для работы № 3
+        self.known_stock = {}             # материал -> последняя известная свободная масса
+        self._stock_pending = set()       # материалы, по которым отправлен QUERY stock_level
+        self._intake_planned = False
+        self.neg = None                   # активная сессия переговоров
+        self._neg_seq = 0
+        self.deferred = set()             # заявки, временно уступившие в текущем конфликте
+
+        # статистика координации (ЛР2) и разрешения конфликтов (ЛР3)
+        self.stats = {
+            "cfp_rounds": 0, "cfp_empty": 0, "cfp_time": 0.0,
+            "assign_refused": 0, "reserve_refused": 0,
+            "conflicts": 0, "neg_rounds": 0, "neg_consensus": 0,
+            "neg_arbitrated": 0, "cnp_conflicts": 0,
+        }
         self.coord_times = []             # от начала выбора исполнителя до AGREE принтера
 
     # ------------------------------------------------------------ очередь
@@ -72,6 +111,15 @@ class Dispatcher(Agent):
             return
         self.next_n[order.id] = 1
         self.waiting.append(order.id)
+        if self.conflict != "none" and self.conflict_window > 0:
+            if not self._intake_planned:
+                self._intake_planned = True
+                self.env.after(self.conflict_window, self._flush_intake)
+        else:
+            self.dispatch()
+
+    def _flush_intake(self):
+        self._intake_planned = False
         self.dispatch()
 
     def _ordered(self):
@@ -82,9 +130,47 @@ class Dispatcher(Agent):
         return [oid for oid in sorted(self.waiting, key=key)
                 if oid not in self.active and oid not in self.blocked]
 
+    def _cands(self, order):
+        return [p for p, s in self.catalog.items()
+                if s.fits(order) and self.known[p] == "free" and p not in self.excluded]
+
+    def _class_shares(self):
+        """Текущая сглаженная доля выполнения в срок по каждому классу (для эгалитарности)."""
+        counts = defaultdict(lambda: [0, 0])  # [in_time, finished]
+        for oid, o in self.orders.items():
+            st = self.info[oid].status
+            if st == "done":
+                counts[o.cls][1] += 1
+                if self.info[oid].finish <= o.deadline + 1e-9:
+                    counts[o.cls][0] += 1
+            elif st == "error":
+                counts[o.cls][1] += 1
+        classes = set(counts) | {self.orders[oid].cls for oid in self.waiting}
+        return {c: (counts[c][0] + 1.0) / (counts[c][1] + 2.0) for c in classes}
+
+    def _order_item(self, oid, pid=None):
+        o = self.orders[oid]
+        if pid is None:
+            pid = self._choose(o)
+        dur = self.catalog[pid].duration(o) if pid else o.time
+        slack = o.deadline - (self.env.t + dur)
+        wait = self.env.t - o.t0
+        return {
+            "id": oid, "cls": o.cls, "slack": slack, "wait": wait,
+            "mass": o.mass, "dur": dur, "t0": o.t0, "material": o.material,
+            "deadline": o.deadline,
+        }
+
     def dispatch(self):
+        if self.neg is not None:
+            return
         if self.mode == "cnp":
-            self._dispatch_cnp()
+            if self.cnp_parallel:
+                self._dispatch_cnp_parallel()
+            else:
+                self._dispatch_cnp()
+        elif self.conflict != "none":
+            self._dispatch_with_conflict()
         else:
             for oid in self._ordered():
                 p = self._choose(self.orders[oid])
@@ -102,8 +188,12 @@ class Dispatcher(Agent):
         self._poll_planned = False
         if not self._pending():
             return
-        # уведомление о пополнении могло потеряться - пробуем резерв ещё раз
+        # уведомление о пополнении могло потеряться - пробуем резерв/запрос остатка ещё раз
+        if self.conflict != "none" and self.blocked:
+            for mat in set(self.blocked.values()):
+                self.known_stock.pop(mat, None)
         self.blocked.clear()
+        self.deferred.clear()
         busy = {a.printer for a in self.active.values()}
         for p, h in self.known.items():
             if h != "free" and p not in busy:
@@ -115,12 +205,362 @@ class Dispatcher(Agent):
         return self.env.t + self.catalog[pid].duration(order)
 
     def _choose(self, order):
-        cands = [p for p, s in self.catalog.items()
-                 if s.fits(order) and self.known[p] == "free" and p not in self.excluded]
+        cands = self._cands(order)
         if not cands:
             return None
         names = list(self.catalog)
         return min(cands, key=lambda p: (self._estimate(order, p), names.index(p)))
+
+    # ---------------------------------------- разрешение конфликтов (ЛР3)
+    def _dispatch_with_conflict(self):
+        while True:
+            if self.neg is not None:
+                return
+            ready = [oid for oid in self._ordered() if oid not in self.deferred]
+            assignable = []
+            for oid in ready:
+                p = self._choose(self.orders[oid])
+                if p:
+                    assignable.append((oid, p))
+            if not assignable:
+                # если часть заявок временно уступила, снимаем отсрочку только когда
+                # активные запросы резерва по их материалу уже подтверждены M
+                if self.deferred:
+                    reserving_mats = {
+                        self.orders[a.order].material
+                        for a in self.active.values() if a.stage == "reserving"
+                    }
+                    still_waiting = {oid for oid in self.deferred
+                                     if self.orders[oid].material in reserving_mats}
+                    unblocked = self.deferred - still_waiting
+                    if unblocked:
+                        self.deferred = still_waiting
+                        continue
+                return
+
+            if len(assignable) == 1:
+                oid, p = assignable[0]
+                self._reserve(oid, p)
+                return
+
+            # 1) проверяем наличие остатков: если по материалам готовых заявок
+            # нет свежего остатка в known_stock — запрашиваем у M через QUERY stock_level
+            by_mat_all = defaultdict(list)
+            for oid, p in assignable:
+                by_mat_all[self.orders[oid].material].append((oid, p))
+
+            need_query = [k for k in by_mat_all if k not in self.known_stock]
+            if need_query:
+                for k in need_query:
+                    if k not in self._stock_pending:
+                        self._stock_pending.add(k)
+                        self.send(Message(QUERY, "stock_level", self.name, self.m, {"material": k}))
+                        self.env.after(self.margin, self._stock_query_timeout, k)
+                return
+
+            # отсеиваем заявки, которым заведомо не хватает свободного остатка, чтобы не вести
+            # бессмысленные переговоры за принтер при пустом складе
+            feasible = []
+            for oid, p in assignable:
+                o = self.orders[oid]
+                if o.mass <= self.known_stock.get(o.material, float("inf")) + 1e-9:
+                    feasible.append((oid, p))
+                else:
+                    self.blocked[oid] = o.material
+            if not feasible:
+                return
+            if len(feasible) == 1:
+                oid, p = feasible[0]
+                self._reserve(oid, p)
+                return
+
+            by_mat = defaultdict(list)
+            for oid, p in feasible:
+                by_mat[self.orders[oid].material].append((oid, p))
+
+            # ищем конфликт по дефицитному материалу (R1 + R2 > Rmax)
+            conflict_group = None
+            conflict_kind = None
+            conflict_res = None
+            for k, lst in by_mat.items():
+                if len(lst) < 2:
+                    continue
+                free_k = self.known_stock.get(k, float("inf"))
+                total_mass = sum(self.orders[oid].mass for oid, _ in lst)
+                if total_mass > free_k + 1e-9:
+                    conflict_group = lst
+                    conflict_kind = "material"
+                    conflict_res = f"{k} (свободно {free_k:.0f} г)"
+                    break
+
+            # 2) если материального конфликта нет — проверяем конфликт за один принтер
+            if conflict_group is None:
+                by_printer = defaultdict(list)
+                for oid, p in feasible:
+                    by_printer[p].append((oid, p))
+                for p, lst in by_printer.items():
+                    if len(lst) >= 2:
+                        conflict_group = lst
+                        conflict_kind = "printer"
+                        conflict_res = p
+                        break
+
+            if conflict_group is None:
+                # конфликта нет: заявки идут на разные принтеры и пластика хватает всем
+                oid, p = feasible[0]
+                self._reserve(oid, p)
+                continue
+
+            # обнаружен конфликт за ресурс
+            self.stats["conflicts"] += 1
+            est_delay = self._estimate_conflict_delay(conflict_kind, conflict_group)
+            items = [self._order_item(oid, p) for oid, p in conflict_group]
+            classes = {it["cls"] for it in items}
+
+            if self.conflict == "negotiation" and len(classes) >= 2 and all(
+                c in self.client_agents for c in classes
+            ):
+                self._start_negotiation(conflict_kind, conflict_res, conflict_group,
+                                        items, est_delay)
+                return
+
+            # прямой арбитраж (или внутриклассовый выбор)
+            self.stats["neg_arbitrated"] += 1
+            winner_id = arbitrate(
+                items, self._class_shares(), self.ledger,
+                rule=self.arbiter_rule, sanctions=self.sanctions, est_delay=est_delay,
+            )
+            winner_p = dict(conflict_group)[winner_id]
+            self.env.log("arbitrate",
+                         f"D: арбитраж ({self.arbiter_rule}) за {conflict_res}: "
+                         f"выбрана {winner_id} из {[oid for oid, _ in conflict_group]}")
+            self._reserve(winner_id, winner_p)
+            # при конфликте по материалу остальные претенденты пробуют после обновления остатка
+            if conflict_kind == "material":
+                for oid, _ in conflict_group:
+                    if oid != winner_id:
+                        self.deferred.add(oid)
+            continue
+
+    def _estimate_conflict_delay(self, kind, group):
+        if kind == "material":
+            # при нехватке пластика проигравшая заявка ждёт пополнения или следующего цикла
+            return 60.0
+        # при конфликте за принтер — средняя длительность конкурирующих заявок
+        durs = [self.catalog[p].duration(self.orders[oid]) for oid, p in group]
+        return max(25.0, sum(durs) / len(durs))
+
+    def _stock_query_timeout(self, k):
+        if k in self._stock_pending:
+            self._stock_pending.discard(k)
+            if k not in self.known_stock:
+                self.send(Message(QUERY, "stock_level", self.name, self.m, {"material": k}))
+                self._stock_pending.add(k)
+                self.env.after(self.margin, self._stock_query_timeout, k)
+
+    def on_stock_level(self, msg):
+        k = msg.data["material"]
+        self.known_stock[k] = msg.data["free"]
+        self._stock_pending.discard(k)
+        self.dispatch()
+
+    def _start_negotiation(self, kind, resource, group, items, est_delay):
+        self._neg_seq += 1
+        cid = f"N{self._neg_seq}"
+        by_cls = defaultdict(list)
+        for it in items:
+            by_cls[it["cls"]].append(it)
+        self.neg = {
+            "id": cid, "kind": kind, "resource": resource,
+            "group": dict(group), "items": {it["id"]: it for it in items},
+            "by_cls": dict(by_cls), "active_classes": sorted(by_cls),
+            "yielded": set(), "claims": {}, "round": 1, "est_delay": est_delay,
+            "t_start": self.env.t, "expect": set(), "token": 0,
+        }
+        self.env.log("negotiate",
+                     f"D: конфликт {cid} ({resource}) между классами {sorted(by_cls)}")
+        self._send_neg_round()
+
+    def _send_neg_round(self):
+        neg = self.neg
+        rnd = neg["round"]
+        self.stats["neg_rounds"] += 1
+        neg["expect"] = set(neg["active_classes"])
+        neg["round_replies"] = {}
+        neg["token"] += 1
+        tok = neg["token"]
+
+        credits = {c: round(self.ledger.credit(c), 2) for c in neg["by_cls"]}
+        rep = {c: round(self.ledger.score(c), 3) for c in neg["by_cls"]}
+
+        for cls in neg["active_classes"]:
+            own = neg["by_cls"][cls]
+            others = [it for c, lst in neg["by_cls"].items()
+                      if c in neg["active_classes"] and c != cls for it in lst]
+            self.send(Message(PROPOSE, "negotiate", self.name, self.client_agents[cls], {
+                "conflict_id": neg["id"], "round": rnd, "max_rounds": self.max_neg_rounds,
+                "resource": neg["resource"], "est_delay": neg["est_delay"],
+                "own_orders": own, "other_orders": others,
+                "credits": credits, "reputation": rep,
+            }))
+        self.env.after(self.cfp_timeout, self._neg_round_timeout, neg["id"], rnd, tok)
+
+    def _neg_round_timeout(self, cid, rnd, tok):
+        if not self.neg or self.neg["id"] != cid or self.neg["round"] != rnd or self.neg["token"] != tok:
+            return
+        self._finish_neg_round()
+
+    def on_concede(self, msg):
+        self._handle_neg_reply(msg, yielded=True)
+
+    def on_claim(self, msg):
+        self._handle_neg_reply(msg, yielded=False)
+
+    def _handle_neg_reply(self, msg, yielded):
+        neg = self.neg
+        if not neg or msg.data.get("conflict_id") != neg["id"]:
+            return
+        if msg.data.get("round") != neg["round"]:
+            return
+        cls = msg.data["cls"]
+        if cls not in neg["expect"]:
+            return
+        neg["expect"].discard(cls)
+        neg["round_replies"][cls] = {
+            "yielded": yielded,
+            "order": msg.data["order"],
+            "loss": msg.data.get("loss", 0.0),
+        }
+        if not neg["expect"]:
+            self._finish_neg_round()
+
+    def _audit_claims(self, neg, replies):
+        """Проверка правдивости претензий по объективным срокам заявок (ЛР3: репутация и санкции)."""
+        est_delay = neg["est_delay"]
+        all_items = [it for c in neg["active_classes"] for it in neg["by_cls"][c]]
+        other_urgent_by_cls = {}
+        for c in neg["active_classes"]:
+            other_urgent_by_cls[c] = any(
+                0 <= it["slack"] < est_delay for it in all_items if it["cls"] != c
+            )
+
+        for cls, rep in replies.items():
+            if rep["yielded"]:
+                continue
+            it = neg["items"][rep["order"]]
+            obj = objective_loss(it["slack"], it["wait"], est_delay)
+            claimed = rep["loss"]
+            # Недобросовестная претензия: сильное завышение потерь ИЛИ отказ уступить при
+            # заведомо достаточном запасе срока, когда оппонент на грани просрочки.
+            inflated = claimed > obj + 0.45
+            greedy_block = (it["slack"] >= est_delay) and other_urgent_by_cls[cls]
+            if inflated or greedy_block:
+                self.ledger.record_dishonest_claim(cls)
+                self.env.log("sanction",
+                             f"D: репутационная санкция классу {cls} "
+                             f"(заявлено {claimed:.2f}, факт {obj:.2f}, E={self.ledger.score(cls):.2f})")
+            else:
+                self.ledger.record_truthful_claim(cls)
+
+    def _finish_neg_round(self):
+        neg = self.neg
+        if not neg:
+            return
+        replies = neg["round_replies"]
+        for cls, rep in replies.items():
+            if rep["yielded"]:
+                neg["yielded"].add(cls)
+            else:
+                neg["claims"][cls] = rep
+
+        # аудит претензий и репутационные санкции (только если механизм санкций включён)
+        if self.sanctions:
+            self._audit_claims(neg, replies)
+
+        remaining = [c for c in neg["active_classes"] if c not in neg["yielded"]]
+
+        # Случай 1: остался один неуступивший класс - добровольный консенсус
+        if len(remaining) == 1:
+            winner_cls = remaining[0]
+            if winner_cls in neg["claims"]:
+                winner_id = neg["claims"][winner_cls]["order"]
+            else:
+                winner_id = arbitrate(
+                    neg["by_cls"][winner_cls], self._class_shares(), self.ledger,
+                    rule=self.arbiter_rule, sanctions=self.sanctions, est_delay=neg["est_delay"],
+                )
+            for ycls in neg["yielded"]:
+                self.ledger.record_concession(ycls, bonus=1.0)
+            self.ledger.spend_credit(winner_cls, amount=1.0)
+            self.stats["neg_consensus"] += 1
+            self._conclude_negotiation(neg, winner_id, winner_cls, "consensus")
+            return
+
+        # Случай 2: все уступили — поощряем всех и выбираем наиболее срочную заявку
+        if len(remaining) == 0:
+            for ycls in neg["yielded"]:
+                self.ledger.record_concession(ycls, bonus=0.5)
+            self.stats["neg_consensus"] += 1
+            cand_items = list(neg["items"].values())
+            winner_id = arbitrate(
+                cand_items, self._class_shares(), self.ledger,
+                rule=self.arbiter_rule, sanctions=self.sanctions, est_delay=neg["est_delay"],
+            )
+            winner_cls = neg["items"][winner_id]["cls"]
+            self._conclude_negotiation(neg, winner_id, winner_cls, "consensus")
+            return
+
+        # Случай 3: осталось >= 2 классов — либо следующий раунд, либо арбитраж при тупике
+        neg["active_classes"] = remaining
+        if neg["round"] < self.max_neg_rounds:
+            neg["round"] += 1
+            self._send_neg_round()
+            return
+
+        # Тупик после max_neg_rounds раундов -> принудительный арбитраж (лекция 5, сл. 25)
+        self.stats["neg_arbitrated"] += 1
+        cand_items = [neg["items"][neg["claims"][c]["order"]]
+                      for c in remaining if c in neg["claims"]]
+        if not cand_items:
+            cand_items = [it for c in remaining for it in neg["by_cls"][c]]
+
+        if self.sanctions:
+            # С санкциями арбитр опирается на объективные данные, справедливость и репутацию
+            winner_id = arbitrate(
+                cand_items, self._class_shares(), self.ledger,
+                rule=self.arbiter_rule, sanctions=True, est_delay=neg["est_delay"],
+            )
+        else:
+            # Без санкций и верификации арбитр доверяет заявленным потерям участников
+            # (проверка уязвимости к завышению срочности)
+            winner_id = max(
+                cand_items,
+                key=lambda it: (neg["claims"].get(it["cls"], {}).get("loss", 0.0), -it["t0"], it["id"])
+            )["id"]
+        winner_cls = neg["items"][winner_id]["cls"]
+        for ycls in neg["yielded"]:
+            self.ledger.record_concession(ycls, bonus=1.0)
+        self._conclude_negotiation(neg, winner_id, winner_cls, "arbitrated")
+
+    def _conclude_negotiation(self, neg, winner_id, winner_cls, outcome):
+        self.neg = None
+        for cls in neg["by_cls"]:
+            self.send(Message(INFORM, "arbitrate", self.name, self.client_agents[cls], {
+                "conflict_id": neg["id"], "outcome": outcome,
+                "winner_order": winner_id, "winner_cls": winner_cls,
+            }))
+        self.env.log("negotiate_end",
+                     f"D: конфликт {neg['id']} ({neg['resource']}) -> {outcome}, "
+                     f"победила {winner_id} ({winner_cls})")
+        winner_p = neg["group"][winner_id]
+        # если принтер ещё свободен — резервируем; иначе повторяем подбор
+        if winner_id in self.waiting and winner_id not in self.active and winner_p not in self.excluded:
+            self._reserve(winner_id, winner_p, t_decide=neg["t_start"])
+            if neg["kind"] == "material":
+                for oid in neg["group"]:
+                    if oid != winner_id:
+                        self.deferred.add(oid)
+        self.dispatch()
 
     # ------------------------------------------------------ контрактная сеть
     def _dispatch_cnp(self):
@@ -140,14 +580,41 @@ class Dispatcher(Agent):
             self.env.after(self.cfp_timeout, self._cfp_close, oid)
             return
 
+    def _dispatch_cnp_parallel(self):
+        """Параллельные раунды CNP с арбитражем конфликтов за один принтер (работа № 3)."""
+        for oid in self._ordered():
+            if oid in self.stalled or oid in self.cfps or oid in self.cfp_ready:
+                continue
+            order = self.orders[oid]
+            cands = [p for p, s in self.catalog.items() if s.fits(order) and p not in self.excluded]
+            if not cands:
+                continue
+            self.cfps[oid] = {"order": oid, "expect": set(cands), "props": {}, "t": self.env.t}
+            self.stats["cfp_rounds"] += 1
+            for p in cands:
+                self.send(Message(CFP, "cfp", self.name, p, {"order": order}))
+            self.env.after(self.cfp_timeout, self._cfp_close_parallel, oid)
+
     def on_cfp(self, msg):
-        if not self.cfp or self.cfp["order"] != msg.data["order"]:
+        oid = msg.data["order"]
+        if self.cnp_parallel:
+            entry = self.cfps.get(oid)
+            if not entry:
+                return
+            if msg.perf == PROPOSE:
+                entry["props"][msg.sender] = msg.data["finish"]
+            entry["expect"].discard(msg.sender)
+            if not entry["expect"]:
+                self._cfp_close_parallel(oid)
+            return
+
+        if not self.cfp or self.cfp["order"] != oid:
             return
         if msg.perf == PROPOSE:
             self.cfp["props"][msg.sender] = msg.data["finish"]
         self.cfp["expect"].discard(msg.sender)
         if not self.cfp["expect"]:
-            self._cfp_close(msg.data["order"])
+            self._cfp_close(oid)
 
     def _cfp_close(self, oid):
         if not self.cfp or self.cfp["order"] != oid:
@@ -163,6 +630,75 @@ class Dispatcher(Agent):
         else:
             self.stats["cfp_empty"] += 1
             self.stalled.add(oid)
+        self.dispatch()
+
+    def _cfp_close_parallel(self, oid):
+        entry = self.cfps.pop(oid, None)
+        if entry is None:
+            return
+        self.stats["cfp_time"] += self.env.t - entry["t"]
+        if entry["props"]:
+            self.cfp_ready[oid] = (entry["props"], entry["t"])
+            if not self._cnp_batch_planned:
+                self._cnp_batch_planned = True
+                self.env.after(0.0, self._resolve_cnp_batch)
+        else:
+            self.stats["cfp_empty"] += 1
+            self.stalled.add(oid)
+
+    def _resolve_cnp_batch(self):
+        self._cnp_batch_planned = False
+        names = list(self.catalog)
+        while self.cfp_ready:
+            by_best = defaultdict(list)
+            dead = []
+            for oid, (props, t_start) in list(self.cfp_ready.items()):
+                if oid not in self.waiting or oid in self.active or oid in self.blocked:
+                    dead.append(oid)
+                    continue
+                avail = {p: fin for p, fin in props.items() if p not in self.excluded}
+                if not avail:
+                    dead.append(oid)
+                    self.stalled.add(oid)
+                    continue
+                best = min(avail, key=lambda p: (avail[p], names.index(p)))
+                by_best[best].append((oid, avail, t_start))
+            for oid in dead:
+                self.cfp_ready.pop(oid, None)
+            if not by_best:
+                break
+
+            progress = False
+            for p, contenders in sorted(by_best.items(), key=lambda kv: names.index(kv[0])):
+                if p in self.excluded:
+                    continue
+                if len(contenders) == 1:
+                    oid, _, t_start = contenders[0]
+                    self.cfp_ready.pop(oid, None)
+                    self._reserve(oid, p, t_start)
+                    progress = True
+                else:
+                    # конфликт: несколько параллельных раундов выбрали один принтер p
+                    self.stats["cnp_conflicts"] += 1
+                    self.stats["conflicts"] += 1
+                    self.stats["neg_arbitrated"] += 1
+                    items = [self._order_item(oid, p) for oid, _, _ in contenders]
+                    est_delay = max(25.0, sum(it["dur"] for it in items) / len(items))
+                    winner_id = arbitrate(
+                        items, self._class_shares(), self.ledger,
+                        rule=self.arbiter_rule, sanctions=self.sanctions, est_delay=est_delay,
+                    )
+                    t_start = dict((oid, ts) for oid, _, ts in contenders)[winner_id]
+                    self.cfp_ready.pop(winner_id, None)
+                    self.env.log("cnp_arbitrate",
+                                 f"D: арбитраж параллельного CNP за {p}: выбрана {winner_id} "
+                                 f"из {[oid for oid, _, _ in contenders]}")
+                    self._reserve(winner_id, p, t_start)
+                    progress = True
+                    # проигравшие остаются в cfp_ready и на следующей итерации
+                    # возьмут второе лучшее предложение из своих props без нового CFP
+            if not progress:
+                break
         self.dispatch()
 
     # ------------------------------------------------------------ попытка
@@ -191,20 +727,29 @@ class Dispatcher(Agent):
         att = self._attempt(msg)
         if not att or att.stage != "reserving":
             return
+        order = self.orders[att.order]
         if msg.perf == AGREE:
+            if order.material in self.known_stock:
+                self.known_stock[order.material] = max(0.0, self.known_stock[order.material] - order.mass)
             att.reserve = msg.data["reserve"]
             att.stage = "assigning"
             self.info[att.order].assigned_at = self.env.t
             self.send(Message(REQUEST, "assign", self.name, att.printer,
-                              {"order": self.orders[att.order], "attempt": att.n,
+                              {"order": order, "attempt": att.n,
                                "reserve": att.reserve}))
             self._arm(att, self.margin)
+            if self.deferred:
+                self.deferred.clear()
+                self.dispatch()
         else:
             self.stats["reserve_refused"] += 1
+            if "free" in msg.data:
+                self.known_stock[order.material] = msg.data["free"]
             del self.active[att.order]
             self.excluded.discard(att.printer)
-            self.blocked[att.order] = self.orders[att.order].material
-            self.env.log("info", f"D: {att.order} ждёт материал {self.orders[att.order].material}")
+            self.blocked[att.order] = order.material
+            self.env.log("info", f"D: {att.order} ждёт материал {order.material}")
+            self.deferred.clear()
             self.dispatch()
 
     def on_assign(self, msg):
@@ -305,6 +850,7 @@ class Dispatcher(Agent):
                 self._finish_order(att.order, "done")
             else:
                 self._finish_order(att.order, "error", "сбой во время печати")
+        self.deferred.clear()
         self.dispatch()
 
     def _finish_order(self, oid, status, reason=""):
@@ -357,11 +903,15 @@ class Dispatcher(Agent):
         self.known[msg.sender] = msg.data["h"]
         if msg.data["h"] == "free":
             self.stalled.clear()
+            self.deferred.clear()
             self.dispatch()
 
     def on_stock(self, msg):
         k = msg.data["material"]
+        if "free" in msg.data:
+            self.known_stock[k] = msg.data["free"]
         for oid in [o for o, mat in self.blocked.items() if mat == k]:
             del self.blocked[oid]
         self.stalled.clear()
+        self.deferred.clear()
         self.dispatch()

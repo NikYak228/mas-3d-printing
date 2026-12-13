@@ -44,6 +44,18 @@ class Audit:
                 self._bad(env, "И4", f"баланс {k}: {left} != {right}")
 
 
+def jain_index(values):
+    """Индекс справедливости Джейна: (sum x_i)^2 / (n * sum x_i^2), от 1/n до 1."""
+    xs = list(values)
+    if not xs:
+        return 1.0
+    s = sum(xs)
+    sq = sum(x * x for x in xs)
+    if sq <= EPS:
+        return 1.0
+    return (s * s) / (len(xs) * sq)
+
+
 def summary(env, dispatcher, audit):
     orders = dispatcher.orders
     info = dispatcher.info
@@ -52,13 +64,25 @@ def summary(env, dispatcher, audit):
     in_time = [o for o in done if info[o].finish <= orders[o].deadline + EPS]
     flow = [info[o].finish - orders[o].t0 for o in done]
     wait = [info[o].assigned_at - orders[o].t0 for o in orders if info[o].assigned_at is not None]
+    start_wait = [info[o].start - orders[o].t0 for o in orders if info[o].start is not None]
 
     by_cls = defaultdict(lambda: [0, 0])
+    wait_by_cls = defaultdict(list)
+    lateness_by_cls = defaultdict(list)
     for o in orders:
-        by_cls[orders[o].cls][1] += 1
+        cls = orders[o].cls
+        by_cls[cls][1] += 1
         if o in in_time:
-            by_cls[orders[o].cls][0] += 1
+            by_cls[cls][0] += 1
+        if info[o].start is not None:
+            wait_by_cls[cls].append(info[o].start - orders[o].t0)
+        if info[o].status == "done":
+            lateness_by_cls[cls].append(max(0.0, info[o].finish - orders[o].deadline))
     shares = {c: a / b for c, (a, b) in by_cls.items()}
+    mean_wait_cls = {c: (sum(v) / len(v) if v else 0.0) for c, v in wait_by_cls.items()}
+    mean_late_cls = {c: (sum(v) / len(v) if v else 0.0) for c, v in lateness_by_cls.items()}
+
+    neg_msgs = sum(env.sent_by_act[a] for a in ("stock_level", "negotiate", "concede", "claim", "arbitrate"))
 
     return {
         "orders": n,
@@ -73,14 +97,23 @@ def summary(env, dispatcher, audit):
         "messages": env.sent,
         "dropped": env.dropped,
         "mean_wait_assign": sum(wait) / len(wait) if wait else 0.0,
+        "max_wait": max(start_wait) if start_wait else 0.0,
         "in_time_by_class": shares,
+        "mean_wait_by_class": mean_wait_cls,
+        "mean_lateness_by_class": mean_late_cls,
         "egalitarian": min(shares.values()) if shares else 0.0,
+        "jain_fairness": jain_index(shares.values()),
+        "class_gap": (max(shares.values()) - min(shares.values())) if shares else 0.0,
         "escalations": len(env.escalations),
         "attempts": sum(info[o].attempts for o in orders),
         "coord_msgs": sum(env.sent_by_act[a] for a in ("cfp", "reserve", "assign")),
+        "neg_msgs": neg_msgs,
         "msgs_by_act": dict(env.sent_by_act),
         "mean_coord_time": (sum(dispatcher.coord_times) / len(dispatcher.coord_times)
                             if dispatcher.coord_times else 0.0),
         "lateness": sum(max(0.0, info[o].finish - orders[o].deadline) for o in done),
+        "sanctions_applied": dispatcher.ledger.sanctions,
+        "reputation_by_class": dispatcher.ledger.snapshot_reputation(),
+        "credits_by_class": dispatcher.ledger.snapshot_credits(),
         **dispatcher.stats,
     }

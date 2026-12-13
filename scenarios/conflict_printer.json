@@ -1,0 +1,26 @@
+{
+  "seed": 5,
+  "delay": 2.0,
+  "timeout_margin": 9,
+  "cfp_timeout": 6.0,
+  "max_queries": 3,
+  "operator_delay": 15,
+  "printers": [
+    {"id": "P1", "volume": [220, 220, 250], "materials": ["PLA", "PETG"], "speed": 1.0},
+    {"id": "P2", "volume": [300, 300, 400], "materials": ["PLA", "ABS", "PETG"], "speed": 0.8},
+    {"id": "P3", "volume": [180, 180, 180], "materials": ["PLA"], "speed": 1.3}
+  ],
+  "stock": {"PLA": 1000, "PETG": 600, "ABS": 600},
+  "orders": [
+    {"id": "q01", "t0": 0,   "deadline": 320, "size": [150, 120, 90],  "material": "PLA",  "mass": 50, "time": 90,  "cls": "study"},
+    {"id": "q02", "t0": 0,   "deadline": 130, "size": [120, 100, 80],  "material": "PLA",  "mass": 45, "time": 70,  "cls": "research"},
+    {"id": "q03", "t0": 0,   "deadline": 190, "size": [160, 120, 90],  "material": "PETG", "mass": 60, "time": 95,  "cls": "diploma"},
+    {"id": "q04", "t0": 0.5, "deadline": 350, "size": [250, 220, 200], "material": "ABS",  "mass": 90, "time": 110, "cls": "study"},
+    {"id": "q05", "t0": 1,   "deadline": 220, "size": [110, 90, 70],   "material": "PLA",  "mass": 35, "time": 65,  "cls": "research"},
+    {"id": "q06", "t0": 1,   "deadline": 240, "size": [140, 110, 80],  "material": "PLA",  "mass": 40, "time": 75,  "cls": "diploma"},
+    {"id": "q07", "t0": 80,  "deadline": 380, "size": [130, 100, 80],  "material": "PLA",  "mass": 45, "time": 80,  "cls": "study"},
+    {"id": "q08", "t0": 80,  "deadline": 210, "size": [120, 100, 70],  "material": "PLA",  "mass": 40, "time": 70,  "cls": "research"},
+    {"id": "q09", "t0": 80,  "deadline": 260, "size": [150, 110, 80],  "material": "PETG", "mass": 55, "time": 90,  "cls": "diploma"}
+  ],
+  "events": []
+}
