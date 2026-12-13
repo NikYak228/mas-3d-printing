@@ -24,6 +24,7 @@ class Message:
     data: dict = field(default_factory=dict)
     time: float = 0.0
     msg_id: int = field(default_factory=lambda: next(_ids))
+    auth: str = None
 
     def reply(self, perf, act=None, **data):
         return Message(perf, act or self.act, self.receiver, self.sender, data)

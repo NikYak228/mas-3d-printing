@@ -7,6 +7,15 @@ from .env import Environment
 from .material import MaterialAgent
 from .metrics import Audit, summary
 from .printer import PrinterAgent
+from .sabotage import schedule_sabotage
+from .security import SecurityContext
+
+
+SABOTAGE_TYPES = {
+    "lie_cfp", "fake_free", "rogue_accept", "flapping",
+    "spoof_reserve", "spoof_release", "spoof_assign", "peer_delegate",
+    "conflict_assign", "m_outage", "d_crash", "malicious_act",
+}
 
 
 def load_scenario(path):
@@ -16,7 +25,8 @@ def load_scenario(path):
 
 def build(sc, mode="central", policy="fifo", loss=None,
           conflict="none", arbiter_rule="egalitarian", sanctions=True,
-          conflict_window=None, cnp_parallel=False, client_strategies=None):
+          conflict_window=None, cnp_parallel=False, client_strategies=None,
+          defense=False, max_attempts=5, failover_delay=15.0):
     printers = [PrinterSpec(p["id"], tuple(p["volume"]), tuple(p["materials"]), p.get("speed", 1.0))
                 for p in sc["printers"]]
     names = [p.id for p in printers]
@@ -42,6 +52,12 @@ def build(sc, mode="central", policy="fifo", loss=None,
     env = Environment(edges, delay=sc.get("delay", 0.5),
                       loss=sc.get("loss", 0.0) if loss is None else loss,
                       seed=sc.get("seed", 1), operator_delay=sc.get("operator_delay", 15))
+    env.security = SecurityContext(
+        enabled=defense,
+        max_attempts=sc.get("max_attempts", max_attempts),
+        failover_delay=sc.get("failover_delay", failover_delay),
+    )
+
     cw = sc.get("conflict_window") if conflict_window is None else conflict_window
     d = Dispatcher(
         printers, mode=mode, policy=policy,
@@ -77,6 +93,8 @@ def build(sc, mode="central", policy="fifo", loss=None,
             env.at(ev["t"], env.agents[ev["printer"]].go_down, ev.get("duration", 30))
         elif kind == "silent":
             env.at(ev["t"], setattr, env.agents[ev["printer"]], "silent", True)
+        elif kind in SABOTAGE_TYPES:
+            schedule_sabotage(env, d, m, ev)
         else:
             raise ValueError(f"неизвестное событие {kind}")
     return env, d, m

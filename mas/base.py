@@ -34,6 +34,8 @@ class Agent:
         self.env = None
 
     def send(self, msg):
+        if self.env.security and self.env.security.enabled and msg.perf == "REQUEST" and msg.sender == self.name:
+            msg.auth = self.env.security.sign_msg(msg)
         self.env.send(msg)
 
     def on_message(self, msg):

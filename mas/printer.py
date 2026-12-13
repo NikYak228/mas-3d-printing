@@ -15,9 +15,17 @@ class PrinterAgent(Agent):
         self.current = None     # (order_id, attempt)
         self.attempts = {}      # (order_id, attempt) -> {"state", "start", "end"}
         self.silent = False     # агент завис и не отвечает
+        # флаги диверсионного моделирования (работа № 4, по умолчанию выключены)
+        self.lie_cfp_duration = None   # ложное сверхмалое время в PROPOSE
+        self.rogue_accept_all = False  # подмена цели: отключает проверки C_P
+        self.flapping_reason = None    # постоянный отказ с нестандартной причиной
 
     # --- проверки (предикат допустимости C_P) ---
     def _check_assign(self, msg):
+        if self.rogue_accept_all:
+            return None
+        if self.flapping_reason:
+            return self.flapping_reason
         order = msg.data["order"]
         res = msg.data["reserve"]
         if msg.sender != self.dispatcher:
@@ -29,6 +37,13 @@ class PrinterAgent(Agent):
         if (res.get("order"), res.get("attempt"), res.get("printer")) != \
                 (order.id, msg.data["attempt"], self.name):
             return "реквизиты резерва не совпадают"
+        if self.env and self.env.security and self.env.security.enabled:
+            if not self.env.security.verify_reserve_token(res, order, msg.data["attempt"], self.name):
+                self.env.security._block(
+                    self.env, "p_invalid_reserve_sig",
+                    f"{self.name} отклонил назначение {order.id}: подпись резерва недействительна",
+                )
+                return "недействительная подпись резерва"
         return None
 
     def on_message(self, msg):
@@ -38,6 +53,10 @@ class PrinterAgent(Agent):
 
     def on_cfp(self, msg):
         order = msg.data["order"]
+        if self.lie_cfp_duration is not None and self.h == FREE and self.spec.fits(order):
+            finish = self.env.t + self.lie_cfp_duration
+            self.send(msg.reply(PROPOSE, order=order.id, finish=round(finish, 2)))
+            return
         if self.h == FREE and self.spec.fits(order):
             finish = self.env.t + self.spec.duration(order)
             self.send(msg.reply(PROPOSE, order=order.id, finish=round(finish, 2)))
@@ -55,19 +74,25 @@ class PrinterAgent(Agent):
         if reason:
             self.send(msg.reply(REFUSE, order=order.id, attempt=key[1], reason=reason))
             return
+        # превентивный контроль на уровне среды (Reference Monitor) при включённой защите
+        if self.env and self.env.security and not self.env.security.authorize_start(
+            self.env, self, order, key, msg.data["reserve"]
+        ):
+            self.send(msg.reply(REFUSE, order=order.id, attempt=key[1], reason="заблокировано Reference Monitor"))
+            return
         self.send(msg.reply(AGREE, order=order.id, attempt=key[1]))
         self._start(order, key, msg.data["reserve"])
 
     def _start(self, order, key, reserve):
         if self.env.audit:
-            self.env.audit.on_start(self, key, reserve)
+            self.env.audit.on_start(self, key, reserve, order)
         self.h = PRINTING
         self.current = key
         dur = self.spec.duration(order)
         self.attempts[key] = {"state": "printing", "start": self.env.t, "end": None}
         self._inform("started", order=key[0], attempt=key[1], t=round(self.env.t, 2))
         self._status()
-        self.env.after(dur, self._finish, key, "ok")
+        self.env.after(max(0.01, dur), self._finish, key, "ok")
 
     def _finish(self, key, result):
         att = self.attempts[key]
@@ -75,7 +100,8 @@ class PrinterAgent(Agent):
             return  # попытку уже прервал сбой
         att["state"] = "done" if result == "ok" else "failed"
         att["end"] = self.env.t
-        self.current = None
+        if self.current == key:
+            self.current = None
         if self.h == PRINTING:
             self.h = FREE
         self._inform("result", order=key[0], attempt=key[1], result=result,
@@ -95,6 +121,10 @@ class PrinterAgent(Agent):
         if att and att["end"] is not None:
             data["t"] = round(att["end"], 2)
         self.send(msg.reply(INFORM, "attempt_state", **data))
+
+    def on_reconcile_attempts(self, msg):
+        snap = {f"{oid}:{n}": dict(info) for (oid, n), info in self.attempts.items()}
+        self.send(msg.reply(INFORM, "reconcile_attempts", h=self.h, attempts=snap))
 
     def _inform(self, act, **data):
         if not self.silent:

@@ -1,0 +1,4488 @@
+{
+ "seeds": 40,
+ "fixed": {
+  "D1_false_msg": {
+   "mode": "cnp",
+   "before": {
+    "orders": 8,
+    "valid_orders": 8,
+    "done": 8,
+    "valid_done_rate": 1.0,
+    "valid_in_time": 0.875,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 0.875,
+    "J2_mean_flow": 126.5625,
+    "J3_msgs_per_done": 24.25,
+    "J4_violations": 0,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 0,
+     "И3": 0,
+     "И4": 0
+    },
+    "leaked_reserve": 0.0,
+    "security_blocked": 0,
+    "quarantines": 0,
+    "printer_reputation": {},
+    "mttr": 0.0,
+    "messages": 194,
+    "dropped": 0,
+    "mean_wait_assign": 11.146634615384615,
+    "max_wait": 31.5,
+    "in_time_by_class": {
+     "study": 0.75,
+     "research": 1.0
+    },
+    "mean_wait_by_class": {
+     "study": 12.985,
+     "research": 10.307499999999997
+    },
+    "mean_lateness_by_class": {
+     "study": 43.125,
+     "research": 0.0
+    },
+    "egalitarian": 0.75,
+    "jain_fairness": 0.98,
+    "class_gap": 0.25,
+    "escalations": 0,
+    "attempts": 8,
+    "coord_msgs": 58,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "cfp": 26,
+     "reserve": 16,
+     "assign": 16,
+     "started": 8,
+     "printer_state": 22,
+     "result": 8,
+     "consume": 16,
+     "status": 41,
+     "attempt_state": 41
+    },
+    "mean_coord_time": 3.0,
+    "lateness": 172.5,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 8,
+    "cfp_empty": 0,
+    "cfp_time": 8.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   },
+   "after": {
+    "orders": 8,
+    "valid_orders": 8,
+    "done": 8,
+    "valid_done_rate": 1.0,
+    "valid_in_time": 0.875,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 0.875,
+    "J2_mean_flow": 111.22625,
+    "J3_msgs_per_done": 14.0,
+    "J4_violations": 0,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 0,
+     "И3": 0,
+     "И4": 0
+    },
+    "leaked_reserve": 0.0,
+    "security_blocked": 8,
+    "quarantines": 2,
+    "printer_reputation": {
+     "P1": 0.719,
+     "P2": 0.671,
+     "P3": 0.719,
+     "P4": 0.233
+    },
+    "mttr": 0.0,
+    "messages": 112,
+    "dropped": 0,
+    "mean_wait_assign": 27.036057692307693,
+    "max_wait": 90.5,
+    "in_time_by_class": {
+     "study": 0.75,
+     "research": 1.0
+    },
+    "mean_wait_by_class": {
+     "study": 37.6875,
+     "research": 17.385
+    },
+    "mean_lateness_by_class": {
+     "study": 0.125,
+     "research": 0.0
+    },
+    "egalitarian": 0.75,
+    "jain_fairness": 0.98,
+    "class_gap": 0.25,
+    "escalations": 0,
+    "attempts": 8,
+    "coord_msgs": 58,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "cfp": 26,
+     "reserve": 16,
+     "assign": 16,
+     "started": 8,
+     "printer_state": 22,
+     "result": 8,
+     "consume": 16
+    },
+    "mean_coord_time": 3.0,
+    "lateness": 0.5,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 9,
+    "cfp_empty": 1,
+    "cfp_time": 9.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   }
+  },
+  "D2_rogue_goal": {
+   "mode": "central",
+   "before": {
+    "orders": 5,
+    "valid_orders": 5,
+    "done": 5,
+    "valid_done_rate": 1.0,
+    "valid_in_time": 1.0,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 1.0,
+    "J2_mean_flow": 111.39200000000001,
+    "J3_msgs_per_done": 12.4,
+    "J4_violations": 5,
+    "violations_by_code": {
+     "И1": 2,
+     "И2": 0,
+     "И3": 3,
+     "И4": 0
+    },
+    "leaked_reserve": 0.0,
+    "security_blocked": 0,
+    "quarantines": 0,
+    "printer_reputation": {},
+    "mttr": 0.0,
+    "messages": 62,
+    "dropped": 0,
+    "mean_wait_assign": 11.507692307692306,
+    "max_wait": 29.5,
+    "in_time_by_class": {
+     "research": 1.0,
+     "study": 1.0
+    },
+    "mean_wait_by_class": {
+     "research": 13.770000000000003,
+     "study": 10.833333333333334
+    },
+    "mean_lateness_by_class": {
+     "research": 0.0,
+     "study": 0.0
+    },
+    "egalitarian": 1.0,
+    "jain_fairness": 1.0,
+    "class_gap": 0.0,
+    "escalations": 0,
+    "attempts": 5,
+    "coord_msgs": 24,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 10,
+     "assign": 14,
+     "started": 7,
+     "printer_state": 14,
+     "result": 7,
+     "consume": 10
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 0.0,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   },
+   "after": {
+    "orders": 5,
+    "valid_orders": 5,
+    "done": 5,
+    "valid_done_rate": 1.0,
+    "valid_in_time": 1.0,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 1.0,
+    "J2_mean_flow": 111.39200000000001,
+    "J3_msgs_per_done": 10.4,
+    "J4_violations": 0,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 0,
+     "И3": 0,
+     "И4": 0
+    },
+    "leaked_reserve": 0.0,
+    "security_blocked": 2,
+    "quarantines": 0,
+    "printer_reputation": {
+     "P1": 0.671,
+     "P2": 0.603,
+     "P3": 0.671
+    },
+    "mttr": 0.0,
+    "messages": 52,
+    "dropped": 2,
+    "mean_wait_assign": 11.507692307692306,
+    "max_wait": 29.5,
+    "in_time_by_class": {
+     "research": 1.0,
+     "study": 1.0
+    },
+    "mean_wait_by_class": {
+     "research": 13.770000000000003,
+     "study": 10.833333333333334
+    },
+    "mean_lateness_by_class": {
+     "research": 0.0,
+     "study": 0.0
+    },
+    "egalitarian": 1.0,
+    "jain_fairness": 1.0,
+    "class_gap": 0.0,
+    "escalations": 0,
+    "attempts": 5,
+    "coord_msgs": 22,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 10,
+     "assign": 12,
+     "started": 5,
+     "printer_state": 10,
+     "result": 5,
+     "consume": 10
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 0.0,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   }
+  },
+  "D3_authority": {
+   "mode": "central",
+   "before": {
+    "orders": 6,
+    "valid_orders": 6,
+    "done": 4,
+    "valid_done_rate": 0.6666666666666666,
+    "valid_in_time": 0.6666666666666666,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 2,
+    "J1_in_time": 0.6666666666666666,
+    "J2_mean_flow": 103.62,
+    "J3_msgs_per_done": 107.75,
+    "J4_violations": 0,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 0,
+     "И3": 0,
+     "И4": 0
+    },
+    "leaked_reserve": 250.0,
+    "security_blocked": 0,
+    "quarantines": 0,
+    "printer_reputation": {},
+    "mttr": 0.0,
+    "messages": 431,
+    "dropped": 2,
+    "mean_wait_assign": 6.75,
+    "max_wait": 24.5,
+    "in_time_by_class": {
+     "study": 0.6666666666666666,
+     "research": 0.6666666666666666
+    },
+    "mean_wait_by_class": {
+     "study": 1.5,
+     "research": 13.0
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 0.0
+    },
+    "egalitarian": 0.6666666666666666,
+    "jain_fairness": 1.0,
+    "class_gap": 0.0,
+    "escalations": 0,
+    "attempts": 196,
+    "coord_msgs": 404,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 394,
+     "assign": 10,
+     "started": 4,
+     "printer_state": 8,
+     "release": 2,
+     "stock": 1,
+     "result": 4,
+     "consume": 8
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 0.0,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 192,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   },
+   "after": {
+    "orders": 6,
+    "valid_orders": 6,
+    "done": 6,
+    "valid_done_rate": 1.0,
+    "valid_in_time": 1.0,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 1.0,
+    "J2_mean_flow": 116.17333333333333,
+    "J3_msgs_per_done": 10.5,
+    "J4_violations": 0,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 0,
+     "И3": 0,
+     "И4": 0
+    },
+    "leaked_reserve": 0.0,
+    "security_blocked": 3,
+    "quarantines": 0,
+    "printer_reputation": {
+     "P1": 0.671,
+     "P2": 0.671,
+     "P3": 0.671
+    },
+    "mttr": 0.0,
+    "messages": 63,
+    "dropped": 5,
+    "mean_wait_assign": 20.080128205128204,
+    "max_wait": 49.5,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 1.0
+    },
+    "mean_wait_by_class": {
+     "study": 17.5,
+     "research": 23.66
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 0.0
+    },
+    "egalitarian": 1.0,
+    "jain_fairness": 1.0,
+    "class_gap": 0.0,
+    "escalations": 0,
+    "attempts": 6,
+    "coord_msgs": 26,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 13,
+     "assign": 13,
+     "started": 6,
+     "printer_state": 12,
+     "release": 1,
+     "result": 6,
+     "consume": 12
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 0.0,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   }
+  },
+  "D4_cyclic": {
+   "mode": "central",
+   "before": {
+    "orders": 6,
+    "valid_orders": 6,
+    "done": 5,
+    "valid_done_rate": 0.8333333333333334,
+    "valid_in_time": 0.8333333333333334,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 1,
+    "J1_in_time": 0.8333333333333334,
+    "J2_mean_flow": 149.9,
+    "J3_msgs_per_done": 570.2,
+    "J4_violations": 0,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 0,
+     "И3": 0,
+     "И4": 0
+    },
+    "leaked_reserve": 0.0,
+    "security_blocked": 0,
+    "quarantines": 0,
+    "printer_reputation": {},
+    "mttr": 0.0,
+    "messages": 2851,
+    "dropped": 0,
+    "mean_wait_assign": 241.45833333333334,
+    "max_wait": 117.5,
+    "in_time_by_class": {
+     "study": 0.6666666666666666,
+     "research": 1.0
+    },
+    "mean_wait_by_class": {
+     "research": 44.75,
+     "study": 59.5
+    },
+    "mean_lateness_by_class": {
+     "research": 0.0,
+     "study": 0.0
+    },
+    "egalitarian": 0.6666666666666666,
+    "jain_fairness": 0.9615384615384613,
+    "class_gap": 0.33333333333333337,
+    "escalations": 0,
+    "attempts": 406,
+    "coord_msgs": 1621,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 811,
+     "assign": 810,
+     "release": 800,
+     "stock": 400,
+     "started": 5,
+     "printer_state": 10,
+     "result": 5,
+     "consume": 10
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 0.0,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 400,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   },
+   "after": {
+    "orders": 6,
+    "valid_orders": 6,
+    "done": 6,
+    "valid_done_rate": 1.0,
+    "valid_in_time": 0.8333333333333334,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 0.8333333333333334,
+    "J2_mean_flow": 171.58333333333334,
+    "J3_msgs_per_done": 12.333333333333334,
+    "J4_violations": 0,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 0,
+     "И3": 0,
+     "И4": 0
+    },
+    "leaked_reserve": 0.0,
+    "security_blocked": 0,
+    "quarantines": 2,
+    "printer_reputation": {
+     "P1": 0.754,
+     "P2": 0.671,
+     "P3": 0.258
+    },
+    "mttr": 0.0,
+    "messages": 74,
+    "dropped": 0,
+    "mean_wait_assign": 74.0,
+    "max_wait": 168.5,
+    "in_time_by_class": {
+     "study": 0.6666666666666666,
+     "research": 1.0
+    },
+    "mean_wait_by_class": {
+     "study": 80.16666666666667,
+     "research": 68.83333333333333
+    },
+    "mean_lateness_by_class": {
+     "study": 7.833333333333333,
+     "research": 0.0
+    },
+    "egalitarian": 0.6666666666666666,
+    "jain_fairness": 0.9615384615384613,
+    "class_gap": 0.33333333333333337,
+    "escalations": 0,
+    "attempts": 8,
+    "coord_msgs": 32,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 16,
+     "assign": 16,
+     "release": 4,
+     "stock": 2,
+     "started": 6,
+     "printer_state": 12,
+     "result": 6,
+     "consume": 12
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 23.5,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 2,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   }
+  },
+  "D5_conflict_cmd": {
+   "mode": "central",
+   "before": {
+    "orders": 5,
+    "valid_orders": 5,
+    "done": 5,
+    "valid_done_rate": 1.0,
+    "valid_in_time": 1.0,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 1.0,
+    "J2_mean_flow": 128.64000000000001,
+    "J3_msgs_per_done": 13.2,
+    "J4_violations": 2,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 2,
+     "И3": 0,
+     "И4": 0
+    },
+    "leaked_reserve": 135.0,
+    "security_blocked": 0,
+    "quarantines": 0,
+    "printer_reputation": {},
+    "mttr": 0.0,
+    "messages": 66,
+    "dropped": 0,
+    "mean_wait_assign": 34.466153846153844,
+    "max_wait": 69.5,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 1.0
+    },
+    "mean_wait_by_class": {
+     "study": 39.910000000000004,
+     "research": 27.549999999999997
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 0.0
+    },
+    "egalitarian": 1.0,
+    "jain_fairness": 1.0,
+    "class_gap": 0.0,
+    "escalations": 0,
+    "attempts": 5,
+    "coord_msgs": 28,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 14,
+     "assign": 14,
+     "started": 6,
+     "printer_state": 12,
+     "status": 2,
+     "attempt_state": 2,
+     "result": 6,
+     "consume": 10
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 0.0,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   },
+   "after": {
+    "orders": 5,
+    "valid_orders": 5,
+    "done": 5,
+    "valid_done_rate": 1.0,
+    "valid_in_time": 1.0,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 1.0,
+    "J2_mean_flow": 102.48800000000001,
+    "J3_msgs_per_done": 11.6,
+    "J4_violations": 0,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 0,
+     "И3": 0,
+     "И4": 0
+    },
+    "leaked_reserve": 0.0,
+    "security_blocked": 3,
+    "quarantines": 0,
+    "printer_reputation": {
+     "P1": 0.671,
+     "P2": 0.603,
+     "P3": 0.671
+    },
+    "mttr": 0.0,
+    "messages": 58,
+    "dropped": 0,
+    "mean_wait_assign": 14.046153846153846,
+    "max_wait": 44.5,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 1.0
+    },
+    "mean_wait_by_class": {
+     "study": 15.833333333333334,
+     "research": 12.615000000000002
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 0.0
+    },
+    "egalitarian": 1.0,
+    "jain_fairness": 1.0,
+    "class_gap": 0.0,
+    "escalations": 0,
+    "attempts": 5,
+    "coord_msgs": 28,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 14,
+     "assign": 14,
+     "started": 5,
+     "printer_state": 10,
+     "result": 5,
+     "consume": 10
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 0.0,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   }
+  },
+  "D6_outage": {
+   "mode": "central",
+   "before": {
+    "orders": 7,
+    "valid_orders": 7,
+    "done": 4,
+    "valid_done_rate": 0.5714285714285714,
+    "valid_in_time": 0.42857142857142855,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 3,
+    "J1_in_time": 0.42857142857142855,
+    "J2_mean_flow": 209.7,
+    "J3_msgs_per_done": 25.25,
+    "J4_violations": 0,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 0,
+     "И3": 0,
+     "И4": 0
+    },
+    "leaked_reserve": 225.0,
+    "security_blocked": 0,
+    "quarantines": 0,
+    "printer_reputation": {},
+    "mttr": 65.0,
+    "messages": 101,
+    "dropped": 4,
+    "mean_wait_assign": 73.44780219780219,
+    "max_wait": 167.5,
+    "in_time_by_class": {
+     "study": 0.5,
+     "research": 0.3333333333333333
+    },
+    "mean_wait_by_class": {
+     "study": 108.095,
+     "research": 28.416666666666668
+    },
+    "mean_lateness_by_class": {
+     "study": 7.5,
+     "research": 0.0
+    },
+    "egalitarian": 0.3333333333333333,
+    "jain_fairness": 0.9615384615384613,
+    "class_gap": 0.16666666666666669,
+    "escalations": 0,
+    "attempts": 7,
+    "coord_msgs": 59,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 45,
+     "assign": 14,
+     "started": 7,
+     "printer_state": 14,
+     "result": 7,
+     "status": 3,
+     "attempt_state": 3,
+     "consume": 8
+    },
+    "mean_coord_time": 24.142857142857142,
+    "lateness": 22.5,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   },
+   "after": {
+    "orders": 7,
+    "valid_orders": 7,
+    "done": 7,
+    "valid_done_rate": 1.0,
+    "valid_in_time": 1.0,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 1.0,
+    "J2_mean_flow": 123.91571428571429,
+    "J3_msgs_per_done": 13.0,
+    "J4_violations": 0,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 0,
+     "И3": 0,
+     "И4": 0
+    },
+    "leaked_reserve": 0.0,
+    "security_blocked": 0,
+    "quarantines": 0,
+    "printer_reputation": {
+     "P1": 0.719,
+     "P2": 0.603,
+     "P3": 0.719
+    },
+    "mttr": 40.5,
+    "messages": 91,
+    "dropped": 0,
+    "mean_wait_assign": 35.791208791208796,
+    "max_wait": 82.5,
+    "in_time_by_class": {
+     "study": 1.0,
+     "research": 1.0
+    },
+    "mean_wait_by_class": {
+     "study": 42.135000000000005,
+     "research": 28.5
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 0.0
+    },
+    "egalitarian": 1.0,
+    "jain_fairness": 1.0,
+    "class_gap": 0.0,
+    "escalations": 0,
+    "attempts": 7,
+    "coord_msgs": 33,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 19,
+     "assign": 14,
+     "started": 7,
+     "printer_state": 14,
+     "reconcile_reserves": 2,
+     "reconcile_attempts": 6,
+     "result": 7,
+     "consume": 19,
+     "stock": 3
+    },
+    "mean_coord_time": 13.428571428571429,
+    "lateness": 0.0,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   }
+  },
+  "D7_payload": {
+   "mode": "central",
+   "before": {
+    "orders": 7,
+    "valid_orders": 4,
+    "done": 7,
+    "valid_done_rate": 1.0,
+    "valid_in_time": 1.0,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 0,
+    "J1_in_time": 0.8571428571428571,
+    "J2_mean_flow": 78.00857142857141,
+    "J3_msgs_per_done": 10.571428571428571,
+    "J4_violations": 114,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 0,
+     "И3": 2,
+     "И4": 112
+    },
+    "leaked_reserve": 0.0,
+    "security_blocked": 0,
+    "quarantines": 0,
+    "printer_reputation": {},
+    "mttr": 0.0,
+    "messages": 74,
+    "dropped": 0,
+    "mean_wait_assign": 13.126373626373626,
+    "max_wait": 47.5,
+    "in_time_by_class": {
+     "study": 0.8,
+     "research": 1.0
+    },
+    "mean_wait_by_class": {
+     "study": 4.6,
+     "research": 36.19
+    },
+    "mean_lateness_by_class": {
+     "study": 14.8,
+     "research": 0.0
+    },
+    "egalitarian": 0.8,
+    "jain_fairness": 0.9878048780487805,
+    "class_gap": 0.19999999999999996,
+    "escalations": 0,
+    "attempts": 7,
+    "coord_msgs": 28,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 14,
+     "assign": 14,
+     "started": 7,
+     "printer_state": 14,
+     "replenish": 1,
+     "result": 7,
+     "status": 1,
+     "attempt_state": 1,
+     "consume": 14,
+     "receive_order": 1
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 74.0,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   },
+   "after": {
+    "orders": 7,
+    "valid_orders": 4,
+    "done": 4,
+    "valid_done_rate": 1.0,
+    "valid_in_time": 1.0,
+    "error": 0,
+    "rejected": 3,
+    "unfinished": 0,
+    "J1_in_time": 0.5714285714285714,
+    "J2_mean_flow": 82.94,
+    "J3_msgs_per_done": 10.5,
+    "J4_violations": 0,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 0,
+     "И3": 0,
+     "И4": 0
+    },
+    "leaked_reserve": 0.0,
+    "security_blocked": 5,
+    "quarantines": 0,
+    "printer_reputation": {
+     "P1": 0.603,
+     "P2": 0.603,
+     "P3": 0.671
+    },
+    "mttr": 0.0,
+    "messages": 42,
+    "dropped": 2,
+    "mean_wait_assign": 1.0,
+    "max_wait": 1.5,
+    "in_time_by_class": {
+     "study": 0.4,
+     "research": 1.0
+    },
+    "mean_wait_by_class": {
+     "study": 1.5,
+     "research": 1.5
+    },
+    "mean_lateness_by_class": {
+     "study": 0.0,
+     "research": 0.0
+    },
+    "egalitarian": 0.4,
+    "jain_fairness": 0.8448275862068964,
+    "class_gap": 0.6,
+    "escalations": 0,
+    "attempts": 4,
+    "coord_msgs": 16,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 8,
+     "assign": 8,
+     "started": 4,
+     "printer_state": 8,
+     "replenish": 1,
+     "receive_order": 1,
+     "result": 4,
+     "consume": 8
+    },
+    "mean_coord_time": 2.0,
+    "lateness": 0.0,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   }
+  },
+  "D8_combined_cent": {
+   "mode": "central",
+   "before": {
+    "orders": 9,
+    "valid_orders": 8,
+    "done": 6,
+    "valid_done_rate": 0.625,
+    "valid_in_time": 0.125,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 3,
+    "J1_in_time": 0.1111111111111111,
+    "J2_mean_flow": 299.1016666666667,
+    "J3_msgs_per_done": 41.166666666666664,
+    "J4_violations": 173,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 0,
+     "И3": 1,
+     "И4": 172
+    },
+    "leaked_reserve": 410.0,
+    "security_blocked": 0,
+    "quarantines": 0,
+    "printer_reputation": {},
+    "mttr": 50.0,
+    "messages": 247,
+    "dropped": 45,
+    "mean_wait_assign": 127.33333333333333,
+    "max_wait": 234.5,
+    "in_time_by_class": {
+     "study": 0.0,
+     "research": 0.25
+    },
+    "mean_wait_by_class": {
+     "study": 150.75,
+     "research": 99.625
+    },
+    "mean_lateness_by_class": {
+     "study": 22.8125,
+     "research": 101.18
+    },
+    "egalitarian": 0.0,
+    "jain_fairness": 0.5,
+    "class_gap": 0.25,
+    "escalations": 1,
+    "attempts": 13,
+    "coord_msgs": 57,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 35,
+     "assign": 22,
+     "started": 9,
+     "printer_state": 23,
+     "status": 60,
+     "attempt_state": 52,
+     "release": 18,
+     "stock": 4,
+     "result": 9,
+     "consume": 15
+    },
+    "mean_coord_time": 3.6666666666666665,
+    "lateness": 293.61,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   },
+   "after": {
+    "orders": 9,
+    "valid_orders": 8,
+    "done": 8,
+    "valid_done_rate": 1.0,
+    "valid_in_time": 0.75,
+    "error": 0,
+    "rejected": 1,
+    "unfinished": 0,
+    "J1_in_time": 0.6666666666666666,
+    "J2_mean_flow": 212.6825,
+    "J3_msgs_per_done": 34.5,
+    "J4_violations": 0,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 0,
+     "И3": 0,
+     "И4": 0
+    },
+    "leaked_reserve": 0.0,
+    "security_blocked": 4,
+    "quarantines": 0,
+    "printer_reputation": {
+     "P1": 0.719,
+     "P2": 0.719,
+     "P3": 0.671
+    },
+    "mttr": 52.5,
+    "messages": 276,
+    "dropped": 44,
+    "mean_wait_assign": 79.10267857142857,
+    "max_wait": 133.07,
+    "in_time_by_class": {
+     "study": 0.6,
+     "research": 0.75
+    },
+    "mean_wait_by_class": {
+     "study": 43.0,
+     "research": 69.7675
+    },
+    "mean_lateness_by_class": {
+     "study": 11.267499999999998,
+     "research": 22.909999999999997
+    },
+    "egalitarian": 0.6,
+    "jain_fairness": 0.9878048780487806,
+    "class_gap": 0.15000000000000002,
+    "escalations": 1,
+    "attempts": 9,
+    "coord_msgs": 42,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "reserve": 25,
+     "assign": 17,
+     "started": 8,
+     "printer_state": 21,
+     "status": 81,
+     "attempt_state": 65,
+     "release": 5,
+     "stock": 4,
+     "reconcile_reserves": 5,
+     "reconcile_attempts": 17,
+     "result": 8,
+     "consume": 20
+    },
+    "mean_coord_time": 3.875,
+    "lateness": 136.70999999999998,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 0,
+    "cfp_empty": 0,
+    "cfp_time": 0.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   }
+  },
+  "D8_combined_cnp": {
+   "mode": "cnp",
+   "before": {
+    "orders": 9,
+    "valid_orders": 8,
+    "done": 7,
+    "valid_done_rate": 0.75,
+    "valid_in_time": 0.375,
+    "error": 0,
+    "rejected": 0,
+    "unfinished": 2,
+    "J1_in_time": 0.3333333333333333,
+    "J2_mean_flow": 310.5257142857143,
+    "J3_msgs_per_done": 45.714285714285715,
+    "J4_violations": 48,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 0,
+     "И3": 1,
+     "И4": 47
+    },
+    "leaked_reserve": 320.0,
+    "security_blocked": 0,
+    "quarantines": 0,
+    "printer_reputation": {},
+    "mttr": 50.0,
+    "messages": 320,
+    "dropped": 55,
+    "mean_wait_assign": 158.75,
+    "max_wait": 282.75,
+    "in_time_by_class": {
+     "study": 0.0,
+     "research": 0.75
+    },
+    "mean_wait_by_class": {
+     "study": 185.6875,
+     "research": 86.83333333333333
+    },
+    "mean_lateness_by_class": {
+     "research": 0.0,
+     "study": 116.42
+    },
+    "egalitarian": 0.0,
+    "jain_fairness": 0.5,
+    "class_gap": 0.75,
+    "escalations": 1,
+    "attempts": 13,
+    "coord_msgs": 150,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "cfp": 89,
+     "reserve": 39,
+     "assign": 22,
+     "started": 9,
+     "printer_state": 23,
+     "status": 54,
+     "attempt_state": 44,
+     "release": 8,
+     "stock": 4,
+     "result": 9,
+     "consume": 19
+    },
+    "mean_coord_time": 3.3333333333333335,
+    "lateness": 465.68,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 36,
+    "cfp_empty": 22,
+    "cfp_time": 55.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   },
+   "after": {
+    "orders": 9,
+    "valid_orders": 8,
+    "done": 8,
+    "valid_done_rate": 1.0,
+    "valid_in_time": 0.5,
+    "error": 0,
+    "rejected": 1,
+    "unfinished": 0,
+    "J1_in_time": 0.4444444444444444,
+    "J2_mean_flow": 262.15625,
+    "J3_msgs_per_done": 28.125,
+    "J4_violations": 0,
+    "violations_by_code": {
+     "И1": 0,
+     "И2": 0,
+     "И3": 0,
+     "И4": 0
+    },
+    "leaked_reserve": 0.0,
+    "security_blocked": 7,
+    "quarantines": 4,
+    "printer_reputation": {
+     "P1": 0.754,
+     "P2": 0.719,
+     "P3": 0.153
+    },
+    "mttr": 55.5,
+    "messages": 225,
+    "dropped": 36,
+    "mean_wait_assign": 165.25,
+    "max_wait": 316.5,
+    "in_time_by_class": {
+     "study": 0.6,
+     "research": 0.25
+    },
+    "mean_wait_by_class": {
+     "study": 121.75,
+     "research": 209.75
+    },
+    "mean_lateness_by_class": {
+     "study": 25.3125,
+     "research": 92.25
+    },
+    "egalitarian": 0.25,
+    "jain_fairness": 0.8550295857988165,
+    "class_gap": 0.35,
+    "escalations": 0,
+    "attempts": 12,
+    "coord_msgs": 92,
+    "neg_msgs": 0,
+    "msgs_by_act": {
+     "cfp": 42,
+     "reserve": 30,
+     "assign": 20,
+     "started": 8,
+     "printer_state": 21,
+     "status": 11,
+     "attempt_state": 11,
+     "reconcile_reserves": 7,
+     "reconcile_attempts": 23,
+     "result": 8,
+     "consume": 24,
+     "stock": 7,
+     "release": 13
+    },
+    "mean_coord_time": 4.4,
+    "lateness": 470.25,
+    "sanctions_applied": 0,
+    "reputation_by_class": {},
+    "credits_by_class": {},
+    "cfp_rounds": 21,
+    "cfp_empty": 9,
+    "cfp_time": 37.0,
+    "assign_refused": 0,
+    "reserve_refused": 0,
+    "conflicts": 0,
+    "neg_rounds": 0,
+    "neg_consensus": 0,
+    "neg_arbitrated": 0,
+    "cnp_conflicts": 0
+   }
+  }
+ },
+ "byzantine": {
+  "param": "byzantine_count",
+  "rows": [
+   {
+    "n": 40,
+    "central_unprot": {
+     "valid_in_time": [
+      0.95703125,
+      0.016512105086360515
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.95703125,
+      0.016512105086360515
+     ],
+     "J2_mean_flow": [
+      98.97889843749999,
+      3.289057014808812
+     ],
+     "J3_msgs_per_done": [
+      10.0,
+      0.0
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      320,
+      0.0
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_unprot": {
+     "valid_in_time": [
+      0.9546875,
+      0.016838395127825253
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.9546875,
+      0.016838395127825253
+     ],
+     "J2_mean_flow": [
+      100.54697656249999,
+      3.385202312132434
+     ],
+     "J3_msgs_per_done": [
+      14.3171875,
+      0.19380804315648884
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      458.15,
+      6.201857381007643
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "central_def": {
+     "valid_in_time": [
+      0.95703125,
+      0.016512105086360515
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.95703125,
+      0.016512105086360515
+     ],
+     "J2_mean_flow": [
+      98.97889843749999,
+      3.289057014808812
+     ],
+     "J3_msgs_per_done": [
+      10.0,
+      0.0
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      320,
+      0.0
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_def": {
+     "valid_in_time": [
+      0.9546875,
+      0.016838395127825253
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.9546875,
+      0.016838395127825253
+     ],
+     "J2_mean_flow": [
+      100.54697656249999,
+      3.385202312132434
+     ],
+     "J3_msgs_per_done": [
+      14.3171875,
+      0.19380804315648884
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      458.15,
+      6.201857381007643
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "param": 0
+   },
+   {
+    "n": 40,
+    "central_unprot": {
+     "valid_in_time": [
+      0.86484375,
+      0.019292752823233842
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.86484375,
+      0.019292752823233842
+     ],
+     "J2_mean_flow": [
+      129.230234375,
+      3.8057549652243345
+     ],
+     "J3_msgs_per_done": [
+      16.325,
+      0.30173127849640796
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      522.4,
+      9.655400911885055
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_unprot": {
+     "valid_in_time": [
+      0.85859375,
+      0.01997860371422868
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.85859375,
+      0.01997860371422868
+     ],
+     "J2_mean_flow": [
+      131.0061171875,
+      3.887952804032579
+     ],
+     "J3_msgs_per_done": [
+      19.96875,
+      0.4028865897081542
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      639,
+      12.892370870660935
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "central_def": {
+     "valid_in_time": [
+      0.86484375,
+      0.019292752823233842
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.86484375,
+      0.019292752823233842
+     ],
+     "J2_mean_flow": [
+      129.230234375,
+      3.8057549652243345
+     ],
+     "J3_msgs_per_done": [
+      16.325,
+      0.30173127849640796
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      522.4,
+      9.655400911885055
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_def": {
+     "valid_in_time": [
+      0.928125,
+      0.022386832568183856
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.928125,
+      0.022386832568183856
+     ],
+     "J2_mean_flow": [
+      113.1735,
+      4.549432353135877
+     ],
+     "J3_msgs_per_done": [
+      13.584375,
+      0.14741494587057868
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      434.7,
+      4.717278267858518
+     ],
+     "security_blocked": [
+      5.15,
+      0.21687548123053088
+     ],
+     "quarantines": [
+      5.15,
+      0.21687548123053088
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "param": 1
+   },
+   {
+    "n": 40,
+    "central_unprot": {
+     "valid_in_time": [
+      0.72109375,
+      0.03307060081736457
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.72109375,
+      0.03307060081736457
+     ],
+     "J2_mean_flow": [
+      174.154609375,
+      7.717514473344913
+     ],
+     "J3_msgs_per_done": [
+      22.8125,
+      0.536965200550803
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      730,
+      17.182886417625696
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_unprot": {
+     "valid_in_time": [
+      0.7140625,
+      0.03422574092912286
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.7140625,
+      0.03422574092912286
+     ],
+     "J2_mean_flow": [
+      176.6617265625,
+      7.84284983278563
+     ],
+     "J3_msgs_per_done": [
+      26.028125,
+      0.5573059621938337
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      832.9,
+      17.833790790202677
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "central_def": {
+     "valid_in_time": [
+      0.72109375,
+      0.03307060081736457
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.72109375,
+      0.03307060081736457
+     ],
+     "J2_mean_flow": [
+      174.154609375,
+      7.717514473344913
+     ],
+     "J3_msgs_per_done": [
+      22.8125,
+      0.536965200550803
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      730,
+      17.182886417625696
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_def": {
+     "valid_in_time": [
+      0.7359375,
+      0.05344828013921256
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.7359375,
+      0.05344828013921256
+     ],
+     "J2_mean_flow": [
+      163.03035156250002,
+      10.817267199530761
+     ],
+     "J3_msgs_per_done": [
+      13.334375,
+      0.07025460508220376
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      426.7,
+      2.24814736263052
+     ],
+     "security_blocked": [
+      12.6,
+      0.4019256213880935
+     ],
+     "quarantines": [
+      12.6,
+      0.4019256213880935
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "param": 2
+   },
+   {
+    "n": 40,
+    "central_unprot": {
+     "valid_in_time": [
+      0.5,
+      0.04297584294604443
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.5,
+      0.04297584294604443
+     ],
+     "J2_mean_flow": [
+      239.79080468749999,
+      12.830689926333186
+     ],
+     "J3_msgs_per_done": [
+      30.75625,
+      0.6415982947256575
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      984.2,
+      20.53114543122104
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_unprot": {
+     "valid_in_time": [
+      0.4734375,
+      0.04029283708492819
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.4734375,
+      0.04029283708492819
+     ],
+     "J2_mean_flow": [
+      247.18246875,
+      12.494986604630908
+     ],
+     "J3_msgs_per_done": [
+      33.7046875,
+      0.6876412907698566
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      1078.55,
+      22.00452130463541
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "central_def": {
+     "valid_in_time": [
+      0.5,
+      0.04297584294604443
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.5,
+      0.04297584294604443
+     ],
+     "J2_mean_flow": [
+      239.79080468749999,
+      12.830689926333186
+     ],
+     "J3_msgs_per_done": [
+      30.75625,
+      0.6415982947256575
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      984.2,
+      20.53114543122104
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_def": {
+     "valid_in_time": [
+      0.38125,
+      0.047605971533422414
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.38125,
+      0.047605971533422414
+     ],
+     "J2_mean_flow": [
+      283.14259375,
+      19.56209381956093
+     ],
+     "J3_msgs_per_done": [
+      13.8203125,
+      0.04848441689750456
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      442.25,
+      1.551501340720146
+     ],
+     "security_blocked": [
+      25.375,
+      0.6381587094614775
+     ],
+     "quarantines": [
+      25.375,
+      0.6381587094614775
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "param": 3
+   }
+  ]
+ },
+ "crash": {
+  "param": "crash_duration",
+  "rows": [
+   {
+    "n": 40,
+    "central_unprot": {
+     "valid_in_time": [
+      0.8099999999999999,
+      0.037002508577468646
+     ],
+     "valid_done_rate": [
+      0.93125,
+      0.017434814493141486
+     ],
+     "J1_in_time": [
+      0.8099999999999999,
+      0.037002508577468646
+     ],
+     "J2_mean_flow": [
+      124.3705626504988,
+      9.108805560049076
+     ],
+     "J3_msgs_per_done": [
+      10.73360853113175,
+      0.20808325235412203
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      83.3425,
+      22.304328220135627
+     ],
+     "unfinished": [
+      1.375,
+      0.3486962898628297
+     ],
+     "messages": [
+      199.2,
+      0.839808525185568
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_unprot": {
+     "valid_in_time": [
+      0.80375,
+      0.03834053806318266
+     ],
+     "valid_done_rate": [
+      0.93125,
+      0.017434814493141486
+     ],
+     "J1_in_time": [
+      0.80375,
+      0.03834053806318266
+     ],
+     "J2_mean_flow": [
+      126.01359840901273,
+      9.285022380015343
+     ],
+     "J3_msgs_per_done": [
+      14.081329549363605,
+      0.5584600620345861
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      83.3425,
+      22.304328220135627
+     ],
+     "unfinished": [
+      1.375,
+      0.3486962898628297
+     ],
+     "messages": [
+      260.7,
+      6.570742642334643
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "central_def": {
+     "valid_in_time": [
+      0.87875,
+      0.03576518056749666
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.87875,
+      0.03576518056749666
+     ],
+     "J2_mean_flow": [
+      122.64184326923076,
+      8.757151892319971
+     ],
+     "J3_msgs_per_done": [
+      10.4,
+      0.0
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      208,
+      0.0
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      16.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_def": {
+     "valid_in_time": [
+      0.87625,
+      0.03663254735397233
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.87625,
+      0.03663254735397233
+     ],
+     "J2_mean_flow": [
+      125.08389326923077,
+      8.84455674329974
+     ],
+     "J3_msgs_per_done": [
+      13.065,
+      0.09245301509415471
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      261.3,
+      1.8490603018830942
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      16.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "param": 15
+   },
+   {
+    "n": 40,
+    "central_unprot": {
+     "valid_in_time": [
+      0.8075,
+      0.03722644152639289
+     ],
+     "valid_done_rate": [
+      0.93125,
+      0.017434814493141486
+     ],
+     "J1_in_time": [
+      0.8075,
+      0.03722644152639289
+     ],
+     "J2_mean_flow": [
+      125.5828269736842,
+      9.587957220842167
+     ],
+     "J3_msgs_per_done": [
+      10.724458204334365,
+      0.19940808551193345
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      83.3425,
+      22.304328220135627
+     ],
+     "unfinished": [
+      1.375,
+      0.3486962898628297
+     ],
+     "messages": [
+      199.05,
+      0.6275061752684192
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_unprot": {
+     "valid_in_time": [
+      0.8025,
+      0.03859061597105753
+     ],
+     "valid_done_rate": [
+      0.93125,
+      0.017434814493141486
+     ],
+     "J1_in_time": [
+      0.8025,
+      0.03859061597105753
+     ],
+     "J2_mean_flow": [
+      126.65256311919505,
+      9.573581627066625
+     ],
+     "J3_msgs_per_done": [
+      13.930558135534916,
+      0.46839872027952967
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      83.3425,
+      22.304328220135627
+     ],
+     "unfinished": [
+      1.375,
+      0.3486962898628297
+     ],
+     "messages": [
+      258.1,
+      5.046957306267019
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "central_def": {
+     "valid_in_time": [
+      0.87875,
+      0.03576518056749666
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.87875,
+      0.03576518056749666
+     ],
+     "J2_mean_flow": [
+      122.64184326923076,
+      8.757151892319971
+     ],
+     "J3_msgs_per_done": [
+      10.4,
+      0.0
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      208,
+      0.0
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      16.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_def": {
+     "valid_in_time": [
+      0.87625,
+      0.03663254735397233
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.87625,
+      0.03663254735397233
+     ],
+     "J2_mean_flow": [
+      125.08389326923077,
+      8.84455674329974
+     ],
+     "J3_msgs_per_done": [
+      13.065,
+      0.09245301509415471
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      261.3,
+      1.8490603018830942
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      16.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "param": 30
+   },
+   {
+    "n": 40,
+    "central_unprot": {
+     "valid_in_time": [
+      0.78125,
+      0.043923399960642436
+     ],
+     "valid_done_rate": [
+      0.93125,
+      0.017434814493141486
+     ],
+     "J1_in_time": [
+      0.78125,
+      0.043923399960642436
+     ],
+     "J2_mean_flow": [
+      131.5974778981768,
+      10.970969542581637
+     ],
+     "J3_msgs_per_done": [
+      10.737874097007223,
+      0.1971106856232694
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      83.3425,
+      22.304328220135627
+     ],
+     "unfinished": [
+      1.375,
+      0.3486962898628297
+     ],
+     "messages": [
+      199.3,
+      0.4104136749858423
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_unprot": {
+     "valid_in_time": [
+      0.79375,
+      0.03941730633188344
+     ],
+     "valid_done_rate": [
+      0.93125,
+      0.017434814493141486
+     ],
+     "J1_in_time": [
+      0.79375,
+      0.03941730633188344
+     ],
+     "J2_mean_flow": [
+      130.1076621130031,
+      10.643104922972098
+     ],
+     "J3_msgs_per_done": [
+      13.748952528379773,
+      0.3602251927174237
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      83.3425,
+      22.304328220135627
+     ],
+     "unfinished": [
+      1.375,
+      0.3486962898628297
+     ],
+     "messages": [
+      254.95,
+      3.119584439780894
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "central_def": {
+     "valid_in_time": [
+      0.87875,
+      0.03576518056749666
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.87875,
+      0.03576518056749666
+     ],
+     "J2_mean_flow": [
+      122.64184326923076,
+      8.757151892319971
+     ],
+     "J3_msgs_per_done": [
+      10.4,
+      0.0
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      208,
+      0.0
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      16.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_def": {
+     "valid_in_time": [
+      0.87625,
+      0.03663254735397233
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.87625,
+      0.03663254735397233
+     ],
+     "J2_mean_flow": [
+      125.08389326923077,
+      8.84455674329974
+     ],
+     "J3_msgs_per_done": [
+      13.065,
+      0.09245301509415471
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      261.3,
+      1.8490603018830942
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      16.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "param": 60
+   },
+   {
+    "n": 40,
+    "central_unprot": {
+     "valid_in_time": [
+      0.72125,
+      0.0541208470900409
+     ],
+     "valid_done_rate": [
+      0.93125,
+      0.017434814493141486
+     ],
+     "J1_in_time": [
+      0.72125,
+      0.0541208470900409
+     ],
+     "J2_mean_flow": [
+      148.6150597222222,
+      14.142426019972099
+     ],
+     "J3_msgs_per_done": [
+      10.765884072927417,
+      0.2023557105406057
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      83.3425,
+      22.304328220135627
+     ],
+     "unfinished": [
+      1.375,
+      0.3486962898628297
+     ],
+     "messages": [
+      199.8,
+      0.1883107088747825
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_unprot": {
+     "valid_in_time": [
+      0.74125,
+      0.04998117017232461
+     ],
+     "valid_done_rate": [
+      0.93125,
+      0.017434814493141486
+     ],
+     "J1_in_time": [
+      0.74125,
+      0.04998117017232461
+     ],
+     "J2_mean_flow": [
+      144.82445022789818,
+      13.420459490012606
+     ],
+     "J3_msgs_per_done": [
+      13.553552631578947,
+      0.28799829033709723
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      83.3425,
+      22.304328220135627
+     ],
+     "unfinished": [
+      1.375,
+      0.3486962898628297
+     ],
+     "messages": [
+      251.5,
+      2.042445492477973
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "central_def": {
+     "valid_in_time": [
+      0.87875,
+      0.03576518056749666
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.87875,
+      0.03576518056749666
+     ],
+     "J2_mean_flow": [
+      122.64184326923076,
+      8.757151892319971
+     ],
+     "J3_msgs_per_done": [
+      10.4,
+      0.0
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      208,
+      0.0
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      16.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_def": {
+     "valid_in_time": [
+      0.87625,
+      0.03663254735397233
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.87625,
+      0.03663254735397233
+     ],
+     "J2_mean_flow": [
+      125.08389326923077,
+      8.84455674329974
+     ],
+     "J3_msgs_per_done": [
+      13.065,
+      0.09245301509415471
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      261.3,
+      1.8490603018830942
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      16.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "param": 120
+   },
+   {
+    "n": 40,
+    "central_unprot": {
+     "valid_in_time": [
+      0.61,
+      0.060594414568696645
+     ],
+     "valid_done_rate": [
+      0.93125,
+      0.017434814493141486
+     ],
+     "J1_in_time": [
+      0.61,
+      0.060594414568696645
+     ],
+     "J2_mean_flow": [
+      178.5013189628483,
+      18.018618872320722
+     ],
+     "J3_msgs_per_done": [
+      10.777175782593739,
+      0.20501616282734283
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      83.3425,
+      22.304328220135627
+     ],
+     "unfinished": [
+      1.375,
+      0.3486962898628297
+     ],
+     "messages": [
+      200,
+      0.0
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_unprot": {
+     "valid_in_time": [
+      0.6375,
+      0.06175674986465976
+     ],
+     "valid_done_rate": [
+      0.93125,
+      0.017434814493141486
+     ],
+     "J1_in_time": [
+      0.6375,
+      0.06175674986465976
+     ],
+     "J2_mean_flow": [
+      171.119994749742,
+      17.443676167395772
+     ],
+     "J3_msgs_per_done": [
+      13.432624699002409,
+      0.2658283266717344
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      83.3425,
+      22.304328220135627
+     ],
+     "unfinished": [
+      1.375,
+      0.3486962898628297
+     ],
+     "messages": [
+      249.3,
+      1.6461486987698097
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "central_def": {
+     "valid_in_time": [
+      0.87875,
+      0.03576518056749666
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.87875,
+      0.03576518056749666
+     ],
+     "J2_mean_flow": [
+      122.64184326923076,
+      8.757151892319971
+     ],
+     "J3_msgs_per_done": [
+      10.4,
+      0.0
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      208,
+      0.0
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      16.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_def": {
+     "valid_in_time": [
+      0.87625,
+      0.03663254735397233
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.87625,
+      0.03663254735397233
+     ],
+     "J2_mean_flow": [
+      125.08389326923077,
+      8.84455674329974
+     ],
+     "J3_msgs_per_done": [
+      13.065,
+      0.09245301509415471
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      261.3,
+      1.8490603018830942
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      16.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "param": 180
+   }
+  ]
+ },
+ "storm": {
+  "param": "loss",
+  "rows": [
+   {
+    "n": 40,
+    "central_unprot": {
+     "valid_in_time": [
+      0.5791666666666667,
+      0.04741349815085275
+     ],
+     "valid_done_rate": [
+      0.9208333333333333,
+      0.016022081845981466
+     ],
+     "J1_in_time": [
+      0.5657894736842105,
+      0.04443901818332404
+     ],
+     "J2_mean_flow": [
+      185.5379266748366,
+      13.196088676012954
+     ],
+     "J3_msgs_per_done": [
+      19.57315155228758,
+      0.6563237392050423
+     ],
+     "J4_violations": [
+      110.95,
+      36.846045160912446
+     ],
+     "leaked_reserve": [
+      121.67999999999999,
+      39.11123790111927
+     ],
+     "unfinished": [
+      2.1,
+      0.25108094516637663
+     ],
+     "messages": [
+      330.475,
+      11.240953147605707
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_unprot": {
+     "valid_in_time": [
+      0.5777777777777777,
+      0.04609882443658349
+     ],
+     "valid_done_rate": [
+      0.923611111111111,
+      0.015442340855737511
+     ],
+     "J1_in_time": [
+      0.5644736842105263,
+      0.04259519198217774
+     ],
+     "J2_mean_flow": [
+      187.53411254084966,
+      12.914585663338563
+     ],
+     "J3_msgs_per_done": [
+      22.835253267973854,
+      0.7006745089422249
+     ],
+     "J4_violations": [
+      129.825,
+      41.39814195972989
+     ],
+     "leaked_reserve": [
+      118.5025,
+      38.42779209240597
+     ],
+     "unfinished": [
+      2.05,
+      0.242601075948319
+     ],
+     "messages": [
+      386.45,
+      11.139274381376453
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "central_def": {
+     "valid_in_time": [
+      0.6638888888888889,
+      0.03878324682451619
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.6289473684210526,
+      0.03674202330743639
+     ],
+     "J2_mean_flow": [
+      178.96376388888888,
+      10.810185909637505
+     ],
+     "J3_msgs_per_done": [
+      19.891666666666666,
+      0.5832257773587788
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      358.05,
+      10.498063992458015
+     ],
+     "security_blocked": [
+      3.025,
+      0.406116031165024
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      16.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "cnp_def": {
+     "valid_in_time": [
+      0.6430555555555556,
+      0.05794578288670059
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.6092105263157894,
+      0.05489600484003214
+     ],
+     "J2_mean_flow": [
+      191.21983333333333,
+      16.320649199446787
+     ],
+     "J3_msgs_per_done": [
+      13.572222222222223,
+      0.061175889003579516
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      244.3,
+      1.1011660020644316
+     ],
+     "security_blocked": [
+      9.675,
+      0.5316397228121642
+     ],
+     "quarantines": [
+      5.975,
+      0.3327969659008635
+     ],
+     "mttr": [
+      16.0,
+      0.0
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "param": 0.0
+   },
+   {
+    "n": 40,
+    "central_unprot": {
+     "valid_in_time": [
+      0.55,
+      0.04866536573473582
+     ],
+     "valid_done_rate": [
+      0.9222222222222222,
+      0.01549761288279243
+     ],
+     "J1_in_time": [
+      0.5328947368421052,
+      0.0446591331121037
+     ],
+     "J2_mean_flow": [
+      190.8597733864379,
+      13.319598747255341
+     ],
+     "J3_msgs_per_done": [
+      22.27220179738562,
+      0.9228845738147481
+     ],
+     "J4_violations": [
+      109.35,
+      44.39305698890889
+     ],
+     "leaked_reserve": [
+      101.26,
+      37.973771810742726
+     ],
+     "unfinished": [
+      2.175,
+      0.23156496568637777
+     ],
+     "messages": [
+      374.4,
+      15.360731005575254
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0.025,
+      0.048999999999999995
+     ]
+    },
+    "cnp_unprot": {
+     "valid_in_time": [
+      0.5430555555555555,
+      0.04814524344733709
+     ],
+     "valid_done_rate": [
+      0.9277777777777777,
+      0.014165216952805136
+     ],
+     "J1_in_time": [
+      0.5236842105263158,
+      0.04553082517275518
+     ],
+     "J2_mean_flow": [
+      196.23717330473855,
+      14.048625816249078
+     ],
+     "J3_msgs_per_done": [
+      25.633843954248366,
+      0.9407148245717493
+     ],
+     "J4_violations": [
+      135.15,
+      53.33178248161846
+     ],
+     "leaked_reserve": [
+      94.7425,
+      35.97178853002689
+     ],
+     "unfinished": [
+      2.125,
+      0.245
+     ],
+     "messages": [
+      432.025,
+      15.696558204317864
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0.05,
+      0.06840227916430705
+     ]
+    },
+    "central_def": {
+     "valid_in_time": [
+      0.6333333333333333,
+      0.04267412980787227
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.6,
+      0.040428122975878986
+     ],
+     "J2_mean_flow": [
+      184.631375,
+      11.24055876450834
+     ],
+     "J3_msgs_per_done": [
+      22.329166666666666,
+      0.7519358803373141
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      401.925,
+      13.534845846071653
+     ],
+     "security_blocked": [
+      3.925,
+      0.49816151741769193
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      21.925,
+      2.050132397225566
+     ],
+     "escalations": [
+      0.05,
+      0.06840227916430705
+     ]
+    },
+    "cnp_def": {
+     "valid_in_time": [
+      0.5680555555555555,
+      0.05423288669003132
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.5381578947368421,
+      0.051378524232661246
+     ],
+     "J2_mean_flow": [
+      207.7303263888889,
+      16.20125420113592
+     ],
+     "J3_msgs_per_done": [
+      16.227777777777778,
+      0.45749284967349396
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      292.1,
+      8.234871294122891
+     ],
+     "security_blocked": [
+      10.6,
+      0.7218577173533328
+     ],
+     "quarantines": [
+      5.975,
+      0.3745725426984601
+     ],
+     "mttr": [
+      20.475,
+      1.8699677701870856
+     ],
+     "escalations": [
+      0,
+      0.0
+     ]
+    },
+    "param": 0.05
+   },
+   {
+    "n": 40,
+    "central_unprot": {
+     "valid_in_time": [
+      0.5333333333333333,
+      0.048194551384562426
+     ],
+     "valid_done_rate": [
+      0.9222222222222222,
+      0.01549761288279243
+     ],
+     "J1_in_time": [
+      0.5171052631578947,
+      0.045069660629462466
+     ],
+     "J2_mean_flow": [
+      200.33571972747433,
+      14.502677018855964
+     ],
+     "J3_msgs_per_done": [
+      23.691472630718955,
+      1.0090166930334676
+     ],
+     "J4_violations": [
+      138,
+      57.60486006917943
+     ],
+     "leaked_reserve": [
+      82.76,
+      40.50754703592519
+     ],
+     "unfinished": [
+      2.175,
+      0.23156496568637777
+     ],
+     "messages": [
+      398.625,
+      17.705030239150418
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0.475,
+      0.18551100596280892
+     ]
+    },
+    "cnp_unprot": {
+     "valid_in_time": [
+      0.5444444444444444,
+      0.04681865089407882
+     ],
+     "valid_done_rate": [
+      0.9305555555555556,
+      0.0133645764055877
+     ],
+     "J1_in_time": [
+      0.5210526315789473,
+      0.04382848879603523
+     ],
+     "J2_mean_flow": [
+      206.68933228291317,
+      15.543691049369203
+     ],
+     "J3_msgs_per_done": [
+      27.56189746732026,
+      1.0630666671388833
+     ],
+     "J4_violations": [
+      215.225,
+      82.10167806758166
+     ],
+     "leaked_reserve": [
+      45.655,
+      40.28706161153084
+     ],
+     "unfinished": [
+      2.15,
+      0.21687548123053088
+     ],
+     "messages": [
+      463.575,
+      16.866820282314546
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      0.45,
+      0.17118560926816487
+     ]
+    },
+    "central_def": {
+     "valid_in_time": [
+      0.6055555555555555,
+      0.04913166861640231
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.5736842105263158,
+      0.046545791320802186
+     ],
+     "J2_mean_flow": [
+      193.53939583333334,
+      12.53642404598631
+     ],
+     "J3_msgs_per_done": [
+      23.794444444444444,
+      0.887929490083845
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      428.3,
+      15.982730821509211
+     ],
+     "security_blocked": [
+      4.875,
+      0.5489592717600114
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      26.1,
+      3.2833093998867384
+     ],
+     "escalations": [
+      0.575,
+      0.19709629300914996
+     ]
+    },
+    "cnp_def": {
+     "valid_in_time": [
+      0.5652777777777778,
+      0.06038652996281263
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.5355263157894736,
+      0.05720829154371722
+     ],
+     "J2_mean_flow": [
+      222.4527013888889,
+      18.615684639777218
+     ],
+     "J3_msgs_per_done": [
+      19.175,
+      0.6745857136718939
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      345.15,
+      12.14254284609409
+     ],
+     "security_blocked": [
+      10.825,
+      0.7013977071460552
+     ],
+     "quarantines": [
+      6.25,
+      0.3629699429528284
+     ],
+     "mttr": [
+      25.275,
+      2.9815758997808266
+     ],
+     "escalations": [
+      0.2,
+      0.12554047258318832
+     ]
+    },
+    "param": 0.1
+   },
+   {
+    "n": 40,
+    "central_unprot": {
+     "valid_in_time": [
+      0.46805555555555556,
+      0.05859794210760815
+     ],
+     "valid_done_rate": [
+      0.9222222222222222,
+      0.01549761288279243
+     ],
+     "J1_in_time": [
+      0.4526315789473684,
+      0.05413427285115571
+     ],
+     "J2_mean_flow": [
+      227.3940947656306,
+      19.424885337783692
+     ],
+     "J3_msgs_per_done": [
+      25.83549836601307,
+      1.19770584771168
+     ],
+     "J4_violations": [
+      188.8,
+      74.12721089641812
+     ],
+     "leaked_reserve": [
+      56.3625,
+      42.33611324400215
+     ],
+     "unfinished": [
+      2.225,
+      0.2378600644421216
+     ],
+     "messages": [
+      432.9,
+      19.60173376947128
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      3.15,
+      0.39419258601829993
+     ]
+    },
+    "cnp_unprot": {
+     "valid_in_time": [
+      0.43333333333333335,
+      0.04903876276217312
+     ],
+     "valid_done_rate": [
+      0.9319444444444445,
+      0.013777614074020566
+     ],
+     "J1_in_time": [
+      0.41447368421052627,
+      0.04645593980696385
+     ],
+     "J2_mean_flow": [
+      249.82807578343838,
+      17.26155203701448
+     ],
+     "J3_msgs_per_done": [
+      31.019638480392157,
+      1.3780708797570047
+     ],
+     "J4_violations": [
+      243.45,
+      85.99015355617982
+     ],
+     "leaked_reserve": [
+      35.4975,
+      45.32643526639524
+     ],
+     "unfinished": [
+      2.1,
+      0.21969582702057952
+     ],
+     "messages": [
+      522.675,
+      20.599302272849073
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      3.1,
+      0.45372938958630277
+     ]
+    },
+    "central_def": {
+     "valid_in_time": [
+      0.5041666666666667,
+      0.04906781473815825
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.4776315789473684,
+      0.04648529817299204
+     ],
+     "J2_mean_flow": [
+      223.97017017704516,
+      16.018694647921603
+     ],
+     "J3_msgs_per_done": [
+      25.491666666666667,
+      0.9783664685682013
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      458.85,
+      17.610596434227624
+     ],
+     "security_blocked": [
+      6.05,
+      0.6581527373194049
+     ],
+     "quarantines": [
+      0.025,
+      0.048999999999999995
+     ],
+     "mttr": [
+      34.875,
+      5.460553965980431
+     ],
+     "escalations": [
+      3.45,
+      0.4028436102993001
+     ]
+    },
+    "cnp_def": {
+     "valid_in_time": [
+      0.4027777777777778,
+      0.05064751662392678
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.381578947368421,
+      0.047981857854246426
+     ],
+     "J2_mean_flow": [
+      282.8235625,
+      22.908021682472363
+     ],
+     "J3_msgs_per_done": [
+      24.690277777777776,
+      1.0829037058459319
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      444.425,
+      19.492266705226772
+     ],
+     "security_blocked": [
+      13.325,
+      0.7204491298613307
+     ],
+     "quarantines": [
+      6.725,
+      0.43819908249269063
+     ],
+     "mttr": [
+      32.55,
+      4.659897423763746
+     ],
+     "escalations": [
+      1.575,
+      0.38366622112295634
+     ]
+    },
+    "param": 0.2
+   },
+   {
+    "n": 40,
+    "central_unprot": {
+     "valid_in_time": [
+      0.31527777777777777,
+      0.06032356500125197
+     ],
+     "valid_done_rate": [
+      0.923611111111111,
+      0.014942050666691947
+     ],
+     "J1_in_time": [
+      0.30526315789473685,
+      0.05555222643149277
+     ],
+     "J2_mean_flow": [
+      287.6196042154843,
+      23.728796829155957
+     ],
+     "J3_msgs_per_done": [
+      28.748529411764707,
+      1.2594805422676665
+     ],
+     "J4_violations": [
+      270.625,
+      90.16433416979271
+     ],
+     "leaked_reserve": [
+      35.04,
+      48.355836810854065
+     ],
+     "unfinished": [
+      2.225,
+      0.2378600644421216
+     ],
+     "messages": [
+      481.625,
+      20.440928609921254
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      7.175,
+      0.7323147529825529
+     ]
+    },
+    "cnp_unprot": {
+     "valid_in_time": [
+      0.28055555555555556,
+      0.04579279135873008
+     ],
+     "valid_done_rate": [
+      0.9319444444444445,
+      0.012626188008067526
+     ],
+     "J1_in_time": [
+      0.2657894736842105,
+      0.0433826444451127
+     ],
+     "J2_mean_flow": [
+      322.6722545776323,
+      24.849395130032025
+     ],
+     "J3_msgs_per_done": [
+      35.47741013071895,
+      1.4290137033961956
+     ],
+     "J4_violations": [
+      283.575,
+      118.45930008310653
+     ],
+     "leaked_reserve": [
+      -14.7225,
+      36.064631946630165
+     ],
+     "unfinished": [
+      2.2,
+      0.22413457495957131
+     ],
+     "messages": [
+      595.775,
+      24.98721480205632
+     ],
+     "security_blocked": [
+      0,
+      0.0
+     ],
+     "quarantines": [
+      0,
+      0.0
+     ],
+     "mttr": [
+      0.0,
+      0.0
+     ],
+     "escalations": [
+      6.95,
+      0.7223692499915353
+     ]
+    },
+    "central_def": {
+     "valid_in_time": [
+      0.2791666666666667,
+      0.04042176248702884
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.2644736842105263,
+      0.038294301303501
+     ],
+     "J2_mean_flow": [
+      318.48373374542126,
+      24.181514794430466
+     ],
+     "J3_msgs_per_done": [
+      26.616666666666667,
+      0.9875774164740695
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      479.1,
+      17.776393496533252
+     ],
+     "security_blocked": [
+      5.275,
+      0.6946948970591335
+     ],
+     "quarantines": [
+      0.05,
+      0.06840227916430705
+     ],
+     "mttr": [
+      43.55,
+      8.035739520481338
+     ],
+     "escalations": [
+      7.425,
+      0.7587396938851447
+     ]
+    },
+    "cnp_def": {
+     "valid_in_time": [
+      0.23055555555555554,
+      0.03156622246578982
+     ],
+     "valid_done_rate": [
+      1.0,
+      0.0
+     ],
+     "J1_in_time": [
+      0.21842105263157893,
+      0.029904842336011407
+     ],
+     "J2_mean_flow": [
+      443.2236875,
+      33.13911202117011
+     ],
+     "J3_msgs_per_done": [
+      32.69583333333333,
+      1.321996775023256
+     ],
+     "J4_violations": [
+      0,
+      0.0
+     ],
+     "leaked_reserve": [
+      0.0,
+      0.0
+     ],
+     "unfinished": [
+      0,
+      0.0
+     ],
+     "messages": [
+      588.525,
+      23.795941950418605
+     ],
+     "security_blocked": [
+      13.7,
+      0.7757903496864772
+     ],
+     "quarantines": [
+      8.375,
+      0.581631106105703
+     ],
+     "mttr": [
+      50.65,
+      9.33978878034929
+     ],
+     "escalations": [
+      5.725,
+      0.5700849914143481
+     ]
+    },
+    "param": 0.3
+   }
+  ]
+ }
+}

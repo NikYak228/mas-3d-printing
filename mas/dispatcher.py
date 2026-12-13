@@ -92,6 +92,13 @@ class Dispatcher(Agent):
         self._neg_seq = 0
         self.deferred = set()             # заявки, временно уступившие в текущем конфликте
 
+        # состояние надёжности и защиты (работа № 4)
+        self.crashed = False
+        self.reconciling = False
+        self._reconcile = None
+        self.order_blacklist = defaultdict(set)  # oid -> принтеры, отказавшие этой заявке
+        self.m_retries = defaultdict(int)        # (oid, n, stage) -> число повторов к M
+
         # статистика координации (ЛР2) и разрешения конфликтов (ЛР3)
         self.stats = {
             "cfp_rounds": 0, "cfp_empty": 0, "cfp_time": 0.0,
@@ -101,16 +108,33 @@ class Dispatcher(Agent):
         }
         self.coord_times = []             # от начала выбора исполнителя до AGREE принтера
 
+    def _sec_on(self):
+        return bool(self.env and self.env.security and self.env.security.enabled)
+
+    def on_message(self, msg):
+        if self.crashed:
+            self.env.dropped += 1
+            return
+        super().on_message(msg)
+
     # ------------------------------------------------------------ очередь
     def receive_order(self, order):
         self.orders[order.id] = order
         self.info[order.id] = OrderInfo()
         self.env.log("order", f"D: поступила заявка {order.id} ({order.material}, {order.mass} г, срок {order.deadline})")
+        if self._sec_on():
+            known_mats = set(self.env.agents[self.m].initial)
+            err = self.env.security.validate_order(order, known_mats, self.env)
+            if err:
+                self._finish_order(order.id, "rejected", err)
+                return
         if not any(s.fits(order) for s in self.catalog.values()):
             self._finish_order(order.id, "rejected", "нет совместимых принтеров")
             return
         self.next_n[order.id] = 1
         self.waiting.append(order.id)
+        if self.crashed or self.reconciling:
+            return
         if self.conflict != "none" and self.conflict_window > 0:
             if not self._intake_planned:
                 self._intake_planned = True
@@ -131,8 +155,13 @@ class Dispatcher(Agent):
                 if oid not in self.active and oid not in self.blocked]
 
     def _cands(self, order):
-        return [p for p, s in self.catalog.items()
-                if s.fits(order) and self.known[p] == "free" and p not in self.excluded]
+        cands = [p for p, s in self.catalog.items()
+                 if s.fits(order) and self.known[p] == "free" and p not in self.excluded]
+        if self._sec_on():
+            bl = self.order_blacklist[order.id]
+            cands = [p for p in cands
+                     if p not in bl and not self.env.security.trust.is_quarantined(p, self.env.t)]
+        return cands
 
     def _class_shares(self):
         """Текущая сглаженная доля выполнения в срок по каждому классу (для эгалитарности)."""
@@ -162,7 +191,7 @@ class Dispatcher(Agent):
         }
 
     def dispatch(self):
-        if self.neg is not None:
+        if self.crashed or self.reconciling or self.neg is not None:
             return
         if self.mode == "cnp":
             if self.cnp_parallel:
@@ -186,8 +215,27 @@ class Dispatcher(Agent):
 
     def _poll(self):
         self._poll_planned = False
+        if self.crashed or self.reconciling:
+            if self._pending():
+                self._poll_planned = True
+                self.env.after(self.poll_interval, self._poll)
+            return
         if not self._pending():
             return
+        # если при включённой защите для заявки все совместимые принтеры в чёрном списке
+        # и исчерпан лимит попыток — завершаем с контролируемой ошибкой, иначе пробуем после карантина
+        if self._sec_on():
+            for oid in list(self._pending()):
+                o = self.orders[oid]
+                compat = [p for p, s in self.catalog.items() if s.fits(o)]
+                if compat and all(p in self.order_blacklist[oid] for p in compat):
+                    if self.info[oid].attempts >= self.env.security.max_attempts:
+                        self._finish_order(oid, "error", "превышен лимит попыток (нет исправных принтеров)")
+                    else:
+                        # снимаем чёрный список с вышедших из карантина принтеров
+                        for p in list(self.order_blacklist[oid]):
+                            if not self.env.security.trust.is_quarantined(p, self.env.t):
+                                self.order_blacklist[oid].discard(p)
         # уведомление о пополнении могло потеряться - пробуем резерв/запрос остатка ещё раз
         if self.conflict != "none" and self.blocked:
             for mat in set(self.blocked.values()):
@@ -571,6 +619,10 @@ class Dispatcher(Agent):
                 continue
             order = self.orders[oid]
             cands = [p for p, s in self.catalog.items() if s.fits(order) and p not in self.excluded]
+            if self._sec_on():
+                bl = self.order_blacklist[oid]
+                cands = [p for p in cands
+                         if p not in bl and not self.env.security.trust.is_quarantined(p, self.env.t)]
             if not cands:
                 continue
             self.cfp = {"order": oid, "expect": set(cands), "props": {}, "t": self.env.t}
@@ -587,6 +639,10 @@ class Dispatcher(Agent):
                 continue
             order = self.orders[oid]
             cands = [p for p, s in self.catalog.items() if s.fits(order) and p not in self.excluded]
+            if self._sec_on():
+                bl = self.order_blacklist[oid]
+                cands = [p for p in cands
+                         if p not in bl and not self.env.security.trust.is_quarantined(p, self.env.t)]
             if not cands:
                 continue
             self.cfps[oid] = {"order": oid, "expect": set(cands), "props": {}, "t": self.env.t}
@@ -602,6 +658,13 @@ class Dispatcher(Agent):
             if not entry:
                 return
             if msg.perf == PROPOSE:
+                if self._sec_on() and not self.env.security.check_cfp_proposal(
+                    self.env, msg.sender, self.orders[oid], msg.data["finish"], self.catalog[msg.sender]
+                ):
+                    entry["expect"].discard(msg.sender)
+                    if not entry["expect"]:
+                        self._cfp_close_parallel(oid)
+                    return
                 entry["props"][msg.sender] = msg.data["finish"]
             entry["expect"].discard(msg.sender)
             if not entry["expect"]:
@@ -611,6 +674,13 @@ class Dispatcher(Agent):
         if not self.cfp or self.cfp["order"] != oid:
             return
         if msg.perf == PROPOSE:
+            if self._sec_on() and not self.env.security.check_cfp_proposal(
+                self.env, msg.sender, self.orders[oid], msg.data["finish"], self.catalog[msg.sender]
+            ):
+                self.cfp["expect"].discard(msg.sender)
+                if not self.cfp["expect"]:
+                    self._cfp_close(oid)
+                return
             self.cfp["props"][msg.sender] = msg.data["finish"]
         self.cfp["expect"].discard(msg.sender)
         if not self.cfp["expect"]:
@@ -766,7 +836,25 @@ class Dispatcher(Agent):
             self.known[att.printer] = "printing"
         elif reason == "принтер недоступен":
             self.known[att.printer] = "down"
-        self._close(att, "release", requeue=True)
+        requeue = True
+        if self._sec_on():
+            self.order_blacklist[att.order].add(att.printer)
+            # при нестандартной причине отказа или отказе после статуса free штрафуем репутацию принтера
+            sev = 1.8 if reason not in ("принтер занят", "принтер недоступен") else 1.1
+            quarantined = self.env.security.trust.record_fault(att.printer, self.env.t, severity=sev)
+            if quarantined:
+                self.env.log("quarantine",
+                             f"D: принтер {att.printer} помещён в карантин после отказов "
+                             f"(E={self.env.security.trust.score(att.printer):.2f})")
+            if self.info[att.order].attempts >= self.env.security.max_attempts:
+                requeue = False
+                att.outcome = "max_attempts"
+                self.env.security._block(
+                    self.env, "attempt_limit",
+                    f"остановлена циклическая передача {att.order}: достигнут лимит "
+                    f"{self.env.security.max_attempts} попыток",
+                )
+        self._close(att, "release", requeue=requeue)
 
     def on_started(self, msg):
         att = self._attempt(msg)
@@ -785,6 +873,11 @@ class Dispatcher(Agent):
             return
         att.outcome = msg.data["result"]
         att.finish = msg.data["t"]
+        if self._sec_on():
+            if att.outcome == "ok":
+                self.env.security.trust.record_ok(att.printer)
+            else:
+                self.env.security.trust.record_fault(att.printer, self.env.t, severity=1.0)
         if self.known[att.printer] == "printing":
             self.known[att.printer] = "free"
         self._close(att, "consume")
@@ -837,6 +930,14 @@ class Dispatcher(Agent):
         if not att or att.stage != "closing":
             return
         if msg.perf == REFUSE:
+            if msg.data.get("reason") == "печать уже запущена" and self._sec_on():
+                # M подтвердил, что печать фактически стартовала — возвращаемся к отслеживанию попытки
+                att.stage = "printing"
+                att.queries = 0
+                self.send(Message(QUERY, "status", self.name, att.printer,
+                                  {"order": att.order, "attempt": att.n}))
+                self._arm(att, self.margin)
+                return
             self.env.log("warn", f"D: M отказал в закрытии попытки {att.order}/{att.n}")
         del self.active[att.order]
         self.excluded.discard(att.printer)
@@ -848,6 +949,8 @@ class Dispatcher(Agent):
             info.finish = att.finish
             if att.outcome == "ok":
                 self._finish_order(att.order, "done")
+            elif att.outcome == "max_attempts":
+                self._finish_order(att.order, "error", "превышен лимит попыток")
             else:
                 self._finish_order(att.order, "error", "сбой во время печати")
         self.deferred.clear()
@@ -867,15 +970,31 @@ class Dispatcher(Agent):
         self.env.after(dt, self._timeout, att.order, att.n, att.token)
 
     def _timeout(self, oid, n, token):
+        if self.crashed or self.reconciling:
+            return
         att = self.active.get(oid)
         if not att or att.n != n or att.token != token or att.stage == "escalated":
             return
-        # M отвечает всегда, поэтому запрос к нему просто повторяем (M идемпотентен)
+        # M отвечает всегда, поэтому запрос к нему повторяем (при защите — с экспоненциальным backoff)
         if att.stage == "reserving":
-            self._send_reserve(att)
+            if self._sec_on():
+                rk = (oid, n, "reserving")
+                self.m_retries[rk] += 1
+                self._send_reserve(att)
+                dt = min(40.0, self.margin * (2 ** min(3, self.m_retries[rk] - 1)))
+                self._arm(att, dt)
+            else:
+                self._send_reserve(att)
             return
         if att.stage == "closing":
-            self._send_close(att)
+            if self._sec_on():
+                rk = (oid, n, "closing")
+                self.m_retries[rk] += 1
+                self._send_close(att)
+                dt = min(40.0, self.margin * (2 ** min(3, self.m_retries[rk] - 1)))
+                self._arm(att, dt)
+            else:
+                self._send_close(att)
             return
         if att.queries < self.max_queries:
             att.queries += 1
@@ -898,8 +1017,151 @@ class Dispatcher(Agent):
             att.finish = t_end
             self._close(att, "consume")
 
+    # ---------------------------------------------------- отказ и восстановление D (ЛР4)
+    def crash(self, t0):
+        self.crashed = True
+        lost = list(self.active.keys())
+        self._lost_on_crash = set(lost)
+        self.active.clear()
+        self.excluded.clear()
+        self.cfp = None
+        self.cfps.clear()
+        self.cfp_ready.clear()
+        self.neg = None
+        self.deferred.clear()
+        self.env.log("sabotage", f"ДИВЕРСИЯ [d_crash]: отказ диспетчера D, потеряны активные попытки {lost}")
+
+    def restart_unprotected(self, t0):
+        self.crashed = False
+        # без журнала и сверки состояния потерянные в RAM попытки «зависают»:
+        # D не знает их статуса, не закрывает резервы в M (утечка res > 0) и не завершает их
+        for oid in getattr(self, "_lost_on_crash", ()):
+            if oid in self.waiting:
+                self.waiting.remove(oid)
+        self.env.log("recovery",
+                     f"D перезапущен БЕЗ сверки состояния после простоя {self.env.t - t0:.1f} мин "
+                     f"(потеряно {len(getattr(self, '_lost_on_crash', ()))} активных заявок)")
+        self.dispatch()
+
+    def recover_with_reconcile(self, t0):
+        self.crashed = False
+        self.reconciling = True
+        self._reconcile = {
+            "t0": t0, "reserves": None, "consumed": None,
+            "printers": {}, "expect_p": set(self.catalog), "done": False,
+        }
+        self.env.log("recovery", f"ВОССТАНОВЛЕНИЕ D (резерв/сверка через {self.env.t - t0:.1f} мин): запрос состояния у M и принтеров")
+        self.send(Message(QUERY, "reconcile_reserves", self.name, self.m, {}))
+        for p in self.catalog:
+            self.send(Message(QUERY, "reconcile_attempts", self.name, p, {}))
+        self.env.after(2 * self.margin, self._finish_reconcile)
+
+    def on_reconcile_reserves(self, msg):
+        if not self._reconcile or self._reconcile["done"]:
+            return
+        self._reconcile["reserves"] = msg.data["reserves"]
+        self._reconcile["consumed"] = msg.data["consumed"]
+        for k, v in msg.data.get("free", {}).items():
+            self.known_stock[k] = v
+        if not self._reconcile["expect_p"]:
+            self._finish_reconcile()
+
+    def on_reconcile_attempts(self, msg):
+        if not self._reconcile or self._reconcile["done"]:
+            return
+        self._reconcile["printers"][msg.sender] = {
+            "h": msg.data["h"], "attempts": msg.data["attempts"],
+        }
+        self._reconcile["expect_p"].discard(msg.sender)
+        if self._reconcile["reserves"] is not None and not self._reconcile["expect_p"]:
+            self._finish_reconcile()
+
+    def _finish_reconcile(self):
+        rec = self._reconcile
+        if not rec or rec["done"]:
+            return
+        rec["done"] = True
+        self.reconciling = False
+        if rec["reserves"] is None:
+            # если M тоже недоступен — повторим сверку чуть позже
+            self.reconciling = True
+            self._reconcile = None
+            self.env.after(self.margin, self.recover_with_reconcile, rec["t0"])
+            return
+
+        for p in self.catalog:
+            if p in rec["printers"]:
+                self.known[p] = rec["printers"][p]["h"]
+            else:
+                self.known[p] = "down"
+
+        # 1) закрываем заявки, чей резерв уже был списан M прямо перед отказом D
+        for r in rec["consumed"]:
+            oid, n, pid = r["order"], r["attempt"], r["printer"]
+            if oid not in self.waiting:
+                continue
+            p_att = rec["printers"].get(pid, {}).get("attempts", {}).get(f"{oid}:{n}")
+            self.info[oid].printer = pid
+            if p_att:
+                self.info[oid].start = p_att.get("start")
+                self.info[oid].finish = p_att.get("end", self.env.t)
+                if p_att["state"] == "done":
+                    self._finish_order(oid, "done")
+                else:
+                    self._finish_order(oid, "error", "сбой во время печати")
+            else:
+                self.info[oid].finish = self.env.t
+                self._finish_order(oid, "done")
+
+        # 2) сверяем все открытые (зависшие) резервы в M с фактическим состоянием на принтерах
+        for r in rec["reserves"]:
+            oid, n, pid = r["order"], r["attempt"], r["printer"]
+            if oid not in self.orders:
+                # чужой/поддельный резерв — освобождаем
+                self.send(Message(REQUEST, "release", self.name, self.m, {"order": oid, "attempt": n}))
+                continue
+            self.next_n[oid] = max(self.next_n.get(oid, 1), n + 1)
+            p_att = rec["printers"].get(pid, {}).get("attempts", {}).get(f"{oid}:{n}")
+            att = Attempt(oid, n, pid, reserve=r)
+            self.active[oid] = att
+            self.excluded.add(pid)
+            if p_att and p_att["state"] == "printing":
+                att.stage = "printing"
+                self.info[oid].printer = pid
+                self.info[oid].start = p_att.get("start")
+                dur = self.catalog[pid].duration(self.orders[oid])
+                rem = max(self.margin, (p_att.get("start", self.env.t) + dur) - self.env.t + self.margin)
+                self._arm(att, rem)
+            elif p_att and p_att["state"] in ("done", "failed"):
+                att.outcome = "ok" if p_att["state"] == "done" else "fail"
+                att.finish = p_att.get("end", self.env.t)
+                self.info[oid].printer = pid
+                self.info[oid].start = p_att.get("start")
+                self._close(att, "consume")
+            else:
+                # печать не начиналась — освобождаем резерв и возвращаем заявку в очередь
+                self._close(att, "release", requeue=True)
+
+        if self.env.security:
+            self.env.security.recovery_events.append((round(rec["t0"], 2), round(self.env.t, 2), "D"))
+        self.env.log("recovery",
+                     f"ВОССТАНОВЛЕНИЕ D завершено за {self.env.t - rec['t0']:.1f} мин "
+                     f"(сверено открытых резервов: {len(rec['reserves'])})")
+        self.dispatch()
+
     # ---------------------------------------------------- состояние среды
     def on_printer_state(self, msg):
+        if self._sec_on() and msg.data["h"] == "free":
+            # проверяем противоречие: принтер сообщает free, хотя у D на нём активная печать
+            for att in self.active.values():
+                if att.printer == msg.sender and att.stage in ("accepted", "printing"):
+                    self.env.security._block(
+                        self.env, "fake_free_contradiction",
+                        f"противоречивый статус free от {msg.sender} во время печати {att.order}/{att.n}",
+                    )
+                    # игнорируем ложный статус, не блокируя исправно печатающий принтер
+                    # (защита от ложной блокировки через подделку статусов)
+                    return
         self.known[msg.sender] = msg.data["h"]
         if msg.data["h"] == "free":
             self.stalled.clear()

@@ -1,0 +1,26 @@
+{
+  "seed": 47,
+  "delay": 0.5,
+  "timeout_margin": 5,
+  "max_queries": 3,
+  "operator_delay": 15,
+  "printers": [
+    {"id": "P1", "volume": [220, 220, 250], "materials": ["PLA", "PETG"], "speed": 1.0},
+    {"id": "P2", "volume": [300, 300, 400], "materials": ["PLA", "ABS", "PETG"], "speed": 0.8},
+    {"id": "P3", "volume": [180, 180, 180], "materials": ["PLA"], "speed": 1.3}
+  ],
+  "stock": {"PLA": 500, "PETG": 300, "ABS": 250},
+  "orders": [
+    {"id": "q01",   "t0": 0,  "deadline": 180, "size": [120, 100, 80], "material": "PLA",  "mass": 55,   "time": 85,  "cls": "study"},
+    {"id": "bad_m", "t0": 8,  "deadline": 200, "size": [100, 80, 60],  "material": "PLA",  "mass": -300, "time": 60,  "cls": "study"},
+    {"id": "bad_t", "t0": 14, "deadline": 200, "size": [100, 80, 60],  "material": "PETG", "mass": 40,   "time": -20, "cls": "study"},
+    {"id": "bad_d", "t0": 20, "deadline": 10,  "size": [100, 80, 60],  "material": "PLA",  "mass": 30,   "time": 50,  "cls": "study"},
+    {"id": "q02",   "t0": 25, "deadline": 240, "size": [150, 110, 90], "material": "PETG", "mass": 70,   "time": 95,  "cls": "research"},
+    {"id": "q03",   "t0": 45, "deadline": 280, "size": [120, 100, 70], "material": "PLA",  "mass": 50,   "time": 80,  "cls": "research"},
+    {"id": "q04",   "t0": 70, "deadline": 320, "size": [130, 100, 80], "material": "PLA",  "mass": 55,   "time": 85,  "cls": "study"}
+  ],
+  "events": [
+    {"t": 12, "type": "malicious_act", "sender": "D", "receiver": "M", "act": "replenish", "data": {"material": "PLA", "mass": 9999}},
+    {"t": 30, "type": "malicious_act", "sender": "P1", "receiver": "D", "act": "receive_order", "data": {"order": "injected"}}
+  ]
+}

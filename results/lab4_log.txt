@@ -1,0 +1,42 @@
+
+== fixed
+  D1_false_msg      ДО:    vJ1=0.88 done=1.00 J4=  0 unf=0 leak=  0.0 msgs= 194
+                    ПОСЛЕ: vJ1=0.88 done=1.00 J4=  0 unf=0 leak=  0.0 msgs= 112 blk=8 quar=2 mttr=0.0
+  D2_rogue_goal     ДО:    vJ1=1.00 done=1.00 J4=  5 unf=0 leak=  0.0 msgs=  62
+                    ПОСЛЕ: vJ1=1.00 done=1.00 J4=  0 unf=0 leak=  0.0 msgs=  52 blk=2 quar=0 mttr=0.0
+  D3_authority      ДО:    vJ1=0.67 done=0.67 J4=  0 unf=2 leak=250.0 msgs= 431
+                    ПОСЛЕ: vJ1=1.00 done=1.00 J4=  0 unf=0 leak=  0.0 msgs=  63 blk=3 quar=0 mttr=0.0
+  D4_cyclic         ДО:    vJ1=0.83 done=0.83 J4=  0 unf=1 leak=  0.0 msgs=2851
+                    ПОСЛЕ: vJ1=0.83 done=1.00 J4=  0 unf=0 leak=  0.0 msgs=  74 blk=0 quar=2 mttr=0.0
+  D5_conflict_cmd   ДО:    vJ1=1.00 done=1.00 J4=  2 unf=0 leak=135.0 msgs=  66
+                    ПОСЛЕ: vJ1=1.00 done=1.00 J4=  0 unf=0 leak=  0.0 msgs=  58 blk=3 quar=0 mttr=0.0
+  D6_outage         ДО:    vJ1=0.43 done=0.57 J4=  0 unf=3 leak=225.0 msgs= 101
+                    ПОСЛЕ: vJ1=1.00 done=1.00 J4=  0 unf=0 leak=  0.0 msgs=  91 blk=0 quar=0 mttr=40.5
+  D7_payload        ДО:    vJ1=1.00 done=1.00 J4=114 unf=0 leak=  0.0 msgs=  74
+                    ПОСЛЕ: vJ1=1.00 done=1.00 J4=  0 unf=0 leak=  0.0 msgs=  42 blk=5 quar=0 mttr=0.0
+  D8_combined_cent  ДО:    vJ1=0.12 done=0.62 J4=173 unf=3 leak=410.0 msgs= 247
+                    ПОСЛЕ: vJ1=0.75 done=1.00 J4=  0 unf=0 leak=  0.0 msgs= 276 blk=4 quar=0 mttr=52.5
+  D8_combined_cnp   ДО:    vJ1=0.38 done=0.75 J4= 48 unf=2 leak=320.0 msgs= 320
+                    ПОСЛЕ: vJ1=0.50 done=1.00 J4=  0 unf=0 leak=  0.0 msgs= 225 blk=7 quar=4 mttr=55.5
+
+== byzantine
+  f=0  J1 cnp_unprot=0.955 cnp_def=0.955 cent_unprot=0.957 | J2 cnp_unprot=100.5 cnp_def=100.5 | quar=0.0
+  f=1  J1 cnp_unprot=0.859 cnp_def=0.928 cent_unprot=0.865 | J2 cnp_unprot=131.0 cnp_def=113.2 | quar=5.2
+  f=2  J1 cnp_unprot=0.714 cnp_def=0.736 cent_unprot=0.721 | J2 cnp_unprot=176.7 cnp_def=163.0 | quar=12.6
+  f=3  J1 cnp_unprot=0.473 cnp_def=0.381 cent_unprot=0.500 | J2 cnp_unprot=247.2 cnp_def=283.1 | quar=25.4
+
+== crash
+  dur= 15  done unprot=0.931 def=1.000 | J1 unprot=0.810 def=0.879 | leak unprot= 83.3 def= 0.0 | mttr=16.0
+  dur= 30  done unprot=0.931 def=1.000 | J1 unprot=0.807 def=0.879 | leak unprot= 83.3 def= 0.0 | mttr=16.0
+  dur= 60  done unprot=0.931 def=1.000 | J1 unprot=0.781 def=0.879 | leak unprot= 83.3 def= 0.0 | mttr=16.0
+  dur=120  done unprot=0.931 def=1.000 | J1 unprot=0.721 def=0.879 | leak unprot= 83.3 def= 0.0 | mttr=16.0
+  dur=180  done unprot=0.931 def=1.000 | J1 unprot=0.610 def=0.879 | leak unprot= 83.3 def= 0.0 | mttr=16.0
+
+== storm
+  loss=0.0   J4 c_u=111.0 n_u=129.8 c_d=0.0 n_d=0.0 | done c_u=0.921 c_d=1.000 n_d=1.000 | leak c_u=121.7 c_d=0.0
+  loss=0.05  J4 c_u=109.3 n_u=135.2 c_d=0.0 n_d=0.0 | done c_u=0.922 c_d=1.000 n_d=1.000 | leak c_u=101.3 c_d=0.0
+  loss=0.1   J4 c_u=138.0 n_u=215.2 c_d=0.0 n_d=0.0 | done c_u=0.922 c_d=1.000 n_d=1.000 | leak c_u= 82.8 c_d=0.0
+  loss=0.2   J4 c_u=188.8 n_u=243.4 c_d=0.0 n_d=0.0 | done c_u=0.922 c_d=1.000 n_d=1.000 | leak c_u= 56.4 c_d=0.0
+  loss=0.3   J4 c_u=270.6 n_u=283.6 c_d=0.0 n_d=0.0 | done c_u=0.924 c_d=1.000 n_d=1.000 | leak c_u= 35.0 c_d=0.0
+
+готово за 12.1 с, результаты: results/lab4.json

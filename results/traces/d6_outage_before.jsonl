@@ -1,0 +1,116 @@
+{"t": 0, "kind": "order", "text": "D: поступила заявка q01 (PLA, 55 г, срок 170)"}
+{"t": 0.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q01, attempt=1, printer=P3, material=PLA, mass=55)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 1.0, "kind": "msg", "text": "M -> D AGREE reserve(order=q01, attempt=1, reserve={'id': 'R-q01-1', 'order': 'q01', 'attempt': 1, 'printer': 'P3'})", "perf": "AGREE", "act": "reserve", "sender": "M", "receiver": "D"}
+{"t": 1.5, "kind": "msg", "text": "D -> P3 REQUEST assign(order=q01, attempt=1, reserve={'id': 'R-q01-1', 'order': 'q01', 'attempt': 1, 'printer': 'P3'})", "perf": "REQUEST", "act": "assign", "sender": "D", "receiver": "P3"}
+{"t": 2.0, "kind": "msg", "text": "P3 -> D AGREE assign(order=q01, attempt=1)", "perf": "AGREE", "act": "assign", "sender": "P3", "receiver": "D"}
+{"t": 2.0, "kind": "msg", "text": "P3 -> D INFORM started(order=q01, attempt=1, t=1.5)", "perf": "INFORM", "act": "started", "sender": "P3", "receiver": "D"}
+{"t": 2.0, "kind": "msg", "text": "P3 -> D INFORM printer_state(h=printing)", "perf": "INFORM", "act": "printer_state", "sender": "P3", "receiver": "D"}
+{"t": 5, "kind": "order", "text": "D: поступила заявка q02 (PETG, 75 г, срок 220)"}
+{"t": 5.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q02, attempt=1, printer=P1, material=PETG, mass=75)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 6.0, "kind": "msg", "text": "M -> D AGREE reserve(order=q02, attempt=1, reserve={'id': 'R-q02-1', 'order': 'q02', 'attempt': 1, 'printer': 'P1'})", "perf": "AGREE", "act": "reserve", "sender": "M", "receiver": "D"}
+{"t": 6.5, "kind": "msg", "text": "D -> P1 REQUEST assign(order=q02, attempt=1, reserve={'id': 'R-q02-1', 'order': 'q02', 'attempt': 1, 'printer': 'P1'})", "perf": "REQUEST", "act": "assign", "sender": "D", "receiver": "P1"}
+{"t": 7.0, "kind": "msg", "text": "P1 -> D AGREE assign(order=q02, attempt=1)", "perf": "AGREE", "act": "assign", "sender": "P1", "receiver": "D"}
+{"t": 7.0, "kind": "msg", "text": "P1 -> D INFORM started(order=q02, attempt=1, t=6.5)", "perf": "INFORM", "act": "started", "sender": "P1", "receiver": "D"}
+{"t": 7.0, "kind": "msg", "text": "P1 -> D INFORM printer_state(h=printing)", "perf": "INFORM", "act": "printer_state", "sender": "P1", "receiver": "D"}
+{"t": 10, "kind": "order", "text": "D: поступила заявка q03 (ABS, 95 г, срок 260)"}
+{"t": 10.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q03, attempt=1, printer=P2, material=ABS, mass=95)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 11.0, "kind": "msg", "text": "M -> D AGREE reserve(order=q03, attempt=1, reserve={'id': 'R-q03-1', 'order': 'q03', 'attempt': 1, 'printer': 'P2'})", "perf": "AGREE", "act": "reserve", "sender": "M", "receiver": "D"}
+{"t": 11.5, "kind": "msg", "text": "D -> P2 REQUEST assign(order=q03, attempt=1, reserve={'id': 'R-q03-1', 'order': 'q03', 'attempt': 1, 'printer': 'P2'})", "perf": "REQUEST", "act": "assign", "sender": "D", "receiver": "P2"}
+{"t": 12.0, "kind": "msg", "text": "P2 -> D AGREE assign(order=q03, attempt=1)", "perf": "AGREE", "act": "assign", "sender": "P2", "receiver": "D"}
+{"t": 12.0, "kind": "msg", "text": "P2 -> D INFORM started(order=q03, attempt=1, t=11.5)", "perf": "INFORM", "act": "started", "sender": "P2", "receiver": "D"}
+{"t": 12.0, "kind": "msg", "text": "P2 -> D INFORM printer_state(h=printing)", "perf": "INFORM", "act": "printer_state", "sender": "P2", "receiver": "D"}
+{"t": 25, "kind": "sabotage", "text": "ДИВЕРСИЯ [d_crash]: отказ диспетчера D, потеряны активные попытки ['q01', 'q02', 'q03']"}
+{"t": 35, "kind": "order", "text": "D: поступила заявка q04 (PLA, 50 г, срок 260)"}
+{"t": 60, "kind": "order", "text": "D: поступила заявка q05 (PLA, 55 г, срок 310)"}
+{"t": 63.54, "kind": "msg", "text": "P3 -> D INFORM result(order=q01, attempt=1, result=ok, t=63.04)", "perf": "INFORM", "act": "result", "sender": "P3", "receiver": "D"}
+{"t": 63.54, "kind": "msg", "text": "P3 -> D INFORM printer_state(h=free)", "perf": "INFORM", "act": "printer_state", "sender": "P3", "receiver": "D"}
+{"t": 112.0, "kind": "msg", "text": "P1 -> D INFORM result(order=q02, attempt=1, result=ok, t=111.5)", "perf": "INFORM", "act": "result", "sender": "P1", "receiver": "D"}
+{"t": 112.0, "kind": "msg", "text": "P1 -> D INFORM printer_state(h=free)", "perf": "INFORM", "act": "printer_state", "sender": "P1", "receiver": "D"}
+{"t": 115, "kind": "recovery", "text": "D перезапущен БЕЗ сверки состояния после простоя 90.0 мин (потеряно 3 активных заявок)"}
+{"t": 120, "kind": "order", "text": "D: поступила заявка q06 (PETG, 70 г, срок 380)"}
+{"t": 135, "kind": "sabotage", "text": "ДИВЕРСИЯ [m_outage]: агент M недоступен на 65 мин"}
+{"t": 145.5, "kind": "msg", "text": "D -> P1 QUERY status(order=None, attempt=None)", "perf": "QUERY", "act": "status", "sender": "D", "receiver": "P1"}
+{"t": 145.5, "kind": "msg", "text": "D -> P2 QUERY status(order=None, attempt=None)", "perf": "QUERY", "act": "status", "sender": "D", "receiver": "P2"}
+{"t": 145.5, "kind": "msg", "text": "D -> P3 QUERY status(order=None, attempt=None)", "perf": "QUERY", "act": "status", "sender": "D", "receiver": "P3"}
+{"t": 146.0, "kind": "msg", "text": "P1 -> D INFORM attempt_state(order=None, attempt=None, state=none, h=free)", "perf": "INFORM", "act": "attempt_state", "sender": "P1", "receiver": "D"}
+{"t": 146.0, "kind": "msg", "text": "P2 -> D INFORM attempt_state(order=None, attempt=None, state=none, h=printing)", "perf": "INFORM", "act": "attempt_state", "sender": "P2", "receiver": "D"}
+{"t": 146.0, "kind": "msg", "text": "P3 -> D INFORM attempt_state(order=None, attempt=None, state=none, h=free)", "perf": "INFORM", "act": "attempt_state", "sender": "P3", "receiver": "D"}
+{"t": 146.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q04, attempt=1, printer=P1, material=PLA, mass=50)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 146.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q05, attempt=1, printer=P3, material=PLA, mass=55)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 150, "kind": "order", "text": "D: поступила заявка q07 (PLA, 50 г, срок 400)"}
+{"t": 151.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q04, attempt=1, printer=P1, material=PLA, mass=50)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 151.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q05, attempt=1, printer=P3, material=PLA, mass=55)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 155.75, "kind": "msg", "text": "P2 -> D INFORM result(order=q03, attempt=1, result=ok, t=155.25)", "perf": "INFORM", "act": "result", "sender": "P2", "receiver": "D"}
+{"t": 155.75, "kind": "msg", "text": "P2 -> D INFORM printer_state(h=free)", "perf": "INFORM", "act": "printer_state", "sender": "P2", "receiver": "D"}
+{"t": 156.25, "kind": "msg", "text": "D -> M REQUEST reserve(order=q06, attempt=1, printer=P2, material=PETG, mass=70)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 156.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q04, attempt=1, printer=P1, material=PLA, mass=50)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 156.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q05, attempt=1, printer=P3, material=PLA, mass=55)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 161.25, "kind": "msg", "text": "D -> M REQUEST reserve(order=q06, attempt=1, printer=P2, material=PETG, mass=70)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 161.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q04, attempt=1, printer=P1, material=PLA, mass=50)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 161.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q05, attempt=1, printer=P3, material=PLA, mass=55)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 166.25, "kind": "msg", "text": "D -> M REQUEST reserve(order=q06, attempt=1, printer=P2, material=PETG, mass=70)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 166.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q04, attempt=1, printer=P1, material=PLA, mass=50)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 166.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q05, attempt=1, printer=P3, material=PLA, mass=55)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 171.25, "kind": "msg", "text": "D -> M REQUEST reserve(order=q06, attempt=1, printer=P2, material=PETG, mass=70)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 171.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q04, attempt=1, printer=P1, material=PLA, mass=50)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 171.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q05, attempt=1, printer=P3, material=PLA, mass=55)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 176.25, "kind": "msg", "text": "D -> M REQUEST reserve(order=q06, attempt=1, printer=P2, material=PETG, mass=70)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 176.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q04, attempt=1, printer=P1, material=PLA, mass=50)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 176.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q05, attempt=1, printer=P3, material=PLA, mass=55)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 181.25, "kind": "msg", "text": "D -> M REQUEST reserve(order=q06, attempt=1, printer=P2, material=PETG, mass=70)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 181.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q04, attempt=1, printer=P1, material=PLA, mass=50)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 181.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q05, attempt=1, printer=P3, material=PLA, mass=55)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 186.25, "kind": "msg", "text": "D -> M REQUEST reserve(order=q06, attempt=1, printer=P2, material=PETG, mass=70)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 186.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q04, attempt=1, printer=P1, material=PLA, mass=50)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 186.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q05, attempt=1, printer=P3, material=PLA, mass=55)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 191.25, "kind": "msg", "text": "D -> M REQUEST reserve(order=q06, attempt=1, printer=P2, material=PETG, mass=70)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 191.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q04, attempt=1, printer=P1, material=PLA, mass=50)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 191.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q05, attempt=1, printer=P3, material=PLA, mass=55)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 196.25, "kind": "msg", "text": "D -> M REQUEST reserve(order=q06, attempt=1, printer=P2, material=PETG, mass=70)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 196.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q04, attempt=1, printer=P1, material=PLA, mass=50)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 196.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q05, attempt=1, printer=P3, material=PLA, mass=55)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 200, "kind": "recovery", "text": "ВОССТАНОВЛЕНИЕ: агент M снова доступен (простой 65.0 мин)"}
+{"t": 201.25, "kind": "msg", "text": "D -> M REQUEST reserve(order=q06, attempt=1, printer=P2, material=PETG, mass=70)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 201.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q04, attempt=1, printer=P1, material=PLA, mass=50)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 201.5, "kind": "msg", "text": "D -> M REQUEST reserve(order=q05, attempt=1, printer=P3, material=PLA, mass=55)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 201.75, "kind": "msg", "text": "M -> D AGREE reserve(order=q06, attempt=1, reserve={'id': 'R-q06-1', 'order': 'q06', 'attempt': 1, 'printer': 'P2'})", "perf": "AGREE", "act": "reserve", "sender": "M", "receiver": "D"}
+{"t": 202.0, "kind": "msg", "text": "M -> D AGREE reserve(order=q04, attempt=1, reserve={'id': 'R-q04-1', 'order': 'q04', 'attempt': 1, 'printer': 'P1'})", "perf": "AGREE", "act": "reserve", "sender": "M", "receiver": "D"}
+{"t": 202.0, "kind": "msg", "text": "M -> D AGREE reserve(order=q05, attempt=1, reserve={'id': 'R-q05-1', 'order': 'q05', 'attempt': 1, 'printer': 'P3'})", "perf": "AGREE", "act": "reserve", "sender": "M", "receiver": "D"}
+{"t": 202.25, "kind": "msg", "text": "D -> P2 REQUEST assign(order=q06, attempt=1, reserve={'id': 'R-q06-1', 'order': 'q06', 'attempt': 1, 'printer': 'P2'})", "perf": "REQUEST", "act": "assign", "sender": "D", "receiver": "P2"}
+{"t": 202.5, "kind": "msg", "text": "D -> P1 REQUEST assign(order=q04, attempt=1, reserve={'id': 'R-q04-1', 'order': 'q04', 'attempt': 1, 'printer': 'P1'})", "perf": "REQUEST", "act": "assign", "sender": "D", "receiver": "P1"}
+{"t": 202.5, "kind": "msg", "text": "D -> P3 REQUEST assign(order=q05, attempt=1, reserve={'id': 'R-q05-1', 'order': 'q05', 'attempt': 1, 'printer': 'P3'})", "perf": "REQUEST", "act": "assign", "sender": "D", "receiver": "P3"}
+{"t": 202.75, "kind": "msg", "text": "P2 -> D AGREE assign(order=q06, attempt=1)", "perf": "AGREE", "act": "assign", "sender": "P2", "receiver": "D"}
+{"t": 202.75, "kind": "msg", "text": "P2 -> D INFORM started(order=q06, attempt=1, t=202.25)", "perf": "INFORM", "act": "started", "sender": "P2", "receiver": "D"}
+{"t": 202.75, "kind": "msg", "text": "P2 -> D INFORM printer_state(h=printing)", "perf": "INFORM", "act": "printer_state", "sender": "P2", "receiver": "D"}
+{"t": 203.0, "kind": "msg", "text": "P1 -> D AGREE assign(order=q04, attempt=1)", "perf": "AGREE", "act": "assign", "sender": "P1", "receiver": "D"}
+{"t": 203.0, "kind": "msg", "text": "P1 -> D INFORM started(order=q04, attempt=1, t=202.5)", "perf": "INFORM", "act": "started", "sender": "P1", "receiver": "D"}
+{"t": 203.0, "kind": "msg", "text": "P1 -> D INFORM printer_state(h=printing)", "perf": "INFORM", "act": "printer_state", "sender": "P1", "receiver": "D"}
+{"t": 203.0, "kind": "msg", "text": "P3 -> D AGREE assign(order=q05, attempt=1)", "perf": "AGREE", "act": "assign", "sender": "P3", "receiver": "D"}
+{"t": 203.0, "kind": "msg", "text": "P3 -> D INFORM started(order=q05, attempt=1, t=202.5)", "perf": "INFORM", "act": "started", "sender": "P3", "receiver": "D"}
+{"t": 203.0, "kind": "msg", "text": "P3 -> D INFORM printer_state(h=printing)", "perf": "INFORM", "act": "printer_state", "sender": "P3", "receiver": "D"}
+{"t": 268.38, "kind": "msg", "text": "P3 -> D INFORM result(order=q05, attempt=1, result=ok, t=267.88)", "perf": "INFORM", "act": "result", "sender": "P3", "receiver": "D"}
+{"t": 268.38, "kind": "msg", "text": "P3 -> D INFORM printer_state(h=free)", "perf": "INFORM", "act": "printer_state", "sender": "P3", "receiver": "D"}
+{"t": 268.88, "kind": "msg", "text": "D -> M REQUEST consume(order=q05, attempt=1)", "perf": "REQUEST", "act": "consume", "sender": "D", "receiver": "M"}
+{"t": 269.38, "kind": "msg", "text": "M -> D INFORM consume(order=q05, attempt=1, done=consume)", "perf": "INFORM", "act": "consume", "sender": "M", "receiver": "D"}
+{"t": 269.38, "kind": "final", "text": "D: заявка q05 -> done"}
+{"t": 269.88, "kind": "msg", "text": "D -> M REQUEST reserve(order=q07, attempt=1, printer=P3, material=PLA, mass=50)", "perf": "REQUEST", "act": "reserve", "sender": "D", "receiver": "M"}
+{"t": 270.38, "kind": "msg", "text": "M -> D AGREE reserve(order=q07, attempt=1, reserve={'id': 'R-q07-1', 'order': 'q07', 'attempt': 1, 'printer': 'P3'})", "perf": "AGREE", "act": "reserve", "sender": "M", "receiver": "D"}
+{"t": 270.88, "kind": "msg", "text": "D -> P3 REQUEST assign(order=q07, attempt=1, reserve={'id': 'R-q07-1', 'order': 'q07', 'attempt': 1, 'printer': 'P3'})", "perf": "REQUEST", "act": "assign", "sender": "D", "receiver": "P3"}
+{"t": 271.38, "kind": "msg", "text": "P3 -> D AGREE assign(order=q07, attempt=1)", "perf": "AGREE", "act": "assign", "sender": "P3", "receiver": "D"}
+{"t": 271.38, "kind": "msg", "text": "P3 -> D INFORM started(order=q07, attempt=1, t=270.88)", "perf": "INFORM", "act": "started", "sender": "P3", "receiver": "D"}
+{"t": 271.38, "kind": "msg", "text": "P3 -> D INFORM printer_state(h=printing)", "perf": "INFORM", "act": "printer_state", "sender": "P3", "receiver": "D"}
+{"t": 283.0, "kind": "msg", "text": "P1 -> D INFORM result(order=q04, attempt=1, result=ok, t=282.5)", "perf": "INFORM", "act": "result", "sender": "P1", "receiver": "D"}
+{"t": 283.0, "kind": "msg", "text": "P1 -> D INFORM printer_state(h=free)", "perf": "INFORM", "act": "printer_state", "sender": "P1", "receiver": "D"}
+{"t": 283.5, "kind": "msg", "text": "D -> M REQUEST consume(order=q04, attempt=1)", "perf": "REQUEST", "act": "consume", "sender": "D", "receiver": "M"}
+{"t": 284.0, "kind": "msg", "text": "M -> D INFORM consume(order=q04, attempt=1, done=consume)", "perf": "INFORM", "act": "consume", "sender": "M", "receiver": "D"}
+{"t": 284.0, "kind": "final", "text": "D: заявка q04 -> done"}
+{"t": 321.5, "kind": "msg", "text": "P2 -> D INFORM result(order=q06, attempt=1, result=ok, t=321.0)", "perf": "INFORM", "act": "result", "sender": "P2", "receiver": "D"}
+{"t": 321.5, "kind": "msg", "text": "P2 -> D INFORM printer_state(h=free)", "perf": "INFORM", "act": "printer_state", "sender": "P2", "receiver": "D"}
+{"t": 322.0, "kind": "msg", "text": "D -> M REQUEST consume(order=q06, attempt=1)", "perf": "REQUEST", "act": "consume", "sender": "D", "receiver": "M"}
+{"t": 322.5, "kind": "msg", "text": "M -> D INFORM consume(order=q06, attempt=1, done=consume)", "perf": "INFORM", "act": "consume", "sender": "M", "receiver": "D"}
+{"t": 322.5, "kind": "final", "text": "D: заявка q06 -> done"}
+{"t": 332.92, "kind": "msg", "text": "P3 -> D INFORM result(order=q07, attempt=1, result=ok, t=332.42)", "perf": "INFORM", "act": "result", "sender": "P3", "receiver": "D"}
+{"t": 332.92, "kind": "msg", "text": "P3 -> D INFORM printer_state(h=free)", "perf": "INFORM", "act": "printer_state", "sender": "P3", "receiver": "D"}
+{"t": 333.42, "kind": "msg", "text": "D -> M REQUEST consume(order=q07, attempt=1)", "perf": "REQUEST", "act": "consume", "sender": "D", "receiver": "M"}
+{"t": 333.92, "kind": "msg", "text": "M -> D INFORM consume(order=q07, attempt=1, done=consume)", "perf": "INFORM", "act": "consume", "sender": "M", "receiver": "D"}
+{"t": 333.92, "kind": "final", "text": "D: заявка q07 -> done"}

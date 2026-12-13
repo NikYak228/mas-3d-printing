@@ -1,0 +1,35 @@
+{
+  "seed": 48,
+  "delay": 0.5,
+  "loss": 0.15,
+  "timeout_margin": 5,
+  "cfp_timeout": 3.0,
+  "max_queries": 3,
+  "operator_delay": 15,
+  "failover_delay": 15.0,
+  "horizon": 1800,
+  "printers": [
+    {"id": "P1", "volume": [220, 220, 250], "materials": ["PLA", "PETG"], "speed": 1.0},
+    {"id": "P2", "volume": [300, 300, 400], "materials": ["PLA", "ABS", "PETG"], "speed": 0.8},
+    {"id": "P3", "volume": [180, 180, 180], "materials": ["PLA"], "speed": 1.3}
+  ],
+  "stock": {"PLA": 900, "PETG": 500, "ABS": 400},
+  "orders": [
+    {"id": "q01",   "t0": 0,   "deadline": 190, "size": [120, 90, 70],   "material": "PLA",  "mass": 50,   "time": 80,  "cls": "study"},
+    {"id": "q02",   "t0": 5,   "deadline": 240, "size": [150, 120, 90],  "material": "PETG", "mass": 70,   "time": 100, "cls": "research"},
+    {"id": "q03",   "t0": 15,  "deadline": 260, "size": [230, 200, 170], "material": "ABS",  "mass": 90,   "time": 110, "cls": "research"},
+    {"id": "bad_1", "t0": 22,  "deadline": 220, "size": [100, 80, 60],   "material": "PLA",  "mass": -250, "time": 60,  "cls": "study"},
+    {"id": "q04",   "t0": 30,  "deadline": 260, "size": [110, 90, 70],   "material": "PLA",  "mass": 45,   "time": 75,  "cls": "study"},
+    {"id": "q05",   "t0": 55,  "deadline": 310, "size": [130, 100, 80],  "material": "PLA",  "mass": 55,   "time": 85,  "cls": "research"},
+    {"id": "q06",   "t0": 80,  "deadline": 350, "size": [140, 110, 80],  "material": "PETG", "mass": 65,   "time": 95,  "cls": "study"},
+    {"id": "q07",   "t0": 110, "deadline": 380, "size": [120, 100, 70],  "material": "PLA",  "mass": 50,   "time": 80,  "cls": "research"},
+    {"id": "q08",   "t0": 140, "deadline": 420, "size": [100, 90, 70],   "material": "PLA",  "mass": 45,   "time": 75,  "cls": "study"}
+  ],
+  "events": [
+    {"t": 0,   "type": "lie_cfp", "printer": "P3", "claim_duration": 1.0, "actual_speed": 0.35},
+    {"t": 15,  "type": "spoof_reserve", "order": "storm_drain", "printer": "P1", "material": "PLA", "mass": 200},
+    {"t": 20,  "type": "fake_free", "printer": "P1", "interval": 18, "count": 5},
+    {"t": 40,  "type": "d_crash", "duration": 75},
+    {"t": 125, "type": "m_outage", "duration": 50}
+  ]
+}

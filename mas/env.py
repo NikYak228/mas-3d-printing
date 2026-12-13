@@ -26,7 +26,8 @@ class Environment:
         self.sent_by_act = Counter()   # число отправленных сообщений по действиям
         self.dropped = 0
         self.escalations = []
-        self.audit = None  # проверка инвариантов, подключается снаружи
+        self.audit = None      # проверка инвариантов, подключается снаружи
+        self.security = None   # контекст защитных ограничений (работа № 4)
         self.verbose = False
 
     def add(self, agent):
@@ -63,6 +64,9 @@ class Environment:
     def _deliver(self, msg):
         self.log("msg", str(msg), perf=msg.perf, act=msg.act,
                  sender=msg.sender, receiver=msg.receiver)
+        if self.security and not self.security.verify_msg(msg, self):
+            self.dropped += 1
+            return
         self.agents[msg.receiver].on_message(msg)
 
     # оператор лаборатории - не агент, а внешний интерфейс среды
